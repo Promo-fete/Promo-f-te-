@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12705B">
+<meta name="robots" content="noindex, nofollow">
+<title>Promo Fête</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2312705B'/%3E%3Ctext x='32' y='41' font-size='26' font-weight='700' text-anchor='middle' fill='%23E3A62F' font-family='sans-serif'%3EPF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#FBF7F0;--ink:#1F1A17;--muted:#5F574F;--line:#E6DFD3;--card:#FFFFFF;
+  --green:#12705B;--green-d:#0E5846;--green-l:#E4F1EC;--gold:#E3A62F;--gold-l:#FBEFD2;
+  --danger:#A32A1F;--danger-l:#FBE7E4;--field:#CFC6B8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.4}
+#app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.screen{padding:20px 20px 100px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top .eyebrow{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.top h1{font-size:25px;font-weight:800;line-height:1.15}
+.top .acts{display:flex;align-items:center;gap:8px}
+.iconbtn{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.avatar{width:44px;height:44px;border-radius:22px;border:0;background:var(--green-l);color:var(--green-d);font-weight:800;font-size:15px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.hero-card{background:var(--green);color:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.hero-card .lbl{font-size:13px;font-weight:600;color:var(--green-l)}
+.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.big b{font-size:30px;font-weight:800;line-height:1;white-space:nowrap}
+.big span{font-size:14px;color:var(--green-l);white-space:nowrap}
+.gauge{position:relative;height:12px;border-radius:6px;background:rgba(255,255,255,.28)}
+.gauge i{display:block;height:100%;border-radius:6px;background:var(--gold)}
+.gauge s{position:absolute;top:0;width:2px;height:12px;background:var(--green)}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--green-l)}
+.hero-card .foot{font-size:13px;font-weight:600}
+.hero-card .foot2{font-size:13px;color:var(--green-l)}
+.lbl2{font-size:13px;font-weight:600;color:var(--muted)}
+.mine{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mine b{font-size:24px;font-weight:800;white-space:nowrap}
+.mine span{font-size:14px;color:var(--muted);white-space:nowrap}
+.bar{height:10px;border-radius:5px;background:var(--line)}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--green)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--gold-l);color:var(--ink)}
+.badge{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.n-exceptionnelle{background:var(--gold);color:var(--ink)}
+.n-grande{background:var(--green);color:#fff}
+.n-moyenne{background:var(--gold-l);color:var(--ink);border:1px solid var(--gold)}
+.n-faible{background:#EFE9DE;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border-radius:14px;border:1.5px solid transparent;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.primary{background:var(--green);color:#fff}
+.btn.ghost{background:var(--card);color:var(--green);border-color:var(--green)}
+.btn.line{background:var(--card);color:var(--ink);border-color:#8A8076}
+.btn.danger{background:var(--card);color:var(--danger);border-color:var(--danger)}
+.btn.sm{min-height:44px;font-size:14px;border-radius:12px;padding:0 14px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.field .fl{font-size:13px;font-weight:700}
+.field input,.field select,.field textarea{min-height:50px;border:1px solid var(--field);border-radius:14px;padding:0 14px;background:#fff;font-size:16px;width:100%}
+.field textarea{padding:12px 14px;min-height:130px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.err{font-size:13px;font-weight:600;color:var(--danger);min-height:0}
+.seg{display:flex;gap:4px;padding:4px;background:var(--line);border-radius:14px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--green);font-weight:800}
+.ops{display:flex;gap:8px}
+.ops button{flex:1;min-height:46px;border:1px solid var(--field);border-radius:12px;background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.ops button[aria-pressed="true"]{border:2px solid var(--green);background:var(--green-l);color:var(--green-d);font-weight:800}
+.step{background:var(--gold-l);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.step .num{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:8px 8px 8px 14px;font-weight:700;font-size:15px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;min-height:56px}
+.row.me{background:var(--green-l);border:2px solid var(--green)}
+.rk{width:30px;height:30px;border-radius:15px;background:#EFE9DE;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.rk.r1{background:var(--gold)}.rk.r2{background:#F1E3C2}
+.row.me .rk{background:var(--green);color:#fff}
+.row .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row .nm{font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.row .sub{font-size:12px;color:var(--muted)}
+.feed{display:flex;align-items:center;gap:10px;min-height:44px}
+.feed .av{width:32px;height:32px;border-radius:16px;background:var(--green-l);color:var(--green-d);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
+.feed .tx{flex:1;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.feed time{font-size:12px;color:var(--muted);white-space:nowrap}
+h2.sec{font-size:15px;font-weight:800}
+.status{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st-en_attente{background:var(--gold-l)}.st-confirme{background:var(--green-l);color:var(--green-d)}.st-refuse{background:var(--danger-l);color:var(--danger)}
+.dep{display:flex;flex-direction:column;gap:8px}
+.dep .l1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.dep .l1 b{font-size:16px;font-weight:800}
+.dep .l2{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.dep .acts{display:flex;gap:8px}
+.dep .acts .btn{flex:1}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.nav a{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:0 2px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--green);font-weight:800}
+.nav .dot{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--danger);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.screen.chat{padding-bottom:176px}
+#chatlist{display:flex;flex-direction:column;gap:8px}
+.day{align-self:center;font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 2px;text-transform:capitalize}
+.msg{max-width:86%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.msg.own{align-self:flex-end;background:var(--green);border-color:var(--green);color:#fff;border-radius:16px 16px 4px 16px}
+.msg.ann{background:var(--gold-l);border-color:var(--gold);color:var(--ink)}
+.msg p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.msg .who{font-size:12px;font-weight:800;color:var(--green-d)}
+.msg .annlbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.msg .meta{font-size:11px;color:var(--muted)}
+.msg.own .meta{color:#CFE7DF}
+.msg.own.ann .meta{color:var(--muted)}
+.msg .del{background:none;border:0;padding:10px 6px;margin:-10px -6px;font-size:11px;text-decoration:underline;color:inherit;cursor:pointer}
+.composer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);padding:8px 12px;display:flex;flex-direction:column;gap:4px;z-index:4}
+.composer .r{display:flex;gap:8px;align-items:flex-end}
+.composer textarea{flex:1;min-height:44px;max-height:120px;border:1px solid var(--field);border-radius:14px;padding:10px 12px;font-size:16px;resize:none;background:#fff}
+.composer .send{width:48px;height:44px;border-radius:14px;border:0;background:var(--green);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.composer .send:disabled{opacity:.55}
+.composer .annopt{font-size:12px;display:flex;align-items:center;gap:8px;min-height:32px}
+.ann-card{background:var(--gold-l);border-color:var(--gold);text-decoration:none;color:var(--ink)}
+.ann-card p{font-size:14px;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+.auth{min-height:100vh;min-height:100dvh;background:var(--green);display:flex;flex-direction:column}
+.auth .hero{padding:44px 28px 30px;color:#fff;display:flex;flex-direction:column;gap:10px}
+.auth .logo{width:52px;height:52px;border-radius:26px;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.auth .hero h1{font-size:34px;font-weight:800;line-height:1.1}
+.auth .hero p{font-size:15px;color:var(--green-l)}
+.auth .sheet{flex:1;background:var(--bg);border-radius:28px 28px 0 0;padding:26px 22px 40px;display:flex;flex-direction:column;gap:14px}
+.auth .sheet h2{font-size:22px;font-weight:800}
+.linkbtn{background:none;border:0;color:var(--green);font-weight:700;font-size:14px;min-height:44px;cursor:pointer;text-decoration:underline}
+.empty{background:var(--card);border:1px dashed var(--field);border-radius:16px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.center{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.overlay{position:fixed;inset:0;background:rgba(31,26,23,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.dialog{background:var(--bg);width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.dialog h3{font-size:18px;font-weight:800}
+.dialog img{width:100%;border-radius:12px;border:1px solid var(--line)}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100% - 32px));background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;line-height:1.35;z-index:30;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast.err{background:var(--danger)}
+#toast.show{display:block}
+.mem{display:flex;flex-direction:column;gap:8px}
+.mem .l1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mem select{min-height:44px;border:1px solid var(--field);border-radius:10px;padding:0 8px;background:#fff;font-size:14px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.kv b{font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:520px){.nav{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div id="app"><div class="center"><p>Chargement…</p></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Cette application a besoin de JavaScript pour fonctionner.</p></noscript>
+<script>
+/* PROMO FÊTE : version 1
+   L'URL et la clé ci-dessous sont PUBLIQUES par conception : la sécurité repose sur
+   les règles de la base de données. Ne jamais y mettre la clé « secret » ou « service_role ». */
+(function(){
+'use strict';
+
+var CFG={
+  URL:'https://yjagxluemouwjaxfytiz.supabase.co',
+  KEY:'sb_publishable_qPKl4bAnVqCmOKjFmTX5_w_eGBpV0pd',
+  DOMAIN:'promo-fete.app',
+  DEFAULT_TARGET:50000
+};
+
+/* ---------- outils ---------- */
+var store={
+  get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function $(id){return document.getElementById(id)}
+function val(id){var e=$(id);return e?e.value:''}
+function ico(d){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
+var I={
+  home:ico('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'),
+  plus:ico('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),
+  trophy:ico('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
+  shield:ico('<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>'),
+  users:ico('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.4 3.5 5.5"/>'),
+  refresh:ico('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
+  copy:ico('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
+  upload:ico('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/>'),
+  chat:ico('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
+  send:ico('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>')
+};
+function ago(iso){
+  var d=new Date(iso),s=(Date.now()-d.getTime())/1000;
+  if(s<60)return 'à l’instant';
+  if(s<3600)return 'il y a '+Math.floor(s/60)+' min';
+  if(s<86400)return 'il y a '+Math.floor(s/3600)+' h';
+  var j=Math.floor(s/86400);
+  if(j===1)return 'hier';
+  if(j<7)return 'il y a '+j+' j';
+  return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+}
+function dt(iso){return new Date(iso).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function givenName(full){
+  var t=String(full||'').trim().split(/\s+/).filter(Boolean);
+  var mixed=t.filter(function(w){return w!==w.toUpperCase()});
+  return mixed.length?mixed[mixed.length-1]:(t[t.length-1]||'');
+}
+function initials(full){
+  var t=String(full||'').trim().split(/\s+/).filter(Boolean);
+  if(!t.length)return '?';
+  var a=t[0].charAt(0),b=t.length>1?t[t.length-1].charAt(0):'';
+  return (a+b).toUpperCase();
+}
+function normPhone(raw){
+  var d=String(raw||'').replace(/\D/g,'');
+  if(d.indexOf('00')===0)d=d.slice(2);
+  if(d.charAt(0)==='0'&&d.length===10)d='243'+d.slice(1);
+  else if(d.length===9)d='243'+d;
+  return /^\d{9,15}$/.test(d)?d:null;
+}
+function fmtPhone(p){
+  if(!p)return '';
+  if(/^243\d{9}$/.test(p))return '+243 '+p.slice(3,5)+' '+p.slice(5,8)+' '+p.slice(8);
+  return '+'+p;
+}
+function emailFromPhone(p){return 'p'+p+'@'+CFG.DOMAIN}
+function toast(msg,kind){
+  var t=$('toast');if(!t)return;
+  t.textContent=msg;t.className='show'+(kind==='err'?' err':'');
+  clearTimeout(toast._t);toast._t=setTimeout(function(){t.className=''},kind==='err'?6000:3500);
+}
+
+/* ---------- état ---------- */
+var S={
+  session:null,me:null,settings:null,board:[],recent:[],myDeps:[],names:{},
+  pending:[],pendingCount:0,confirmed:[],audit:[],members:[],
+  view:'accueil',tab:{board:'general',treso:'attente'},showAll:false,
+  authMode:'login',authTab:'phone',op:null,proof:null,modal:null,
+  signupCode:null,codeMissing:false,importPreview:null,fatal:null,loadedAt:0,
+  chat:[],chatMore:false,chatLoaded:false,chatSeen:0,unread:0,announce:null,chatOff:false,chatScroll:false
+};
+var POLL=window.__PF_POLL||15000,pollBusy=false;
+function isStaff(){return !!S.me&&(S.me.role==='validateur'||S.me.role==='tresoriere')}
+function isAdmin(){return !!S.me&&!!S.me.is_admin}
+function nameOf(id){return S.names[id]||'—'}
+
+/* ---------- réseau ---------- */
+var refreshing=null;
+function setSession(tok){
+  var user=tok.user||(S.session&&S.session.user)||null;
+  S.session={
+    access_token:tok.access_token,
+    refresh_token:tok.refresh_token,
+    expires_at:tok.expires_at||Math.floor(Date.now()/1000)+(tok.expires_in||3600),
+    user:user
+  };
+  store.set('pf_session',JSON.stringify(S.session));
+}
+function clearLocal(){
+  S.session=null;S.me=null;S.settings=null;S.board=[];S.recent=[];S.myDeps=[];S.pending=[];S.pendingCount=0;
+  S.confirmed=[];S.audit=[];S.members=[];S.modal=null;S.fatal=null;
+  S.chat=[];S.chatMore=false;S.chatLoaded=false;S.unread=0;S.announce=null;S.chatOff=false;
+  S.tab={board:'general',treso:'attente'};S.showAll=false;S.signupCode=null;
+  store.del('pf_session');
+}
+async function refreshSession(){
+  if(refreshing)return refreshing;
+  refreshing=(async function(){
+    var rt=S.session&&S.session.refresh_token;
+    if(!rt)return false;
+    try{
+      var r=await fetch(CFG.URL+'/auth/v1/token?grant_type=refresh_token',{
+        method:'POST',headers:{apikey:CFG.KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({refresh_token:rt})
+      });
+      if(!r.ok)return false;
+      setSession(await r.json());
+      return true;
+    }catch(e){return false}
+  })();
+  var ok=await refreshing;
+  refreshing=null;
+  return ok;
+}
+async function api(path,o){
+  o=o||{};
+  var method=o.method||'GET';
+  var useAuth=o.auth!==false;
+  if(useAuth&&S.session&&S.session.expires_at-Date.now()/1000<60){await refreshSession()}
+  function run(){
+    var h={apikey:CFG.KEY};
+    var k;
+    if(o.headers){for(k in o.headers)h[k]=o.headers[k]}
+    if(useAuth&&S.session)h.Authorization='Bearer '+S.session.access_token;
+    var body=o.body;
+    if(body!==undefined&&!(body instanceof Blob)){h['Content-Type']='application/json';body=JSON.stringify(body)}
+    return fetch(CFG.URL+path,{method:method,headers:h,body:body});
+  }
+  var r;
+  try{r=await run()}catch(e){throw {status:0,code:'network',message:'Pas de connexion internet. Vérifiez votre réseau et réessayez.'}}
+  if(r.status===401&&useAuth&&S.session){
+    if(await refreshSession()){r=await run()}
+    else{clearLocal();throw {status:401,code:'session',message:'Votre session a expiré. Reconnectez-vous.'}}
+  }
+  var txt=await r.text(),data=null;
+  if(txt){try{data=JSON.parse(txt)}catch(e){data=txt}}
+  if(!r.ok){
+    var er=(data&&typeof data==='object')?data:{};
+    throw {status:r.status,code:er.error_code||er.code||'',message:er.msg||er.message||er.error_description||er.error||('Erreur '+r.status)};
+  }
+  return data;
+}
+function frErr(e){
+  if(!e)return 'Une erreur est survenue.';
+  var c=String(e.code||''),m=String(e.message||'');
+  if(c==='network')return m;
+  if(c==='23505')return 'Cet identifiant de transaction a déjà été déclaré pour cet opérateur.';
+  if(c==='invalid_credentials')return 'Numéro (ou e-mail) ou code incorrect. Si c’est votre première fois, touchez « Première connexion ».';
+  if(c==='user_already_exists'||/already registered/i.test(m))return 'Un compte existe déjà. Touchez « J’ai déjà un compte » pour vous connecter.';
+  if(c==='weak_password')return 'Code trop faible. Choisissez un autre code.';
+  if(c==='over_request_rate_limit'||e.status===429)return 'Trop de tentatives. Patientez quelques minutes puis réessayez.';
+  if(/Database error saving new user/i.test(m))return 'Inscription refusée : ce numéro (ou e-mail) ne figure pas sur la liste de la promotion, ou le code de la promotion est incorrect. Contactez l’administrateur.';
+  if(e.status===403)return 'Action non autorisée.';
+  return m||'Une erreur est survenue.';
+}
+
+/* ---------- chargement des données ---------- */
+async function loadAll(){
+  var uid=S.session&&S.session.user&&S.session.user.id;
+  if(!uid){
+    var u=await api('/auth/v1/user');
+    S.session.user=u;setSession(S.session);uid=u.id;
+  }
+  var res=await Promise.all([
+    api('/rest/v1/members?auth_user_id=eq.'+uid+'&select=id,full_name,role,is_admin'),
+    api('/rest/v1/settings?id=eq.1&select=*'),
+    api('/rest/v1/leaderboard?select=*'),
+    api('/rest/v1/public_deposits?select=id,full_name,amount,operator,created_at,validated_at&order=validated_at.desc&limit=6')
+  ]);
+  S.me=res[0][0]||null;S.settings=res[1][0]||null;S.board=res[2]||[];S.recent=res[3]||[];
+  S.names={};S.board.forEach(function(r){S.names[r.member_id]=r.full_name});
+  if(S.me){
+    S.chatSeen=Number(store.get('pf_chat_seen_'+S.me.id)||0)||0;
+    var more=await Promise.all([
+      api('/rest/v1/deposits?member_id=eq.'+S.me.id+'&select=*&order=created_at.desc'),
+      isStaff()?api('/rest/v1/deposits?status=eq.en_attente&select=id'):Promise.resolve(null),
+      api('/rest/v1/chat?select=id&id=gt.'+S.chatSeen+'&member_id=neq.'+S.me.id+'&limit=100').catch(chatProbe),
+      api('/rest/v1/chat?select=*&is_announcement=eq.true&order=id.desc&limit=1').catch(chatProbe)
+    ]);
+    S.myDeps=more[0];
+    if(more[1])S.pendingCount=more[1].length;
+    if(more[2]===false||more[3]===false){S.chatOff=true;S.unread=0;S.announce=null}
+    else{S.chatOff=false;S.unread=more[2].length;S.announce=more[3][0]||null}
+  }
+  S.loadedAt=Date.now();
+}
+function chatProbe(e){
+  if(e&&(e.code==='session'||e.code==='network'))throw e;
+  return false;
+}
+function markSeen(){
+  var mx=S.chat.length?S.chat[S.chat.length-1].id:0;
+  if(mx>S.chatSeen){S.chatSeen=mx;if(S.me)store.set('pf_chat_seen_'+S.me.id,String(mx))}
+  S.unread=0;
+}
+async function loadChat(){
+  var rows=await api('/rest/v1/chat?select=*&order=id.desc&limit=60');
+  S.chat=rows.reverse();S.chatMore=rows.length>=60;S.chatLoaded=true;markSeen();
+}
+async function pollChat(force){
+  if(!S.session||!S.me||S.chatOff||!S.chatLoaded)return;
+  if(!force&&(S.view!=='echanges'||document.hidden))return;
+  if(pollBusy)return;
+  pollBusy=true;
+  try{
+    var last=S.chat.length?S.chat[S.chat.length-1].id:0;
+    var rows=await api('/rest/v1/chat?select=*&id=gt.'+last+'&order=id.asc&limit=100');
+    if(rows.length){S.chat=S.chat.concat(rows);markSeen();updateChatList(true)}
+  }catch(e){if(force)throw e}
+  finally{pollBusy=false}
+}
+function updateChatList(stick){
+  var l=$('chatlist');if(!l)return;
+  var near=(window.innerHeight+window.scrollY)>=document.body.scrollHeight-200;
+  l.innerHTML=chatHtml();
+  if(stick&&near)window.scrollTo(0,document.body.scrollHeight);
+}
+async function loadTreso(){
+  var r=await Promise.all([
+    api('/rest/v1/deposits?status=eq.en_attente&select=*&order=created_at.asc'),
+    S.tab.treso==='confirmes'?api('/rest/v1/deposits?status=eq.confirme&select=*&order=validated_at.desc&limit=50'):Promise.resolve(S.confirmed),
+    S.tab.treso==='journal'?api('/rest/v1/audit_log?select=*&order=id.desc&limit=60'):Promise.resolve(S.audit)
+  ]);
+  S.pending=r[0];S.pendingCount=r[0].length;S.confirmed=r[1];S.audit=r[2];
+}
+async function loadAdmin(){
+  var r=await Promise.all([
+    api('/rest/v1/members?select=id,full_name,phone,email,role,is_admin,auth_user_id&order=full_name.asc'),
+    api('/rest/v1/settings?id=eq.1&select=*')
+  ]);
+  S.members=r[0];S.settings=r[1][0]||S.settings;
+  try{S.signupCode=await api('/rest/v1/rpc/get_signup_code',{method:'POST',body:{}});S.codeMissing=false}
+  catch(e){S.codeMissing=true}
+}
+async function loadView(fromBoot,force){
+  var good=true;
+  try{
+    if(!fromBoot&&(force||Date.now()-S.loadedAt>20000))await loadAll();
+    if(S.view==='tresorerie'&&isStaff())await loadTreso();
+    if(S.view==='admin'&&isAdmin())await loadAdmin();
+    if(S.view==='echanges'&&!S.chatOff){
+      if(S.chatLoaded&&!force)await pollChat(true);else await loadChat();
+      if(S.chatScroll){S.chatScroll=false;render();window.scrollTo(0,document.body.scrollHeight);return true}
+    }
+  }catch(e){
+    good=false;
+    if(e.code==='session'){render();return false}
+    if(!S.me){S.fatal={msg:frErr(e),retry:true}}
+    else toast(frErr(e),'err');
+  }
+  render();
+  return good;
+}
+
+/* ---------- calculs ---------- */
+function totals(){
+  var total=0;S.board.forEach(function(r){total+=Number(r.total)||0});
+  var n=S.board.length;
+  var target=(S.settings&&S.settings.target_amount)||CFG.DEFAULT_TARGET;
+  var goal=n*target;
+  return {total:total,n:n,target:target,goal:goal,pct:goal>0?Math.min(100,total/goal*100):0};
+}
+function myRow(){return S.board.filter(function(r){return S.me&&r.member_id===S.me.id})[0]||null}
+function streak(deps){
+  function mk(d){return d.getFullYear()*12+d.getMonth()}
+  var set={};
+  deps.forEach(function(x){if(x.status==='confirme')set[mk(new Date(x.created_at))]=1});
+  var cur=mk(new Date());
+  if(!set[cur])cur--;
+  var n=0;
+  while(set[cur]){n++;cur--}
+  return n;
+}
+function forecast(t){
+  if(t.goal<=0)return null;
+  if(t.total>=t.goal)return {done:true};
+  var st=S.settings&&S.settings.campaign_start?new Date(S.settings.campaign_start+'T00:00:00Z'):null;
+  if(!st)return null;
+  var now=new Date();
+  var el=(now.getUTCFullYear()-st.getUTCFullYear())*12+(now.getUTCMonth()-st.getUTCMonth())+1;
+  if(el<2||t.total<=0)return {wait:true};
+  var rate=t.total/el,months=Math.ceil((t.goal-t.total)/rate);
+  var d=new Date(now.getFullYear(),now.getMonth()+months,1);
+  return {date:d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})};
+}
+function badge(n){return '<span class="badge n-'+esc(String(n||'faible').toLowerCase())+'">'+esc(n||'Faible')+'</span>'}
+
+/* ---------- vues ---------- */
+function viewAuth(){
+  var su=S.authMode==='signup',ph=S.authTab==='phone';
+  var idField=ph
+    ?'<div class="field"><label for="f_id">Numéro de téléphone</label><input id="f_id" type="tel" autocomplete="tel" placeholder="+243 8X XXX XXXX"></div>'
+    :'<div class="field"><label for="f_id">Adresse e-mail</label><input id="f_id" type="email" autocomplete="email" placeholder="vous@exemple.com"></div>';
+  var pwLabel=ph?(su?'Choisissez un code PIN (6 chiffres)':'Code PIN (6 chiffres)'):(su?'Choisissez un mot de passe (8 caractères minimum)':'Mot de passe');
+  var pwAttr=ph?'type="password" inputmode="numeric" maxlength="6" autocomplete="'+(su?'new-password':'current-password')+'" placeholder="••••••"':'type="password" autocomplete="'+(su?'new-password':'current-password')+'"';
+  var pwField='<div class="field"><label for="f_pw">'+pwLabel+'</label><input id="f_pw" '+pwAttr+'></div>';
+  var extra='';
+  if(su){
+    extra='<div class="field"><label for="f_pw2">Confirmez</label><input id="f_pw2" '+pwAttr+'></div>'
+      +'<div class="field"><label for="f_code">Code de la promotion</label><input id="f_code" type="text" autocomplete="off" placeholder="Donné par l’administrateur"><span class="hint">Laissez vide si on ne vous en a pas donné.</span></div>'
+      +'<p class="hint">En vous inscrivant, vous acceptez que votre nom, vos montants confirmés et votre régularité soient visibles par toute la promotion.</p>';
+  }
+  return '<div class="auth"><div class="hero"><div class="logo">PF</div><h1>Promo Fête</h1><p>La cotisation de la fête de fin d’année, en toute transparence.</p></div>'
+    +'<div class="sheet"><h2>'+(su?'Première connexion':'Connexion')+'</h2>'
+    +'<div class="seg"><button type="button" data-act="authtab" data-v="phone" aria-pressed="'+ph+'">Numéro + PIN</button><button type="button" data-act="authtab" data-v="email" aria-pressed="'+!ph+'">E-mail</button></div>'
+    +'<form data-form="auth" novalidate style="display:flex;flex-direction:column;gap:14px">'
+    +idField+pwField+extra
+    +'<p class="err" id="autherr" role="alert"></p>'
+    +'<button class="btn primary" type="submit" id="authbtn">'+(su?'Créer mon accès':'Se connecter')+'</button></form>'
+    +'<button type="button" class="linkbtn" data-act="authmode">'+(su?'J’ai déjà un compte':'Première connexion ?')+'</button>'
+    +(su?'<p class="hint">Seuls les numéros (ou e-mails) de la liste de la promotion peuvent créer un accès.</p>':'')
+    +'</div></div>';
+}
+function topbar(eyebrow,title){
+  return '<header class="top"><div><div class="eyebrow">'+esc(eyebrow)+'</div><h1>'+esc(title)+'</h1></div>'
+    +'<div class="acts"><button type="button" class="iconbtn" data-act="refresh" aria-label="Actualiser">'+I.refresh+'</button>'
+    +'<button type="button" class="avatar" data-act="menu" aria-label="Mon compte">'+esc(initials(S.me&&S.me.full_name))+'</button></div></header>';
+}
+function viewHome(){
+  var t=totals(),mine=myRow(),fc=forecast(t);
+  var me=S.me,target=t.target;
+  var myTotal=mine?Number(mine.total):0,myPct=Math.min(100,target?myTotal/target*100:0);
+  var ms=[25,50,75,100],next=null;
+  for(var i=0;i<ms.length;i++){if(t.pct<ms[i]){next=ms[i];break}}
+  var foot=t.pct>=100?'Objectif atteint, bravo à toute la promotion !':Math.floor(t.pct)+' % atteints · prochain palier : '+next+' %';
+  var foot2='';
+  if(fc&&fc.date)foot2='À ce rythme : objectif atteint vers '+fc.date+'.';
+  else if(fc&&fc.wait)foot2='La prévision apparaîtra après quelques mois de cotisations.';
+  var markers=[25,50,75].map(function(p){return '<s style="left:'+p+'%"></s>'}).join('');
+  var sr=streak(S.myDeps),pend=S.myDeps.filter(function(d){return d.status==='en_attente'}).length;
+  var chips='<span class="chip">Mobilisation : '+esc(mine?mine.niveau:'Faible')+'</span>';
+  if(mine)chips+='<span class="chip">Score : '+esc(mine.score)+'/100</span>';
+  if(sr>0)chips+='<span class="chip">Série : '+sr+' mois</span>';
+  if(myTotal>target)chips+='<span class="chip">Geste généreux</span>';
+  var feed=S.recent.length?S.recent.map(function(r){
+    return '<div class="feed"><div class="av" aria-hidden="true">'+esc(initials(r.full_name))+'</div><span class="tx">'+esc(r.full_name)+' · '+fmt(r.amount)+' FC confirmés</span><time>'+esc(ago(r.validated_at||r.created_at))+'</time></div>';
+  }).join(''):'<div class="empty">Les dépôts confirmés apparaîtront ici.</div>';
+  return topbar('Promo Fête','Bonjour, '+givenName(me.full_name))
+    +'<section class="hero-card"><span class="lbl">Objectif de la promotion</span>'
+    +'<div class="big"><b>'+fmt(t.total)+' FC</b><span>sur '+fmt(t.goal)+' FC</span></div>'
+    +'<div class="gauge" role="img" aria-label="'+Math.floor(t.pct)+' % de l’objectif atteint"><i style="width:'+t.pct.toFixed(1)+'%"></i>'+markers+'</div>'
+    +'<div class="scale"><span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span></div>'
+    +'<span class="foot">'+esc(foot)+'</span>'+(foot2?'<span class="foot2">'+esc(foot2)+'</span>':'')+'</section>'
+    +(S.announce?'<a class="card ann-card" href="#echanges"><span class="lbl2">Annonce · '+esc(ago(S.announce.created_at))+'</span><p>'+esc(S.announce.body.length>160?S.announce.body.slice(0,160)+'…':S.announce.body)+'</p></a>':'')
+    +'<section class="card"><span class="lbl2">Ma cotisation</span>'
+    +'<div class="mine"><b>'+fmt(myTotal)+' FC</b><span>sur '+fmt(target)+' FC</span></div>'
+    +'<div class="bar" role="img" aria-label="'+Math.floor(myPct)+' % de ma cotisation"><i style="width:'+myPct.toFixed(1)+'%"></i></div>'
+    +'<div class="chips">'+chips+'</div>'
+    +(pend?'<p class="hint">'+pend+' dépôt'+(pend>1?'s':'')+' en attente de validation.</p>':'')
+    +'<a class="btn primary" href="#deposer">'+I.plus+' Déposer</a></section>'
+    +'<section><h2 class="sec">Activité récente</h2>'+feed+'</section>';
+}
+function viewDeposer(){
+  var num=S.settings&&S.settings.treasurer_number;
+  var ops=['Airtel Money','Orange Money','M-Pesa'].map(function(o){
+    return '<button type="button" data-act="op" data-v="'+o+'" aria-pressed="'+(S.op===o)+'">'+o+'</button>';
+  }).join('');
+  var mine=S.myDeps.length?S.myDeps.map(function(d){
+    var lbl={en_attente:'En attente',confirme:'Confirmé',refuse:'Refusé'}[d.status]||d.status;
+    return '<article class="card dep"><div class="l1"><b>'+fmt(d.amount)+' FC</b><span class="status st-'+esc(d.status)+'">'+lbl+'</span></div>'
+      +'<div class="l2">'+esc(d.operator)+' · '+esc(d.reference)+' · '+esc(dt(d.created_at))+'</div>'
+      +(d.status==='refuse'&&d.refusal_reason?'<div class="l2" style="color:var(--danger)">Motif : '+esc(d.refusal_reason)+'</div>':'')+'</article>';
+  }).join(''):'<div class="empty">Vous n’avez pas encore déclaré de dépôt.</div>';
+  return topbar('Promo Fête','Déclarer un dépôt')
+    +'<section class="step"><span style="font-size:13px;font-weight:800">Étape 1 · Envoyez l’argent à la trésorière</span>'
+    +'<div class="num"><span>'+(num?esc(num):'Numéro à communiquer par la trésorière')+'</span>'
+    +(num?'<button type="button" class="btn ghost sm" data-act="copy" data-v="'+esc(num)+'">Copier</button>':'')+'</div>'
+    +'<span class="hint">Étape 2 · Renseignez ensuite les informations ci-dessous.</span></section>'
+    +'<form data-form="deposit" novalidate style="display:flex;flex-direction:column;gap:14px">'
+    +'<div class="field"><label for="f_amount">Montant versé (FC)</label><input id="f_amount" type="text" inputmode="numeric" placeholder="Ex. 10 000" autocomplete="off"></div>'
+    +'<div class="field"><span class="fl">Opérateur utilisé</span><div class="ops">'+ops+'</div></div>'
+    +'<div class="field"><label for="f_ref">Identifiant de la transaction</label><input id="f_ref" type="text" placeholder="Reçu dans le SMS de confirmation" autocomplete="off"></div>'
+    +'<div class="field"><span class="fl">Capture du SMS (facultatif)</span>'
+    +'<label class="btn line sm" for="f_file" style="font-weight:600">'+I.upload+' <span id="proofName">'+(S.proof?esc(S.proof.name):'Ajouter une capture')+'</span></label>'
+    +'<input id="f_file" type="file" accept="image/*" class="sr"></div>'
+    +'<button class="btn primary" type="submit" id="depbtn">Envoyer pour validation</button>'
+    +'<p class="hint">Votre dépôt sera « en attente » jusqu’à sa validation par la trésorière ou un validateur.</p></form>'
+    +'<section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec">Mes dépôts</h2>'+mine+'</section>';
+}
+function rankRows(tab){
+  var keyf={general:function(r){return Number(r.score)},regularite:function(r){return Number(r.months_active)},montant:function(r){return Number(r.total)}}[tab];
+  var rows=S.board.slice();
+  rows.sort(function(a,b){
+    var d=keyf(b)-keyf(a);if(d)return d;
+    if(tab==='general'){d=Number(b.total)-Number(a.total);if(d)return d}
+    return String(a.full_name).localeCompare(String(b.full_name),'fr');
+  });
+  var prev=null,prevRank=0;
+  rows.forEach(function(r,i){
+    var k=keyf(r)+'|'+(tab==='general'?Number(r.total):0);
+    if(keyf(r)<=0){r._rank=null;return}
+    if(k===prev){r._rank=prevRank}else{r._rank=i+1;prevRank=i+1;prev=k}
+  });
+  return rows;
+}
+function rowHtml(r,tab){
+  var me=S.me&&r.member_id===S.me.id;
+  var rk=r._rank,cls=rk===1?' r1':rk===2?' r2':'';
+  var sub=fmt(r.total)+' FC · '+r.months_active+' mois actif'+(Number(r.months_active)>1?'s':'');
+  return '<div class="row'+(me?' me':'')+'"><div class="rk'+cls+'" aria-label="'+(rk?'Rang '+rk:'Pas encore classé')+'">'+(rk||'–')+'</div>'
+    +'<div class="mid"><span class="nm">'+esc(r.full_name)+(me?' (vous)':'')+'</span><span class="sub">'+esc(sub)+'</span></div>'+badge(r.niveau)+'</div>';
+}
+function viewBoard(){
+  var tab=S.tab.board,rows=rankRows(tab);
+  var scored=rows.filter(function(r){return r._rank});
+  var shown=S.showAll?rows:scored.slice(0,10);
+  var meRow=rows.filter(function(r){return S.me&&r.member_id===S.me.id})[0];
+  var html=shown.map(function(r){return rowHtml(r,tab)}).join('');
+  if(!S.showAll&&meRow&&shown.indexOf(meRow)<0)html+='<div style="text-align:center;color:var(--muted)" aria-hidden="true">···</div>'+rowHtml(meRow,tab);
+  if(!shown.length&&!html)html='<div class="empty">Le classement se remplira dès les premiers dépôts confirmés.</div>';
+  var tabs=[['general','Général'],['regularite','Régularité'],['montant','Montant']].map(function(x){
+    return '<button type="button" data-act="boardtab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>';
+  }).join('');
+  return topbar('Promo Fête','Classement')
+    +'<p class="hint">Score = 60 % progression + 40 % régularité. Niveaux : Faible, Moyenne, Grande, Exceptionnelle.</p>'
+    +'<div class="seg">'+tabs+'</div><div class="list">'+html+'</div>'
+    +(rows.length>scored.length||scored.length>10?'<button type="button" class="btn line sm" data-act="showall">'+(S.showAll?'Réduire la liste':'Voir toute la promotion ('+rows.length+')')+'</button>':'')
+    +'<p class="hint">Les montants et la régularité de chacun sont visibles par toute la promotion.</p>';
+}
+function depCard(d,mode){
+  var own=S.me&&d.member_id===S.me.id;
+  var lbl={en_attente:'En attente',confirme:'Confirmé',refuse:'Refusé'}[d.status];
+  var who=nameOf(d.member_id);
+  var acts='';
+  if(mode==='attente'){
+    if(own)acts='<p class="hint">C’est votre propre dépôt : un autre validateur doit le traiter.</p>';
+    else acts='<div class="acts"><button type="button" class="btn primary sm" data-act="confirm" data-id="'+esc(d.id)+'">Confirmer</button><button type="button" class="btn line sm" data-act="askrefuse" data-id="'+esc(d.id)+'">Refuser</button></div>';
+  }
+  var proof=d.proof_path?'<button type="button" class="btn ghost sm" data-act="proof" data-path="'+esc(d.proof_path)+'">Voir la capture</button>':'';
+  var val=d.status==='confirme'&&d.validated_by?'<div class="l2">Validé par '+esc(nameOf(d.validated_by))+' · '+esc(dt(d.validated_at))+'</div>':'';
+  return '<article class="card dep"><div class="l1"><b>'+esc(who)+' · '+fmt(d.amount)+' FC</b>'+(mode==='attente'?'':'<span class="status st-'+esc(d.status)+'">'+lbl+'</span>')+'</div>'
+    +'<div class="l2">'+esc(d.operator)+' · identifiant '+esc(d.reference)+' · '+esc(dt(d.created_at))+'</div>'+val+proof+acts+'</article>';
+}
+function viewTreso(){
+  var t=totals(),tab=S.tab.treso;
+  var tabs=[['attente','En attente ('+S.pendingCount+')'],['confirmes','Confirmés'],['journal','Journal']].map(function(x){
+    return '<button type="button" data-act="trestab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>';
+  }).join('');
+  var body='';
+  if(tab==='attente')body=S.pending.length?S.pending.map(function(d){return depCard(d,'attente')}).join(''):'<div class="empty">Aucun dépôt en attente.</div>';
+  else if(tab==='confirmes')body=S.confirmed.length?S.confirmed.map(function(d){return depCard(d,'confirmes')}).join(''):'<div class="empty">Aucun dépôt confirmé pour le moment.</div>';
+  else{
+    var lab={depot_declare:'Dépôt déclaré',confirme:'Dépôt confirmé',refuse:'Dépôt refusé'};
+    body=S.audit.length?S.audit.map(function(a){
+      var det=a.details||{};
+      return '<div class="row"><div class="mid"><span class="nm">'+esc(lab[a.action]||a.action)+(det.amount?' · '+fmt(det.amount)+' FC':'')+'</span>'
+        +'<span class="sub">Par '+esc(nameOf(a.actor_id))+' · '+esc(dt(a.created_at))+(det.reason?' · motif : '+esc(det.reason):'')+'</span></div></div>';
+    }).join(''):'<div class="empty">Le journal est vide.</div>';
+  }
+  return topbar('Trésorerie',S.me.role==='tresoriere'?'Espace trésorière':'Espace validateur')
+    +'<section class="hero-card" style="flex-direction:row;align-items:center;justify-content:space-between"><div><span class="lbl">Total confirmé</span><div class="big"><b>'+fmt(t.total)+' FC</b></div></div>'
+    +'<div style="text-align:right"><span class="lbl">À valider</span><div class="big" style="justify-content:flex-end"><b>'+S.pendingCount+'</b></div></div></section>'
+    +'<div class="seg">'+tabs+'</div><div class="list">'+body+'</div>'
+    +'<p class="hint">Chaque confirmation ou refus est enregistré dans le journal (qui, quand). Vous ne pouvez pas valider votre propre dépôt. Comparez toujours avec l’historique de votre compte mobile money avant de confirmer.</p>';
+}
+function viewAdmin(){
+  var s=S.settings||{};
+  var reg=S.members.filter(function(m){return m.auth_user_id}).length;
+  var list=S.members.map(function(m){
+    var contact=m.phone?fmtPhone(m.phone):(m.email||'');
+    var roles=['membre','validateur','tresoriere'].map(function(r){return '<option value="'+r+'"'+(m.role===r?' selected':'')+'>'+({membre:'Membre',validateur:'Validateur',tresoriere:'Trésorière'}[r])+'</option>'}).join('');
+    return '<div class="card mem"><div class="l1"><b>'+esc(m.full_name)+(m.is_admin?' (admin)':'')+'</b><span class="status '+(m.auth_user_id?'st-confirme':'st-en_attente')+'">'+(m.auth_user_id?'Inscrit':'Pas encore inscrit')+'</span></div>'
+      +'<div class="l2" style="font-size:12px;color:var(--muted)">'+esc(contact)+'</div>'
+      +'<select data-chg="role" data-id="'+esc(m.id)+'" aria-label="Rôle de '+esc(m.full_name)+'">'+roles+'</select></div>';
+  }).join('');
+  var code=S.codeMissing
+    ?'<p class="hint">Le code de la promotion n’est pas encore installé (correctif SQL n° 1).</p>'
+    :'<div class="field"><label for="f_codeset">Code de la promotion (demandé à l’inscription)</label><input id="f_codeset" type="text" value="'+esc(S.signupCode||'')+'" placeholder="Ex. FETE2027"><span class="hint">Donnez ce code aux membres sur le groupe de la promotion. Vide = aucun code exigé.</span></div><button type="button" class="btn ghost sm" data-act="savecode">Enregistrer le code</button>';
+  var pv='';
+  if(S.importPreview){
+    var p=S.importPreview;
+    pv='<div class="card"><b>'+p.rows.length+' ligne'+(p.rows.length>1?'s':'')+' valide'+(p.rows.length>1?'s':'')+'</b>'
+      +(p.bad.length?'<p class="err">À corriger ('+p.bad.length+') : '+esc(p.bad.slice(0,5).join(' | '))+(p.bad.length>5?' …':'')+'</p>':'')
+      +(p.rows.length?'<button type="button" class="btn primary sm" data-act="doimport">Ajouter ces '+p.rows.length+' membres</button>':'')+'</div>';
+  }
+  return topbar('Administration','Administration')
+    +'<section class="card"><h2 class="sec">Réglages</h2>'
+    +'<div class="field"><label for="f_tnum">Numéro mobile money de la trésorière</label><input id="f_tnum" type="text" value="'+esc(s.treasurer_number||'')+'" placeholder="+243 8X XXX XXXX"></div>'
+    +'<div class="field"><label for="f_target">Objectif par membre (FC)</label><input id="f_target" type="text" inputmode="numeric" value="'+esc(s.target_amount||CFG.DEFAULT_TARGET)+'"></div>'
+    +'<button type="button" class="btn primary sm" data-act="savesettings">Enregistrer les réglages</button></section>'
+    +'<section class="card"><h2 class="sec">Code de la promotion</h2>'+code+'</section>'
+    +'<section class="card"><h2 class="sec">Ajouter des membres</h2>'
+    +'<p class="hint">Une ligne par personne : <b>Nom complet ; numéro (ou e-mail) ; rôle</b>. Le rôle est facultatif (membre, validateur ou tresoriere).</p>'
+    +'<div class="field"><label for="f_import" class="sr">Liste des membres</label><textarea id="f_import" placeholder="MUKENDI KALALA Jean ; 0812345678&#10;NDAYA MULAMBA Miriam ; 0991234567 ; tresoriere"></textarea></div>'
+    +'<button type="button" class="btn ghost sm" data-act="analyze">Vérifier la liste</button>'+pv+'</section>'
+    +'<section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec">Membres ('+S.members.length+') · '+reg+' inscrit'+(reg>1?'s':'')+'</h2>'+list
+    +'<p class="hint">Pour réinitialiser le code d’un membre, supprimez son utilisateur dans Supabase (Authentication → Users) : il pourra refaire « Première connexion » avec un nouveau code. Ses dépôts sont conservés.</p></section>';
+}
+function dayLabel(iso){
+  var d=new Date(iso),t=new Date(),y=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1);
+  if(d.toDateString()===t.toDateString())return 'Aujourd’hui';
+  if(d.toDateString()===y.toDateString())return 'Hier';
+  return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+}
+function chatHtml(){
+  if(!S.chat.length)return '<div class="empty">Aucun message pour le moment. Lancez la discussion !</div>';
+  var out='',last='';
+  if(S.chatMore)out+='<button type="button" class="btn line sm" data-act="older">Voir les messages plus anciens</button>';
+  S.chat.forEach(function(m){
+    var day=new Date(m.created_at).toDateString();
+    if(day!==last){out+='<div class="day">'+esc(dayLabel(m.created_at))+'</div>';last=day}
+    var own=S.me&&m.member_id===S.me.id,can=own||isStaff()||isAdmin();
+    out+='<div class="msg'+(own?' own':'')+(m.is_announcement?' ann':'')+'">'
+      +(m.is_announcement?'<span class="annlbl">Annonce</span>':'')
+      +(own?'':'<span class="who">'+esc(m.full_name)+'</span>')
+      +'<p>'+esc(m.body)+'</p><span class="meta">'+esc(new Date(m.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))
+      +(can?' · <button type="button" class="del" data-act="delmsg" data-id="'+esc(m.id)+'">Supprimer</button>':'')+'</span></div>';
+  });
+  return out;
+}
+function viewChat(){
+  var head=topbar('Promo Fête','Échanges');
+  if(S.chatOff)return head+'<div class="empty">Les échanges ne sont pas encore activés. L’administrateur doit installer le correctif SQL.</div>';
+  var canAnn=isStaff()||isAdmin();
+  return head
+    +'<p class="hint">Espace réservé à la promotion. Restez courtois : la trésorière, les validateurs et l’administrateur peuvent supprimer un message.</p>'
+    +'<div id="chatlist">'+(S.chatLoaded?chatHtml():'<div class="empty">Chargement…</div>')+'</div>'
+    +'<form class="composer" data-form="chat" novalidate>'
+    +(canAnn?'<label class="annopt"><input type="checkbox" id="f_ann"> Publier comme annonce</label>':'')
+    +'<div class="r"><textarea id="f_msg" rows="1" maxlength="1000" placeholder="Écrire un message…" aria-label="Votre message"></textarea>'
+    +'<button class="send" type="submit" id="sendbtn" aria-label="Envoyer">'+I.send+'</button></div></form>';
+}
+function nav(){
+  var items=[['accueil','Accueil',I.home],['deposer','Déposer',I.plus],['classement','Classement',I.trophy]];
+  if(!S.chatOff)items.push(['echanges','Échanges',I.chat]);
+  if(isStaff())items.push(['tresorerie','Trésorerie',I.shield]);
+  if(isAdmin())items.push(['admin','Admin',I.users]);
+  return '<nav class="nav" aria-label="Navigation principale">'+items.map(function(x){
+    var dot='';
+    if(x[0]==='tresorerie'&&S.pendingCount)dot='<span class="dot" aria-label="'+S.pendingCount+' en attente">'+S.pendingCount+'</span>';
+    if(x[0]==='echanges'&&S.unread>0&&S.view!=='echanges')dot='<span class="dot" aria-label="'+S.unread+' nouveaux messages">'+(S.unread>9?'9+':S.unread)+'</span>';
+    return '<a href="#'+x[0]+'"'+(S.view===x[0]?' aria-current="page"':'')+'>'+x[2]+x[1]+dot+'</a>';
+  }).join('')+'</nav>';
+}
+function modal(){
+  var m=S.modal;if(!m)return '';
+  var inner='';
+  if(m.type==='menu'){
+    inner='<h3>'+esc(S.me.full_name)+'</h3><p class="hint">'+({membre:'Membre',validateur:'Validateur',tresoriere:'Trésorière'}[S.me.role])+(S.me.is_admin?' · administrateur':'')+'</p>'
+      +'<button type="button" class="btn line" data-act="pinmodal">Changer mon code</button>'
+      +'<button type="button" class="btn danger" data-act="logout">Se déconnecter</button>'
+      +'<button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
+  }else if(m.type==='pin'){
+    inner='<h3>Changer mon code</h3><form data-form="pin" novalidate style="display:flex;flex-direction:column;gap:12px">'
+      +'<div class="field"><label for="f_npw">Nouveau code (PIN à 6 chiffres, ou mot de passe de 8 caractères minimum)</label><input id="f_npw" type="password" autocomplete="new-password"></div>'
+      +'<div class="field"><label for="f_npw2">Confirmez</label><input id="f_npw2" type="password" autocomplete="new-password"></div>'
+      +'<p class="err" id="pinerr" role="alert"></p><button class="btn primary" type="submit">Enregistrer</button>'
+      +'<button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
+  }else if(m.type==='refuse'){
+    inner='<h3>Refuser ce dépôt</h3><form data-form="refuse" novalidate style="display:flex;flex-direction:column;gap:12px">'
+      +'<div class="field"><label for="f_reason">Motif (visible par le membre)</label><input id="f_reason" type="text" placeholder="Ex. Transaction introuvable sur mon compte"></div>'
+      +'<button class="btn primary" type="submit">Refuser le dépôt</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
+  }else if(m.type==='proof'){
+    inner='<h3>Capture du SMS</h3><img src="'+esc(m.url)+'" alt="Capture du SMS de confirmation"><button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
+  }
+  return '<div class="overlay" data-act="closemodal"><div class="dialog" role="dialog" aria-modal="true">'+inner+'</div></div>';
+}
+function viewFatal(){
+  var f=S.fatal;
+  return '<div class="center"><h2>'+esc(f.title||'Un problème est survenu')+'</h2><p>'+esc(f.msg)+'</p>'
+    +(f.retry?'<button type="button" class="btn primary" data-act="retry">Réessayer</button>':'')
+    +'<button type="button" class="btn line" data-act="logout">Se déconnecter</button></div>';
+}
+function snapshot(){
+  var snap={fields:{},focus:null,y:window.scrollY};
+  var app=$('app');
+  var els=app.querySelectorAll('input[id],textarea[id],select[id]');
+  for(var i=0;i<els.length;i++){
+    var e=els[i];
+    if(e.type==='file')continue;
+    snap.fields[e.id]=e.type==='checkbox'?e.checked:e.value;
+  }
+  var a=document.activeElement;
+  if(a&&a.id&&app.contains(a)){snap.focus={id:a.id,s:a.selectionStart,e:a.selectionEnd}}
+  return snap;
+}
+function restore(snap){
+  var k;
+  for(k in snap.fields){
+    var e=$(k);
+    if(!e)continue;
+    if(e.type==='checkbox')e.checked=!!snap.fields[k];
+    else if(e.value!==snap.fields[k])e.value=snap.fields[k];
+  }
+  if(snap.focus){var f=$(snap.focus.id);if(f){f.focus();try{if(snap.focus.s!=null)f.setSelectionRange(snap.focus.s,snap.focus.e)}catch(x){}}}
+  window.scrollTo(0,snap.y);
+}
+function render(){
+  var app=$('app'),snap=snapshot(),html;
+  if(!S.session)html=viewAuth();
+  else if(S.fatal)html=viewFatal();
+  else if(!S.me)html='<div class="center"><p>Chargement…</p></div>';
+  else{
+    var body;
+    switch(S.view){
+      case 'deposer':body=viewDeposer();break;
+      case 'classement':body=viewBoard();break;
+      case 'echanges':body=viewChat();break;
+      case 'tresorerie':body=viewTreso();break;
+      case 'admin':body=viewAdmin();break;
+      default:body=viewHome();
+    }
+    html='<div class="screen'+(S.view==='echanges'?' chat':'')+'">'+body+'</div>'+nav()+modal();
+  }
+  app.innerHTML=html;
+  restore(snap);
+}
+
+/* ---------- navigation ---------- */
+function route(fromBoot){
+  var h=(location.hash||'#accueil').slice(1);
+  var ok=['accueil','deposer','classement','echanges','tresorerie','admin'];
+  if(ok.indexOf(h)<0)h='accueil';
+  if(h==='tresorerie'&&!isStaff())h='accueil';
+  if(h==='admin'&&!isAdmin())h='accueil';
+  S.view=h;S.modal=null;S.showAll=false;S.chatScroll=(h==='echanges');
+  render();
+  if(h!=='echanges')window.scrollTo(0,0);
+  if(S.session&&S.me)loadView(fromBoot===true,false);
+}
+
+/* ---------- actions ---------- */
+function busy(btn,on,label){
+  if(!btn)return;
+  if(on){btn.dataset.l=btn.textContent;btn.disabled=true;btn.textContent=label||'Patientez…'}
+  else{btn.disabled=false;if(btn.dataset.l)btn.textContent=btn.dataset.l}
+}
+function authErr(m){var e=$('autherr');if(e)e.textContent=m||''}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');document.body.removeChild(a);return ok}catch(e){return false}
+}
+async function shrink(file){
+  if(!/^image\//.test(file.type))throw {message:'Le fichier doit être une image.'};
+  try{
+    var bmp=await createImageBitmap(file),max=1100,sc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    var c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej()},'image/jpeg',0.72)});
+  }catch(e){
+    if(file.size<=3*1024*1024)return file;
+    throw {message:'Image trop lourde ou format non pris en charge. Utilisez une capture d’écran.'};
+  }
+}
+async function uploadProof(file){
+  var blob=await shrink(file);
+  var path=S.session.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+  await api('/storage/v1/object/preuves/'+path,{method:'POST',headers:{'Content-Type':blob.type||'image/jpeg'},body:blob});
+  return path;
+}
+function roleFrom(s){
+  var r=String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+  if(/^tresori/.test(r))return 'tresoriere';
+  if(/^validat/.test(r))return 'validateur';
+  return 'membre';
+}
+function parseImport(text){
+  var rows=[],bad=[];
+  text.split(/\r?\n/).forEach(function(line){
+    line=line.trim();if(!line)return;
+    var p=line.split(/\s*[;\t|]\s*/);
+    if(p.length<2){bad.push(line);return}
+    var name=p[0].trim(),c=p[1].trim(),role=roleFrom(p[2]);
+    if(!name){bad.push(line);return}
+    if(c.indexOf('@')>=0){
+      c=c.toLowerCase();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){bad.push(line);return}
+      rows.push({full_name:name,email:c,role:role});
+    }else{
+      var ph=normPhone(c);
+      if(!ph){bad.push(line);return}
+      rows.push({full_name:name,phone:ph,role:role});
+    }
+  });
+  return {rows:rows,bad:bad};
+}
+
+var H={
+  authtab:function(el){S.authTab=el.dataset.v;render()},
+  authmode:function(){S.authMode=S.authMode==='login'?'signup':'login';render()},
+  refresh:async function(){
+    toast('Actualisation…');
+    if(await loadView(false,true))toast('À jour.');
+  },
+  older:async function(el){
+    el.disabled=true;
+    try{
+      var first=S.chat.length?S.chat[0].id:0,h=document.body.scrollHeight;
+      var rows=await api('/rest/v1/chat?select=*&id=lt.'+first+'&order=id.desc&limit=60');
+      S.chat=rows.reverse().concat(S.chat);S.chatMore=rows.length>=60;
+      updateChatList(false);
+      window.scrollTo(0,window.scrollY+(document.body.scrollHeight-h));
+    }catch(e){toast(frErr(e),'err');el.disabled=false}
+  },
+  delmsg:async function(el){
+    if(!window.confirm('Supprimer ce message pour tout le monde ?'))return;
+    var mid=el.dataset.id;
+    try{
+      await api('/rest/v1/rpc/delete_message',{method:'POST',body:{p_id:Number(mid)}});
+      S.chat=S.chat.filter(function(m){return String(m.id)!==mid});
+      updateChatList(false);toast('Message supprimé.');
+    }catch(e){toast(frErr(e),'err')}
+  },
+  retry:async function(){S.fatal=null;render();try{await loadAll();if(!S.me)S.fatal={title:'Compte non relié',msg:'Votre compte n’est relié à aucun membre de la liste. Contactez l’administrateur.'};route(true)}catch(e){S.fatal={msg:frErr(e),retry:true};render()}},
+  menu:function(){S.modal={type:'menu'};render()},
+  closemodal:function(el,e){if(e.target!==el&&el.classList.contains('overlay'))return;S.modal=null;render()},
+  pinmodal:function(){S.modal={type:'pin'};render()},
+  logout:async function(){try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}clearLocal();S.authMode='login';S.op=null;S.proof=null;S.importPreview=null;location.hash='';render()},
+  op:function(el){S.op=el.dataset.v;render()},
+  copy:async function(el){toast((await copyText(el.dataset.v))?'Numéro copié.':'Copie impossible : sélectionnez le numéro à la main.')},
+  boardtab:function(el){S.tab.board=el.dataset.v;render()},
+  showall:function(){S.showAll=!S.showAll;render()},
+  trestab:async function(el){S.tab.treso=el.dataset.v;render();try{await loadTreso()}catch(e){toast(frErr(e),'err')}render()},
+  proof:async function(el){
+    try{
+      var r=await api('/storage/v1/object/sign/preuves/'+el.dataset.path,{method:'POST',body:{expiresIn:300}});
+      var u=r.signedURL||'';
+      u=u.indexOf('/storage/v1')===0?u:'/storage/v1'+u;
+      S.modal={type:'proof',url:CFG.URL+u};render();
+    }catch(e){toast(frErr(e),'err')}
+  },
+  confirm:async function(el){
+    el.disabled=true;
+    try{
+      await api('/rest/v1/rpc/validate_deposit',{method:'POST',body:{p_deposit:el.dataset.id,p_decision:'confirme'}});
+    }catch(e){toast(frErr(e),'err');render();return}
+    try{await loadAll();await loadTreso()}catch(x){}
+    toast('Dépôt confirmé.');render();
+  },
+  askrefuse:function(el){S.modal={type:'refuse',id:el.dataset.id};render()},
+  savesettings:async function(el){
+    var tn=val('f_tnum').trim(),tg=parseInt(val('f_target').replace(/\D/g,''),10);
+    if(!tg||tg<=0)return toast('Objectif invalide.','err');
+    busy(el,true);
+    try{
+      await api('/rest/v1/settings?id=eq.1',{method:'PATCH',headers:{Prefer:'return=minimal'},body:{treasurer_number:tn||null,target_amount:tg}});
+      await loadAdmin();toast('Réglages enregistrés.');
+    }catch(e){toast(frErr(e),'err')}
+    busy(el,false);render();
+  },
+  savecode:async function(el){
+    busy(el,true);
+    try{
+      await api('/rest/v1/rpc/set_signup_code',{method:'POST',body:{p_code:val('f_codeset')}});
+      await loadAdmin();toast('Code enregistré.');
+    }catch(e){toast(frErr(e),'err')}
+    busy(el,false);render();
+  },
+  analyze:function(){S.importPreview=parseImport(val('f_import'));render()},
+  doimport:async function(el){
+    var p=S.importPreview;if(!p||!p.rows.length)return;
+    busy(el,true);
+    var added=0;
+    try{
+      var ph=p.rows.filter(function(r){return r.phone}),em=p.rows.filter(function(r){return r.email});
+      if(ph.length){var a=await api('/rest/v1/members?on_conflict=phone',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=representation'},body:ph});added+=(a||[]).length}
+      if(em.length){var b=await api('/rest/v1/members?on_conflict=email',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=representation'},body:em});added+=(b||[]).length}
+      var skipped=p.rows.length-added;
+      S.importPreview=null;$('f_import')&&($('f_import').value='');
+      await loadAdmin();
+      toast(added+' membre'+(added>1?'s':'')+' ajouté'+(added>1?'s':'')+(skipped?' · '+skipped+' déjà présent'+(skipped>1?'s':''):'')+'.');
+    }catch(e){toast(frErr(e),'err')}
+    busy(el,false);render();
+  }
+};
+var F={
+  chat:async function(){
+    var el=$('f_msg');if(!el)return;
+    var txt=(el.value||'').trim();
+    if(!txt)return;
+    if(txt.length>1000)return toast('Message trop long (1000 caractères maximum).','err');
+    var annEl=$('f_ann'),ann=!!(annEl&&annEl.checked),btn=$('sendbtn');
+    if(btn)btn.disabled=true;
+    try{
+      await api('/rest/v1/messages',{method:'POST',headers:{Prefer:'return=minimal'},body:{member_id:S.me.id,body:txt,is_announcement:ann}});
+      el.value='';el.style.height='auto';if(annEl)annEl.checked=false;
+      await pollChat(true);
+      window.scrollTo(0,document.body.scrollHeight);
+    }catch(e){toast(frErr(e),'err')}
+    var b2=$('sendbtn');if(b2)b2.disabled=false;
+  },
+  auth:async function(form){
+    var su=S.authMode==='signup',ph=S.authTab==='phone';
+    var idv=val('f_id').trim(),pw=val('f_pw'),email;
+    if(ph){
+      var p=normPhone(idv);
+      if(!p)return authErr('Numéro invalide. Exemple : +243 81 234 5678.');
+      if(!/^\d{6}$/.test(pw))return authErr('Le code PIN doit contenir exactement 6 chiffres.');
+      email=emailFromPhone(p);
+    }else{
+      email=idv.toLowerCase();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return authErr('Adresse e-mail invalide.');
+      if(pw.length<8)return authErr('Le mot de passe doit contenir au moins 8 caractères.');
+    }
+    if(su&&pw!==val('f_pw2'))return authErr('Les deux codes ne sont pas identiques.');
+    authErr('');
+    var btn=$('authbtn');busy(btn,true,'Connexion…');
+    try{
+      if(su){
+        var d=await api('/auth/v1/signup',{method:'POST',auth:false,body:{email:email,password:pw,data:{code:val('f_code').trim()}}});
+        if(d&&d.access_token)setSession(d);
+        else{setSession(await api('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:email,password:pw}}))}
+      }else{
+        setSession(await api('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:email,password:pw}}));
+      }
+      await loadAll();
+      S.authMode='login';
+      if(!S.me){S.fatal={title:'Compte non relié',msg:'Votre compte n’est relié à aucun membre de la liste. Contactez l’administrateur.'}}
+      location.hash='#accueil';
+      route(true);
+    }catch(e){
+      busy(btn,false);authErr(frErr(e));
+      if(e.code==='session')render();
+    }
+  },
+  deposit:async function(form){
+    var amount=parseInt(val('f_amount').replace(/\D/g,''),10),ref=val('f_ref').trim();
+    if(!amount||amount<=0)return toast('Saisissez un montant valide.','err');
+    if(amount>10000000)return toast('Montant trop élevé. Vérifiez la saisie.','err');
+    if(!S.op)return toast('Choisissez l’opérateur utilisé.','err');
+    if(ref.length<4)return toast('L’identifiant de la transaction doit contenir au moins 4 caractères.','err');
+    var btn=$('depbtn');busy(btn,true,'Envoi…');
+    try{
+      var proof=null;
+      if(S.proof)proof=await uploadProof(S.proof);
+      await api('/rest/v1/deposits',{method:'POST',headers:{Prefer:'return=minimal'},body:{member_id:S.me.id,amount:amount,operator:S.op,reference:ref,proof_path:proof}});
+      $('f_amount').value='';$('f_ref').value='';S.op=null;S.proof=null;
+      try{S.myDeps=await api('/rest/v1/deposits?member_id=eq.'+S.me.id+'&select=*&order=created_at.desc')}catch(x){}
+      toast('Dépôt envoyé. Il est en attente de validation.');
+    }catch(e){toast(frErr(e),'err')}
+    busy(btn,false);render();
+  },
+  refuse:async function(){
+    var reason=val('f_reason').trim(),id=S.modal&&S.modal.id;
+    if(!reason)return toast('Indiquez un motif.','err');
+    try{
+      await api('/rest/v1/rpc/validate_deposit',{method:'POST',body:{p_deposit:id,p_decision:'refuse',p_reason:reason}});
+    }catch(e){toast(frErr(e),'err');render();return}
+    S.modal=null;
+    try{await loadAll();await loadTreso()}catch(x){}
+    toast('Dépôt refusé.');render();
+  },
+  pin:async function(){
+    var a=val('f_npw'),b=val('f_npw2'),er=$('pinerr');
+    if(a!==b){er.textContent='Les deux codes ne sont pas identiques.';return}
+    if(a.length<6){er.textContent='Au moins 6 caractères.';return}
+    try{
+      await api('/auth/v1/user',{method:'PUT',body:{password:a}});
+      S.modal=null;toast('Code modifié.');render();
+    }catch(e){er.textContent=frErr(e)}
+  }
+};
+
+/* ---------- écouteurs ---------- */
+function start(){
+  var app=$('app');
+  app.addEventListener('click',function(e){
+    var el=e.target.closest('[data-act]');
+    if(!el)return;
+    var f=H[el.dataset.act];
+    if(f)f(el,e);
+  });
+  app.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=F[e.target.dataset.form];
+    if(f)f(e.target);
+  });
+  app.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.id==='f_file'){
+      S.proof=t.files&&t.files[0]||null;
+      var n=$('proofName');if(n)n.textContent=S.proof?S.proof.name:'Ajouter une capture';
+      return;
+    }
+    if(t.dataset&&t.dataset.chg==='role'){
+      var role=t.value,id=t.dataset.id;
+      api('/rest/v1/members?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:{role:role}})
+        .then(function(){toast('Rôle modifié.');return loadAdmin()}).then(render)
+        .catch(function(er){toast(frErr(er),'err');loadAdmin().then(render)});
+    }
+  });
+  app.addEventListener('input',function(e){
+    if(e.target.id==='f_amount'){
+      e.target.value=e.target.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    }
+    if(e.target.id==='f_msg'){e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'}
+  });
+  app.addEventListener('keydown',function(e){
+    if(e.target.id==='f_msg'&&e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();F.chat()}
+  });
+  window.addEventListener('hashchange',function(){route(false)});
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'&&S.session&&S.me&&Date.now()-S.loadedAt>60000&&!S.modal){loadView(false,true)}
+  });
+  setInterval(function(){pollChat(false)},POLL);
+  var raw=store.get('pf_session');
+  if(raw){try{S.session=JSON.parse(raw)}catch(e){S.session=null}}
+  if(S.session&&S.session.access_token){
+    loadAll().then(function(){
+      if(!S.me){S.fatal={title:'Compte non relié',msg:'Votre compte n’est relié à aucun membre de la liste. Contactez l’administrateur.'}}
+      route(true);
+    }).catch(function(e){
+      if(e.code==='session'||e.status===401){clearLocal();render()}
+      else{S.fatal={msg:frErr(e),retry:true};render()}
+    });
+  }else{S.session=null;render()}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</body>
+</html>
