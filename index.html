@@ -100,10 +100,10 @@ h2.sec{font-size:15px;font-weight:800}
 .dep .acts{display:flex;gap:8px}
 .dep .acts .btn{flex:1}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-.nav a{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:0 2px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none}
-.nav a[aria-current="page"]{color:var(--green);font-weight:800}
+.nav a,.nav .navbtn{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:0 2px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit}
+.nav a[aria-current="page"],.nav .navbtn[aria-current="page"]{color:var(--green);font-weight:800}
 .nav .dot{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--danger);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.screen.chat{padding-bottom:176px}
+.screen.chat{padding-bottom:236px}
 #chatlist{display:flex;flex-direction:column;gap:8px}
 .day{align-self:center;font-size:12px;font-weight:600;color:var(--muted);margin:8px 0 2px;text-transform:capitalize}
 .msg{max-width:86%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
@@ -146,6 +146,44 @@ h2.sec{font-size:15px;font-weight:800}
 .mem select{min-height:44px;border:1px solid var(--field);border-radius:10px;padding:0 8px;background:#fff;font-size:14px}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:14px}
 .kv b{font-weight:800}
+.msg .quote{display:flex;flex-direction:column;gap:1px;text-align:left;width:100%;background:rgba(18,112,91,.10);border:0;border-left:3px solid var(--green);border-radius:8px;padding:5px 8px;margin-bottom:3px;cursor:pointer;font-size:12px;color:inherit}
+.msg .quote b{font-weight:800;font-size:12px;color:var(--green-d)}
+.msg .quote span{overflow-wrap:anywhere;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.msg .quote.gone{cursor:default;font-style:italic;opacity:.8}
+.msg.own .quote{background:rgba(255,255,255,.18);border-left-color:var(--gold)}
+.msg.own .quote b{color:#fff}
+.msg.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+.msg .macts{display:flex;gap:14px;align-items:center}
+.msg .mact{background:none;border:0;padding:10px 0;margin:-6px 0;font-size:11px;text-decoration:underline;color:inherit;cursor:pointer}
+.replybar{display:flex;align-items:center;gap:8px;background:var(--green-l);border-left:3px solid var(--green);border-radius:8px;padding:6px 8px;font-size:12px}
+.replybar .rb{flex:1;min-width:0;display:flex;flex-direction:column}
+.replybar b{font-weight:800;color:var(--green-d)}
+.replybar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.replybar button{width:44px;height:44px;border:0;background:none;font-size:18px;cursor:pointer;margin:-8px -8px -8px 0}
+.lockbar{background:var(--gold-l);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600}
+.composer.locked{text-align:center;font-size:13px;font-weight:600;color:var(--muted);padding:16px 12px}
+.sumrow{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--green-l)}
+.sumrow div{display:flex;flex-direction:column;gap:2px}
+.sumrow b{font-size:14px;color:#fff;white-space:nowrap}
+.exp{display:flex;flex-direction:column;gap:10px}
+.exp .l1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.exp .l1 b{font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.exp .amt{font-size:16px;font-weight:800;white-space:nowrap}
+.exp .l2{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.exp p.just{font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.vbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.vbar i{display:block;height:100%}
+.vbar .y{background:var(--green)}.vbar .n{background:var(--danger)}
+.vcount{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.vbtns{display:flex;gap:8px}
+.vbtns button{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--field);background:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.vbtns .yes[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.vbtns .no[aria-pressed="true"]{background:var(--danger);border-color:var(--danger);color:#fff}
+.vbtns button:disabled{opacity:.55}
+.st-adopte{background:var(--green-l);color:var(--green-d)}.st-vote{background:var(--gold-l)}.st-paye{background:var(--green);color:#fff}.st-rejete,.st-annule{background:var(--danger-l);color:var(--danger)}
+.mem .acts{display:flex;gap:8px;flex-wrap:wrap}
+.mem .acts .btn{flex:1;min-width:140px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:520px){.nav{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 </style>
@@ -155,7 +193,7 @@ h2.sec{font-size:15px;font-weight:800}
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:24px">Cette application a besoin de JavaScript pour fonctionner.</p></noscript>
 <script>
-/* PROMO FÊTE : version 1
+/* PROMO FÊTE : version 2
    L'URL et la clé ci-dessous sont PUBLIQUES par conception : la sécurité repose sur
    les règles de la base de données. Ne jamais y mettre la clé « secret » ou « service_role ». */
 (function(){
@@ -189,7 +227,9 @@ var I={
   copy:ico('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'),
   upload:ico('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/>'),
   chat:ico('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
-  send:ico('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>')
+  send:ico('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>'),
+  wallet:ico('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2"/>'),
+  more:ico('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>')
 };
 function ago(iso){
   var d=new Date(iso),s=(Date.now()-d.getTime())/1000;
@@ -236,14 +276,19 @@ function toast(msg,kind){
 var S={
   session:null,me:null,settings:null,board:[],recent:[],myDeps:[],names:{},
   pending:[],pendingCount:0,confirmed:[],audit:[],members:[],
-  view:'accueil',tab:{board:'general',treso:'attente'},showAll:false,
+  view:'accueil',tab:{board:'general',treso:'attente',budget:'votes'},showAll:false,
   authMode:'login',authTab:'phone',op:null,proof:null,modal:null,
   signupCode:null,codeMissing:false,importPreview:null,fatal:null,loadedAt:0,
-  chat:[],chatMore:false,chatLoaded:false,chatSeen:0,unread:0,announce:null,chatOff:false,chatScroll:false
+  chat:[],chatMore:false,chatLoaded:false,chatSeen:0,unread:0,announce:null,chatOff:false,chatScroll:false,
+  replyTo:null,budget:{lines:[],exp:[],sum:null},budgetOff:false,openVotes:0,receipt:null
 };
 var POLL=window.__PF_POLL||15000,pollBusy=false;
 function isStaff(){return !!S.me&&(S.me.role==='validateur'||S.me.role==='tresoriere')}
 function isAdmin(){return !!S.me&&!!S.me.is_admin}
+function isOwner(){return !!S.me&&!!S.me.is_owner}
+function v2(){return !!S.settings&&('chat_locked' in S.settings)}
+function chatLocked(){return !!(S.settings&&S.settings.chat_locked)}
+function canManageBudget(){return isStaff()||isAdmin()}
 function nameOf(id){return S.names[id]||'—'}
 
 /* ---------- réseau ---------- */
@@ -262,7 +307,8 @@ function clearLocal(){
   S.session=null;S.me=null;S.settings=null;S.board=[];S.recent=[];S.myDeps=[];S.pending=[];S.pendingCount=0;
   S.confirmed=[];S.audit=[];S.members=[];S.modal=null;S.fatal=null;
   S.chat=[];S.chatMore=false;S.chatLoaded=false;S.unread=0;S.announce=null;S.chatOff=false;
-  S.tab={board:'general',treso:'attente'};S.showAll=false;S.signupCode=null;
+  S.replyTo=null;S.budget={lines:[],exp:[],sum:null};S.budgetOff=false;S.openVotes=0;S.receipt=null;
+  S.tab={board:'general',treso:'attente',budget:'votes'};S.showAll=false;S.signupCode=null;
   store.del('pf_session');
 }
 async function refreshSession(){
@@ -334,7 +380,7 @@ async function loadAll(){
     S.session.user=u;setSession(S.session);uid=u.id;
   }
   var res=await Promise.all([
-    api('/rest/v1/members?auth_user_id=eq.'+uid+'&select=id,full_name,role,is_admin'),
+    api('/rest/v1/members?auth_user_id=eq.'+uid+'&select=*'),
     api('/rest/v1/settings?id=eq.1&select=*'),
     api('/rest/v1/leaderboard?select=*'),
     api('/rest/v1/public_deposits?select=id,full_name,amount,operator,created_at,validated_at&order=validated_at.desc&limit=6')
@@ -347,12 +393,15 @@ async function loadAll(){
       api('/rest/v1/deposits?member_id=eq.'+S.me.id+'&select=*&order=created_at.desc'),
       isStaff()?api('/rest/v1/deposits?status=eq.en_attente&select=id'):Promise.resolve(null),
       api('/rest/v1/chat?select=id&id=gt.'+S.chatSeen+'&member_id=neq.'+S.me.id+'&limit=100').catch(chatProbe),
-      api('/rest/v1/chat?select=*&is_announcement=eq.true&order=id.desc&limit=1').catch(chatProbe)
+      api('/rest/v1/chat?select=*&is_announcement=eq.true&order=id.desc&limit=1').catch(chatProbe),
+      api('/rest/v1/expenses?select=id,my_vote&etat=eq.vote').catch(chatProbe)
     ]);
     S.myDeps=more[0];
     if(more[1])S.pendingCount=more[1].length;
     if(more[2]===false||more[3]===false){S.chatOff=true;S.unread=0;S.announce=null}
     else{S.chatOff=false;S.unread=more[2].length;S.announce=more[3][0]||null}
+    if(more[4]===false){S.budgetOff=true;S.openVotes=0}
+    else{S.budgetOff=false;S.openVotes=more[4].filter(function(x){return x.my_vote==null}).length}
   }
   S.loadedAt=Date.now();
 }
@@ -376,8 +425,14 @@ async function pollChat(force){
   pollBusy=true;
   try{
     var last=S.chat.length?S.chat[S.chat.length-1].id:0;
-    var rows=await api('/rest/v1/chat?select=*&id=gt.'+last+'&order=id.asc&limit=100');
-    if(rows.length){S.chat=S.chat.concat(rows);markSeen();updateChatList(true)}
+    var rr=await Promise.all([
+      api('/rest/v1/chat?select=*&id=gt.'+last+'&order=id.asc&limit=100'),
+      v2()?api('/rest/v1/settings?id=eq.1&select=chat_locked').catch(function(){return null}):Promise.resolve(null)
+    ]);
+    var rows=rr[0],lk=rr[1]&&rr[1][0],lockChanged=false;
+    if(lk&&S.settings&&S.settings.chat_locked!==lk.chat_locked){S.settings.chat_locked=lk.chat_locked;lockChanged=true;if(lk.chat_locked&&!(isStaff()||isAdmin()))S.replyTo=null}
+    if(rows.length){S.chat=S.chat.concat(rows);markSeen()}
+    if(lockChanged)render();else if(rows.length)updateChatList(true)
   }catch(e){if(force)throw e}
   finally{pollBusy=false}
 }
@@ -397,12 +452,21 @@ async function loadTreso(){
 }
 async function loadAdmin(){
   var r=await Promise.all([
-    api('/rest/v1/members?select=id,full_name,phone,email,role,is_admin,auth_user_id&order=full_name.asc'),
+    api('/rest/v1/members?select=*&order=full_name.asc'),
     api('/rest/v1/settings?id=eq.1&select=*')
   ]);
   S.members=r[0];S.settings=r[1][0]||S.settings;
   try{S.signupCode=await api('/rest/v1/rpc/get_signup_code',{method:'POST',body:{}});S.codeMissing=false}
   catch(e){S.codeMissing=true}
+}
+async function loadBudget(){
+  var r=await Promise.all([
+    api('/rest/v1/budget_lines?select=*&order=id.asc'),
+    api('/rest/v1/expenses?select=*&order=id.desc&limit=100'),
+    api('/rest/v1/budget_summary?select=*')
+  ]);
+  S.budget={lines:r[0]||[],exp:r[1]||[],sum:(r[2]&&r[2][0])||{collected:0,spent:0,committed:0}};
+  S.openVotes=S.budget.exp.filter(function(e){return e.etat==='vote'&&e.my_vote==null}).length;
 }
 async function loadView(fromBoot,force){
   var good=true;
@@ -410,6 +474,7 @@ async function loadView(fromBoot,force){
     if(!fromBoot&&(force||Date.now()-S.loadedAt>20000))await loadAll();
     if(S.view==='tresorerie'&&isStaff())await loadTreso();
     if(S.view==='admin'&&isAdmin())await loadAdmin();
+    if(S.view==='budget'&&!S.budgetOff)await loadBudget();
     if(S.view==='echanges'&&!S.chatOff){
       if(S.chatLoaded&&!force)await pollChat(true);else await loadChat();
       if(S.chatScroll){S.chatScroll=false;render();window.scrollTo(0,document.body.scrollHeight);return true}
@@ -513,6 +578,7 @@ function viewHome(){
     +'<div class="gauge" role="img" aria-label="'+Math.floor(t.pct)+' % de l’objectif atteint"><i style="width:'+t.pct.toFixed(1)+'%"></i>'+markers+'</div>'
     +'<div class="scale"><span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span></div>'
     +'<span class="foot">'+esc(foot)+'</span>'+(foot2?'<span class="foot2">'+esc(foot2)+'</span>':'')+'</section>'
+    +(S.openVotes>0&&!S.budgetOff?'<a class="card ann-card" href="#budget"><span class="lbl2">Budget · à voter</span><p>'+S.openVotes+(S.openVotes>1?' demandes de dépense attendent':' demande de dépense attend')+' votre vote.</p></a>':'')
     +(S.announce?'<a class="card ann-card" href="#echanges"><span class="lbl2">Annonce · '+esc(ago(S.announce.created_at))+'</span><p>'+esc(S.announce.body.length>160?S.announce.body.slice(0,160)+'…':S.announce.body)+'</p></a>':'')
     +'<section class="card"><span class="lbl2">Ma cotisation</span>'
     +'<div class="mine"><b>'+fmt(myTotal)+' FC</b><span>sur '+fmt(target)+' FC</span></div>'
@@ -612,11 +678,12 @@ function viewTreso(){
   if(tab==='attente')body=S.pending.length?S.pending.map(function(d){return depCard(d,'attente')}).join(''):'<div class="empty">Aucun dépôt en attente.</div>';
   else if(tab==='confirmes')body=S.confirmed.length?S.confirmed.map(function(d){return depCard(d,'confirmes')}).join(''):'<div class="empty">Aucun dépôt confirmé pour le moment.</div>';
   else{
-    var lab={depot_declare:'Dépôt déclaré',confirme:'Dépôt confirmé',refuse:'Dépôt refusé'};
+    var lab={depot_declare:'Dépôt déclaré',confirme:'Dépôt confirmé',refuse:'Dépôt refusé',membre_supprime:'Membre supprimé',admin_nomme:'Sous-administrateur nommé',admin_retire:'Droits d’administrateur retirés',chat_ferme:'Échanges fermés',chat_ouvert:'Échanges rouverts',depense_creee:'Demande de dépense',depense_payee:'Dépense payée',depense_annulee:'Demande annulée'};
     body=S.audit.length?S.audit.map(function(a){
       var det=a.details||{};
-      return '<div class="row"><div class="mid"><span class="nm">'+esc(lab[a.action]||a.action)+(det.amount?' · '+fmt(det.amount)+' FC':'')+'</span>'
-        +'<span class="sub">Par '+esc(nameOf(a.actor_id))+' · '+esc(dt(a.created_at))+(det.reason?' · motif : '+esc(det.reason):'')+'</span></div></div>';
+      var who=nameOf(a.actor_id);if(who==='—'&&det.by)who=det.by;
+      return '<div class="row"><div class="mid"><span class="nm">'+esc(lab[a.action]||a.action)+(det.amount?' · '+fmt(det.amount)+' FC':'')+(det.title?' · '+esc(det.title):'')+(det.name?' · '+esc(det.name):'')+'</span>'
+        +'<span class="sub">Par '+esc(who)+' · '+esc(dt(a.created_at))+(det.reason?' · motif : '+esc(det.reason):'')+'</span></div></div>';
     }).join(''):'<div class="empty">Le journal est vide.</div>';
   }
   return topbar('Trésorerie',S.me.role==='tresoriere'?'Espace trésorière':'Espace validateur')
@@ -628,12 +695,20 @@ function viewTreso(){
 function viewAdmin(){
   var s=S.settings||{};
   var reg=S.members.filter(function(m){return m.auth_user_id}).length;
+  var v=v2(),own=isOwner();
   var list=S.members.map(function(m){
     var contact=m.phone?fmtPhone(m.phone):(m.email||'');
     var roles=['membre','validateur','tresoriere'].map(function(r){return '<option value="'+r+'"'+(m.role===r?' selected':'')+'>'+({membre:'Membre',validateur:'Validateur',tresoriere:'Trésorière'}[r])+'</option>'}).join('');
-    return '<div class="card mem"><div class="l1"><b>'+esc(m.full_name)+(m.is_admin?' (admin)':'')+'</b><span class="status '+(m.auth_user_id?'st-confirme':'st-en_attente')+'">'+(m.auth_user_id?'Inscrit':'Pas encore inscrit')+'</span></div>'
+    var tag=m.is_owner?' (propriétaire)':(m.is_admin?' (sous-admin)':'');
+    var acts='';
+    if(v){
+      if(own&&!m.is_owner)acts+='<button type="button" class="btn line sm" data-act="toggleadmin" data-id="'+esc(m.id)+'" data-v="'+(m.is_admin?'0':'1')+'" data-name="'+esc(m.full_name)+'">'+(m.is_admin?'Retirer l’accès admin':'Nommer sous-administrateur')+'</button>';
+      if(!m.is_owner&&m.id!==S.me.id&&(!m.is_admin||own))acts+='<button type="button" class="btn danger sm" data-act="askdelmember" data-id="'+esc(m.id)+'" data-name="'+esc(m.full_name)+'">Supprimer</button>';
+    }
+    return '<div class="card mem"><div class="l1"><b>'+esc(m.full_name)+tag+'</b><span class="status '+(m.auth_user_id?'st-confirme':'st-en_attente')+'">'+(m.auth_user_id?'Inscrit':'Pas encore inscrit')+'</span></div>'
       +'<div class="l2" style="font-size:12px;color:var(--muted)">'+esc(contact)+'</div>'
-      +'<select data-chg="role" data-id="'+esc(m.id)+'" aria-label="Rôle de '+esc(m.full_name)+'">'+roles+'</select></div>';
+      +'<select data-chg="role" data-id="'+esc(m.id)+'" aria-label="Rôle de '+esc(m.full_name)+'">'+roles+'</select>'
+      +(acts?'<div class="acts">'+acts+'</div>':'')+'</div>';
   }).join('');
   var code=S.codeMissing
     ?'<p class="hint">Le code de la promotion n’est pas encore installé (correctif SQL n° 1).</p>'
@@ -646,6 +721,7 @@ function viewAdmin(){
       +(p.rows.length?'<button type="button" class="btn primary sm" data-act="doimport">Ajouter ces '+p.rows.length+' membres</button>':'')+'</div>';
   }
   return topbar('Administration','Administration')
+    +(v?'':'<div class="card ann-card"><p>La mise à jour n° 2 (suppression de membres, sous-administrateurs, budget et votes) n’est pas encore installée dans Supabase.</p></div>')
     +'<section class="card"><h2 class="sec">Réglages</h2>'
     +'<div class="field"><label for="f_tnum">Numéro mobile money de la trésorière</label><input id="f_tnum" type="text" value="'+esc(s.treasurer_number||'')+'" placeholder="+243 8X XXX XXXX"></div>'
     +'<div class="field"><label for="f_target">Objectif par membre (FC)</label><input id="f_target" type="text" inputmode="numeric" value="'+esc(s.target_amount||CFG.DEFAULT_TARGET)+'"></div>'
@@ -656,7 +732,8 @@ function viewAdmin(){
     +'<div class="field"><label for="f_import" class="sr">Liste des membres</label><textarea id="f_import" placeholder="MUKENDI KALALA Jean ; 0812345678&#10;NDAYA MULAMBA Miriam ; 0991234567 ; tresoriere"></textarea></div>'
     +'<button type="button" class="btn ghost sm" data-act="analyze">Vérifier la liste</button>'+pv+'</section>'
     +'<section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec">Membres ('+S.members.length+') · '+reg+' inscrit'+(reg>1?'s':'')+'</h2>'+list
-    +'<p class="hint">Pour réinitialiser le code d’un membre, supprimez son utilisateur dans Supabase (Authentication → Users) : il pourra refaire « Première connexion » avec un nouveau code. Ses dépôts sont conservés.</p></section>';
+    +(v?'<p class="hint">'+(own?'Vous êtes le propriétaire : vous seul pouvez nommer ou retirer des sous-administrateurs, qui peuvent gérer les membres, les réglages et le budget. ':'')+'Supprimer un membre efface son accès et ses messages ; c’est impossible s’il a déjà déclaré des dépôts (la comptabilité est conservée). Pour lui rendre la main sur son compte, il suffit de le supprimer puis de le rajouter dans la liste.</p>':'')
+    +'<p class="hint">Si un membre oublie son code, supprimez-le puis rajoutez-le avec le même numéro, ou supprimez seulement son utilisateur dans Supabase (Authentication → Users) : il pourra refaire « Première connexion » avec un nouveau code. Ses dépôts sont conservés.</p></section>';
 }
 function dayLabel(iso){
   var d=new Date(iso),t=new Date(),y=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1);
@@ -664,6 +741,12 @@ function dayLabel(iso){
   if(d.toDateString()===y.toDateString())return 'Hier';
   return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 }
+function replyBarHtml(){
+  var r=S.replyTo;if(!r)return '';
+  return '<div class="replybar"><div class="rb"><b>Réponse à '+esc(r.name)+'</b><span>'+esc(r.body)+'</span></div><button type="button" data-act="cancelreply" aria-label="Annuler la réponse">✕</button></div>';
+}
+function updateReplyBar(){var b=$('replybar');if(b)b.innerHTML=replyBarHtml()}
+function canPost(){return !chatLocked()||isStaff()||isAdmin()}
 function chatHtml(){
   if(!S.chat.length)return '<div class="empty">Aucun message pour le moment. Lancez la discussion !</div>';
   var out='',last='';
@@ -672,43 +755,148 @@ function chatHtml(){
     var day=new Date(m.created_at).toDateString();
     if(day!==last){out+='<div class="day">'+esc(dayLabel(m.created_at))+'</div>';last=day}
     var own=S.me&&m.member_id===S.me.id,can=own||isStaff()||isAdmin();
-    out+='<div class="msg'+(own?' own':'')+(m.is_announcement?' ann':'')+'">'
+    var quote='';
+    if(m.reply_to){
+      quote=m.reply_body!=null?'<button type="button" class="quote" data-act="gotomsg" data-id="'+esc(m.reply_to)+'"><b>'+esc(m.reply_name||'—')+'</b><span>'+esc(m.reply_body)+'</span></button>'
+        :'<span class="quote gone">Message supprimé</span>';
+    }
+    var acts=(v2()&&canPost()?'<button type="button" class="mact" data-act="reply" data-id="'+esc(m.id)+'">Répondre</button>':'')
+      +(can?'<button type="button" class="mact" data-act="delmsg" data-id="'+esc(m.id)+'">Supprimer</button>':'');
+    out+='<div class="msg'+(own?' own':'')+(m.is_announcement?' ann':'')+'" id="m'+esc(m.id)+'">'
       +(m.is_announcement?'<span class="annlbl">Annonce</span>':'')
       +(own?'':'<span class="who">'+esc(m.full_name)+'</span>')
-      +'<p>'+esc(m.body)+'</p><span class="meta">'+esc(new Date(m.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))
-      +(can?' · <button type="button" class="del" data-act="delmsg" data-id="'+esc(m.id)+'">Supprimer</button>':'')+'</span></div>';
+      +quote+'<p>'+esc(m.body)+'</p><span class="meta">'+esc(new Date(m.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))+'</span>'
+      +(acts?'<span class="macts meta">'+acts+'</span>':'')+'</div>';
   });
   return out;
 }
 function viewChat(){
   var head=topbar('Promo Fête','Échanges');
   if(S.chatOff)return head+'<div class="empty">Les échanges ne sont pas encore activés. L’administrateur doit installer le correctif SQL.</div>';
-  var canAnn=isStaff()||isAdmin();
+  var canAnn=isStaff()||isAdmin(),locked=chatLocked();
+  var lockBtn=(v2()&&canAnn)?'<button type="button" class="btn line sm" data-act="lockchat">'+(locked?'Rouvrir les échanges aux membres':'Fermer les échanges aux membres')+'</button>':'';
+  var lockNote=locked?'<div class="lockbar">'+(canAnn?'Les échanges sont fermés : les membres peuvent lire mais pas écrire.':'Les échanges sont fermés. Seuls la trésorière, les validateurs et l’administrateur peuvent écrire pour le moment.')+'</div>':'';
+  var composer=(locked&&!canAnn)
+    ?'<div class="composer locked">Les échanges sont fermés pour le moment.</div>'
+    :'<form class="composer" data-form="chat" novalidate><div id="replybar">'+replyBarHtml()+'</div>'
+      +(canAnn?'<label class="annopt"><input type="checkbox" id="f_ann"> Publier comme annonce</label>':'')
+      +'<div class="r"><textarea id="f_msg" rows="1" maxlength="1000" placeholder="Écrire un message…" aria-label="Votre message"></textarea>'
+      +'<button class="send" type="submit" id="sendbtn" aria-label="Envoyer">'+I.send+'</button></div></form>';
   return head
     +'<p class="hint">Espace réservé à la promotion. Restez courtois : la trésorière, les validateurs et l’administrateur peuvent supprimer un message.</p>'
+    +lockBtn+lockNote
     +'<div id="chatlist">'+(S.chatLoaded?chatHtml():'<div class="empty">Chargement…</div>')+'</div>'
-    +'<form class="composer" data-form="chat" novalidate>'
-    +(canAnn?'<label class="annopt"><input type="checkbox" id="f_ann"> Publier comme annonce</label>':'')
-    +'<div class="r"><textarea id="f_msg" rows="1" maxlength="1000" placeholder="Écrire un message…" aria-label="Votre message"></textarea>'
-    +'<button class="send" type="submit" id="sendbtn" aria-label="Envoyer">'+I.send+'</button></div></form>';
+    +composer;
 }
-function nav(){
+function leftTxt(iso){
+  var ms=new Date(iso).getTime()-Date.now();
+  if(ms<=0)return 'terminé';
+  var m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor((m%1440)/60);
+  if(d>0)return 'dans '+d+' j '+h+' h';
+  if(h>0)return 'dans '+h+' h '+(m%60)+' min';
+  return 'dans '+Math.max(1,m)+' min';
+}
+function availNow(){
+  var sm=S.budget.sum||{collected:0,spent:0,committed:0};
+  return Math.max(0,Number(sm.collected)-Number(sm.spent)-Number(sm.committed));
+}
+function tally(e){
+  var y=Number(e.yes_count),n=Number(e.no_count),t=y+n;
+  return '<div class="vbar" role="img" aria-label="'+y+' pour, '+n+' contre"><i class="y" style="width:'+(t?y/t*100:0).toFixed(1)+'%"></i><i class="n" style="width:'+(t?n/t*100:0).toFixed(1)+'%"></i></div>'
+    +'<div class="vcount"><span>Pour : '+y+'</span><span>Contre : '+n+'</span></div>';
+}
+function expCard(e){
+  var mgr=canManageBudget(),y=Number(e.yes_count),n=Number(e.no_count),t=y+n,q=Number(e.quorum);
+  var lbl={vote:'Vote en cours',adopte:'Adoptée',paye:'Payée',rejete:'Rejetée',annule:'Annulée'}[e.etat]||e.etat;
+  var h='<article class="card exp"><div class="l1"><b>'+esc(e.title)+'</b><span class="amt">'+fmt(e.amount)+' FC</span></div>'
+    +'<div><span class="status st-'+esc(e.etat)+'">'+esc(lbl)+'</span></div>'
+    +'<div class="l2">'+(e.line_label?'Poste : '+esc(e.line_label)+' · ':'')+'Proposé par '+esc(e.created_by_name||'—')+' · '+esc(dt(e.created_at))+'</div>';
+  if(e.justification)h+='<p class="just">'+esc(e.justification)+'</p>';
+  h+=tally(e);
+  if(e.etat==='vote'){
+    h+='<div class="l2">Vote ouvert jusqu’au '+esc(dt(e.closes_at))+' ('+esc(leftTxt(e.closes_at))+'). Participation : '+t+' votant'+(t>1?'s':'')+' sur '+q+' requis. Adoptée si le quorum est atteint et s’il y a plus de « Pour » que de « Contre ».</div>'
+      +'<div class="vbtns"><button type="button" class="yes" data-act="vote" data-id="'+esc(e.id)+'" data-v="1" aria-pressed="'+(e.my_vote===true)+'">Pour</button><button type="button" class="no" data-act="vote" data-id="'+esc(e.id)+'" data-v="0" aria-pressed="'+(e.my_vote===false)+'">Contre</button></div>'
+      +'<div class="l2">'+(e.my_vote==null?'Vous n’avez pas encore voté.':'Vous avez voté '+(e.my_vote?'« Pour »':'« Contre »')+' (modifiable jusqu’à la fin du vote).')+'</div>';
+    if(mgr)h+='<button type="button" class="btn danger sm" data-act="cancelexp" data-id="'+esc(e.id)+'">Annuler la demande</button>';
+  }else if(e.etat==='adopte'){
+    h+='<div class="l2">Adoptée par les membres. '+(mgr?'':'En attente du paiement par la trésorière.')+'</div>';
+    if(mgr)h+='<div class="acts" style="display:flex;gap:8px"><button type="button" class="btn primary sm" style="flex:1" data-act="askpaid" data-id="'+esc(e.id)+'" data-title="'+esc(e.title)+'">Marquer comme payée</button><button type="button" class="btn danger sm" data-act="cancelexp" data-id="'+esc(e.id)+'">Annuler</button></div>';
+  }else if(e.etat==='paye'){
+    h+='<div class="l2">Payée le '+esc(dt(e.paid_at))+(e.paid_by_name?' par '+esc(e.paid_by_name):'')+'.</div>'
+      +(e.paid_note?'<p class="just">'+esc(e.paid_note)+'</p>':'')
+      +(e.receipt_path?'<button type="button" class="btn ghost sm" data-act="proof" data-bucket="justificatifs" data-path="'+esc(e.receipt_path)+'">Voir le justificatif</button>':'');
+  }else if(e.etat==='rejete'){
+    h+='<div class="l2">'+(t<q?'Quorum non atteint ('+t+' votant'+(t>1?'s':'')+' sur '+q+' requis).':'Il y avait au moins autant de « Contre » que de « Pour ».')+'</div>';
+  }
+  return h+'</article>';
+}
+function viewBudget(){
+  var B=S.budget,sm=B.sum||{collected:0,spent:0,committed:0},mgr=canManageBudget(),tab=S.tab.budget;
+  var open=B.exp.filter(function(e){return e.etat==='vote'});
+  var adopt=B.exp.filter(function(e){return e.etat==='adopte'});
+  var done=B.exp.filter(function(e){return e.etat==='paye'||e.etat==='rejete'||e.etat==='annule'});
+  var tabs=[['votes','Votes ('+open.length+')'],['depenses','Dépenses'],['previsions','Prévisions']].map(function(x){
+    return '<button type="button" data-act="budgettab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>';
+  }).join('');
+  var body='';
+  if(tab==='votes'){
+    if(mgr)body+='<button type="button" class="btn primary sm" data-act="newexp">'+I.plus+' Nouvelle demande de dépense</button>';
+    body+=open.length?open.map(expCard).join(''):'<div class="empty">Aucun vote en cours.</div>';
+    if(adopt.length)body+='<h2 class="sec">Adoptées, à payer</h2>'+adopt.map(expCard).join('');
+  }else if(tab==='depenses'){
+    body=done.length?done.map(expCard).join(''):'<div class="empty">Aucune dépense payée pour le moment.</div>';
+  }else{
+    var tot=0;B.lines.forEach(function(l){tot+=Number(l.planned_amount)});
+    body='<div class="card"><div class="kv"><span>Total prévu</span><b>'+fmt(tot)+' FC</b></div><div class="kv"><span>Déjà collecté</span><b>'+fmt(sm.collected)+' FC</b></div></div>';
+    body+=B.lines.length?B.lines.map(function(l){
+      var used=0;B.exp.forEach(function(e){if(String(e.line_id)===String(l.id)&&(e.etat==='vote'||e.etat==='adopte'||e.etat==='paye'))used+=Number(e.amount)});
+      var pct=Math.min(100,used/Number(l.planned_amount)*100);
+      return '<article class="card"><div class="kv"><b>'+esc(l.label)+'</b><b>'+fmt(l.planned_amount)+' FC</b></div>'
+        +'<div class="bar" role="img" aria-label="'+Math.floor(pct)+' % du poste demandé"><i style="width:'+pct.toFixed(1)+'%"></i></div>'
+        +'<div class="l2" style="font-size:12px;color:var(--muted)">Demandé ou payé : '+fmt(used)+' FC</div>'
+        +(mgr?'<div class="acts" style="display:flex;gap:8px"><button type="button" class="btn line sm" style="flex:1" data-act="editline" data-id="'+esc(l.id)+'">Modifier</button><button type="button" class="btn danger sm" data-act="delline" data-id="'+esc(l.id)+'">Supprimer</button></div>':'')+'</article>';
+    }).join(''):'<div class="empty">Le budget prévisionnel n’a pas encore été saisi.</div>';
+    if(mgr)body+='<button type="button" class="btn ghost sm" data-act="newline">Ajouter un poste au budget</button>';
+  }
+  return topbar('Promo Fête','Budget')
+    +'<section class="hero-card"><span class="lbl">Disponible pour de nouvelles dépenses</span>'
+    +'<div class="big"><b>'+fmt(availNow())+' FC</b></div>'
+    +'<div class="sumrow"><div><span>Collecté</span><b>'+fmt(sm.collected)+' FC</b></div><div><span>Engagé (votes)</span><b>'+fmt(sm.committed)+' FC</b></div><div><span>Payé</span><b>'+fmt(sm.spent)+' FC</b></div></div></section>'
+    +'<div class="seg">'+tabs+'</div>'+body
+    +'<p class="hint">Chaque dépense est proposée avec sa justification, votée par les membres, puis payée avec un justificatif visible par tous.</p>';
+}
+function navItems(){
   var items=[['accueil','Accueil',I.home],['deposer','Déposer',I.plus],['classement','Classement',I.trophy]];
   if(!S.chatOff)items.push(['echanges','Échanges',I.chat]);
+  if(!S.budgetOff)items.push(['budget','Budget',I.wallet]);
   if(isStaff())items.push(['tresorerie','Trésorerie',I.shield]);
   if(isAdmin())items.push(['admin','Admin',I.users]);
-  return '<nav class="nav" aria-label="Navigation principale">'+items.map(function(x){
-    var dot='';
-    if(x[0]==='tresorerie'&&S.pendingCount)dot='<span class="dot" aria-label="'+S.pendingCount+' en attente">'+S.pendingCount+'</span>';
-    if(x[0]==='echanges'&&S.unread>0&&S.view!=='echanges')dot='<span class="dot" aria-label="'+S.unread+' nouveaux messages">'+(S.unread>9?'9+':S.unread)+'</span>';
-    return '<a href="#'+x[0]+'"'+(S.view===x[0]?' aria-current="page"':'')+'>'+x[2]+x[1]+dot+'</a>';
-  }).join('')+'</nav>';
+  return items;
+}
+function dotCount(k){
+  if(k==='tresorerie')return S.pendingCount||0;
+  if(k==='echanges')return S.view!=='echanges'?S.unread:0;
+  if(k==='budget')return S.view!=='budget'?S.openVotes:0;
+  return 0;
+}
+function dotHtml(n){return n>0?'<span class="dot" aria-label="'+n+' à voir">'+(n>9?'9+':n)+'</span>':''}
+function nav(){
+  var items=navItems(),shown=items,hidden=[];
+  if(items.length>6){shown=items.slice(0,5);hidden=items.slice(5)}
+  var h=shown.map(function(x){
+    return '<a href="#'+x[0]+'"'+(S.view===x[0]?' aria-current="page"':'')+'>'+x[2]+x[1]+dotHtml(dotCount(x[0]))+'</a>';
+  }).join('');
+  if(hidden.length){
+    var hd=0,act=false;hidden.forEach(function(x){hd+=dotCount(x[0]);if(S.view===x[0])act=true});
+    h+='<button type="button" class="navbtn" data-act="more"'+(act?' aria-current="page"':'')+'>'+I.more+'Plus'+dotHtml(hd)+'</button>';
+  }
+  return '<nav class="nav" aria-label="Navigation principale">'+h+'</nav>';
 }
 function modal(){
   var m=S.modal;if(!m)return '';
   var inner='';
   if(m.type==='menu'){
-    inner='<h3>'+esc(S.me.full_name)+'</h3><p class="hint">'+({membre:'Membre',validateur:'Validateur',tresoriere:'Trésorière'}[S.me.role])+(S.me.is_admin?' · administrateur':'')+'</p>'
+    inner='<h3>'+esc(S.me.full_name)+'</h3><p class="hint">'+({membre:'Membre',validateur:'Validateur',tresoriere:'Trésorière'}[S.me.role])+(S.me.is_owner?' · propriétaire':(S.me.is_admin?' · administrateur':''))+'</p>'
       +'<button type="button" class="btn line" data-act="pinmodal">Changer mon code</button>'
       +'<button type="button" class="btn danger" data-act="logout">Se déconnecter</button>'
       +'<button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
@@ -723,7 +911,36 @@ function modal(){
       +'<div class="field"><label for="f_reason">Motif (visible par le membre)</label><input id="f_reason" type="text" placeholder="Ex. Transaction introuvable sur mon compte"></div>'
       +'<button class="btn primary" type="submit">Refuser le dépôt</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
   }else if(m.type==='proof'){
-    inner='<h3>Capture du SMS</h3><img src="'+esc(m.url)+'" alt="Capture du SMS de confirmation"><button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
+    inner='<h3>'+(m.bucket==='justificatifs'?'Justificatif de paiement':'Capture du SMS')+'</h3><img src="'+esc(m.url)+'" alt="Image jointe"><button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
+  }else if(m.type==='more'){
+    inner='<h3>Plus</h3>'+navItems().slice(5).map(function(x){
+      return '<a class="btn line" href="#'+x[0]+'" style="position:relative">'+x[2]+' '+esc(x[1])+dotHtml(dotCount(x[0]))+'</a>';
+    }).join('')+'<button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
+  }else if(m.type==='newexp'){
+    var lo='<option value="">Aucun poste en particulier</option>'+S.budget.lines.map(function(l){return '<option value="'+esc(l.id)+'">'+esc(l.label)+'</option>'}).join('');
+    inner='<h3>Nouvelle demande de dépense</h3><form data-form="newexp" novalidate style="display:flex;flex-direction:column;gap:12px">'
+      +'<div class="field"><label for="f_etitle">Objet de la dépense</label><input id="f_etitle" type="text" maxlength="100" placeholder="Ex. Location de la sono" autocomplete="off"></div>'
+      +'<div class="field"><label for="f_eamount">Montant demandé (FC)</label><input id="f_eamount" data-money="1" type="text" inputmode="numeric" placeholder="Ex. 50 000" autocomplete="off"></div>'
+      +'<div class="field"><label for="f_ejust">Justification (devis, fournisseur…)</label><textarea id="f_ejust" maxlength="600" style="min-height:90px" placeholder="Expliquez pourquoi et à qui l’argent sera versé"></textarea></div>'
+      +'<div class="field"><label for="f_eline">Poste du budget</label><select id="f_eline">'+lo+'</select></div>'
+      +'<div class="field"><label for="f_ehours">Durée du vote</label><select id="f_ehours"><option value="24">24 heures</option><option value="48">48 heures</option><option value="72" selected>72 heures</option><option value="168">7 jours</option></select></div>'
+      +'<p class="hint">Disponible en caisse : '+fmt(availNow())+' FC. La demande est adoptée si au moins 30 % des inscrits votent et s’il y a plus de « Pour » que de « Contre ».</p>'
+      +'<button class="btn primary" type="submit" id="expbtn">Soumettre au vote</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
+  }else if(m.type==='paid'){
+    inner='<h3>Marquer comme payée</h3><p class="hint">'+esc(m.title||'')+'</p><form data-form="paid" novalidate style="display:flex;flex-direction:column;gap:12px">'
+      +'<div class="field"><label for="f_pnote">Note de paiement</label><input id="f_pnote" type="text" maxlength="200" placeholder="À qui, comment, référence du transfert" autocomplete="off"></div>'
+      +'<div class="field"><span class="fl">Justificatif (facture, reçu, capture) — facultatif</span>'
+      +'<label class="btn line sm" for="f_receipt" style="font-weight:600">'+I.upload+' <span id="receiptName">'+(S.receipt?esc(S.receipt.name):'Ajouter une image')+'</span></label>'
+      +'<input id="f_receipt" type="file" accept="image/*" class="sr"></div>'
+      +'<button class="btn primary" type="submit" id="paidbtn">Confirmer le paiement</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
+  }else if(m.type==='line'){
+    inner='<h3>'+(m.id?'Modifier le poste':'Nouveau poste du budget')+'</h3><form data-form="line" novalidate style="display:flex;flex-direction:column;gap:12px">'
+      +'<div class="field"><label for="f_lname">Nom du poste</label><input id="f_lname" type="text" maxlength="80" value="'+esc(m.label||'')+'" placeholder="Ex. Salle, sono, boissons…" autocomplete="off"></div>'
+      +'<div class="field"><label for="f_lamt">Montant prévu (FC)</label><input id="f_lamt" data-money="1" type="text" inputmode="numeric" value="'+esc(m.amount?fmt(m.amount):'')+'" placeholder="Ex. 100 000" autocomplete="off"></div>'
+      +'<button class="btn primary" type="submit">Enregistrer</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
+  }else if(m.type==='delmember'){
+    inner='<h3>Supprimer ce membre ?</h3><p><b>'+esc(m.name)+'</b></p><p class="hint">Son accès et ses messages seront effacés. Cette action est impossible s’il a déjà déclaré des dépôts. Vous pourrez le rajouter plus tard dans la liste.</p>'
+      +'<button type="button" class="btn danger" data-act="confirmdel" data-id="'+esc(m.id)+'" id="delbtn">Oui, supprimer</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button>';
   }
   return '<div class="overlay" data-act="closemodal"><div class="dialog" role="dialog" aria-modal="true">'+inner+'</div></div>';
 }
@@ -770,6 +987,7 @@ function render(){
       case 'echanges':body=viewChat();break;
       case 'tresorerie':body=viewTreso();break;
       case 'admin':body=viewAdmin();break;
+      case 'budget':body=viewBudget();break;
       default:body=viewHome();
     }
     html='<div class="screen'+(S.view==='echanges'?' chat':'')+'">'+body+'</div>'+nav()+modal();
@@ -781,8 +999,9 @@ function render(){
 /* ---------- navigation ---------- */
 function route(fromBoot){
   var h=(location.hash||'#accueil').slice(1);
-  var ok=['accueil','deposer','classement','echanges','tresorerie','admin'];
+  var ok=['accueil','deposer','classement','echanges','budget','tresorerie','admin'];
   if(ok.indexOf(h)<0)h='accueil';
+  if(h==='budget'&&S.budgetOff)h='accueil';
   if(h==='tresorerie'&&!isStaff())h='accueil';
   if(h==='admin'&&!isAdmin())h='accueil';
   S.view=h;S.modal=null;S.showAll=false;S.chatScroll=(h==='echanges');
@@ -814,10 +1033,10 @@ async function shrink(file){
     throw {message:'Image trop lourde ou format non pris en charge. Utilisez une capture d’écran.'};
   }
 }
-async function uploadProof(file){
+async function uploadProof(file,bucket){
   var blob=await shrink(file);
   var path=S.session.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
-  await api('/storage/v1/object/preuves/'+path,{method:'POST',headers:{'Content-Type':blob.type||'image/jpeg'},body:blob});
+  await api('/storage/v1/object/'+(bucket||'preuves')+'/'+path,{method:'POST',headers:{'Content-Type':blob.type||'image/jpeg'},body:blob});
   return path;
 }
 function roleFrom(s){
@@ -873,6 +1092,82 @@ var H={
       updateChatList(false);toast('Message supprimé.');
     }catch(e){toast(frErr(e),'err')}
   },
+  reply:function(el){
+    var m=S.chat.filter(function(x){return String(x.id)===el.dataset.id})[0];
+    if(!m)return;
+    S.replyTo={id:m.id,name:m.full_name,body:m.body.length>90?m.body.slice(0,90)+'…':m.body};
+    updateReplyBar();
+    var t=$('f_msg');if(t)t.focus();
+  },
+  cancelreply:function(){S.replyTo=null;updateReplyBar()},
+  gotomsg:function(el){
+    var t=$('m'+el.dataset.id);
+    if(!t)return toast('Ce message est plus ancien : touchez « Voir les messages plus anciens ».');
+    t.scrollIntoView({block:'center',behavior:'smooth'});
+    t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');
+  },
+  lockchat:async function(el){
+    var to=!chatLocked();
+    if(!window.confirm(to?'Fermer les échanges ? Les membres pourront lire mais plus écrire, comme dans un groupe WhatsApp réservé aux administrateurs.':'Rouvrir les échanges à tous les membres ?'))return;
+    el.disabled=true;
+    try{
+      await api('/rest/v1/rpc/set_chat_locked',{method:'POST',body:{p_locked:to}});
+      S.settings.chat_locked=to;render();toast(to?'Échanges fermés aux membres.':'Échanges rouverts.');
+    }catch(e){toast(frErr(e),'err')}
+    render();
+  },
+  toggleadmin:async function(el){
+    var on=el.dataset.v==='1',nm=el.dataset.name;
+    if(!window.confirm(on?'Nommer '+nm+' sous-administrateur ? Il pourra gérer les membres, les réglages, le budget et les échanges.':'Retirer à '+nm+' ses droits d’administrateur ?'))return;
+    el.disabled=true;
+    try{
+      await api('/rest/v1/rpc/set_admin',{method:'POST',body:{p_member:el.dataset.id,p_value:on}});
+      await loadAdmin();render();toast(on?nm+' est maintenant sous-administrateur.':'Droits d’administrateur retirés.');
+    }catch(e){toast(frErr(e),'err')}
+    render();
+  },
+  askdelmember:function(el){S.modal={type:'delmember',id:el.dataset.id,name:el.dataset.name};render()},
+  confirmdel:async function(el){
+    el.disabled=true;
+    try{
+      await api('/rest/v1/rpc/delete_member',{method:'POST',body:{p_member:el.dataset.id}});
+      S.modal=null;
+      try{await loadAdmin();await loadAll()}catch(x){}
+      render();toast('Membre supprimé.');
+    }catch(e){S.modal=null;toast(frErr(e),'err')}
+    render();
+  },
+  more:function(){S.modal={type:'more'};render()},
+  budgettab:function(el){S.tab.budget=el.dataset.v;render()},
+  vote:async function(el){
+    el.disabled=true;
+    try{
+      await api('/rest/v1/rpc/cast_vote',{method:'POST',body:{p_request:Number(el.dataset.id),p_approve:el.dataset.v==='1'}});
+      await loadBudget();render();toast('Vote enregistré.');
+    }catch(e){toast(frErr(e),'err');try{await loadBudget()}catch(x){}}
+    render();
+  },
+  cancelexp:async function(el){
+    if(!window.confirm('Annuler cette demande de dépense ?'))return;
+    el.disabled=true;
+    try{await api('/rest/v1/rpc/cancel_expense',{method:'POST',body:{p_request:Number(el.dataset.id)}});await loadBudget();render();toast('Demande annulée.')}
+    catch(e){toast(frErr(e),'err')}
+    render();
+  },
+  newexp:function(){S.modal={type:'newexp'};render()},
+  askpaid:function(el){S.receipt=null;S.modal={type:'paid',id:Number(el.dataset.id),title:el.dataset.title};render()},
+  newline:function(){S.modal={type:'line'};render()},
+  editline:function(el){
+    var l=S.budget.lines.filter(function(x){return String(x.id)===el.dataset.id})[0];
+    if(l){S.modal={type:'line',id:l.id,label:l.label,amount:l.planned_amount};render()}
+  },
+  delline:async function(el){
+    if(!window.confirm('Supprimer ce poste du budget ? Les demandes déjà faites sont conservées.'))return;
+    el.disabled=true;
+    try{await api('/rest/v1/budget_lines?id=eq.'+el.dataset.id,{method:'DELETE',headers:{Prefer:'return=minimal'}});await loadBudget();render();toast('Poste supprimé.')}
+    catch(e){toast(frErr(e),'err')}
+    render();
+  },
   retry:async function(){S.fatal=null;render();try{await loadAll();if(!S.me)S.fatal={title:'Compte non relié',msg:'Votre compte n’est relié à aucun membre de la liste. Contactez l’administrateur.'};route(true)}catch(e){S.fatal={msg:frErr(e),retry:true};render()}},
   menu:function(){S.modal={type:'menu'};render()},
   closemodal:function(el,e){if(e.target!==el&&el.classList.contains('overlay'))return;S.modal=null;render()},
@@ -885,10 +1180,11 @@ var H={
   trestab:async function(el){S.tab.treso=el.dataset.v;render();try{await loadTreso()}catch(e){toast(frErr(e),'err')}render()},
   proof:async function(el){
     try{
-      var r=await api('/storage/v1/object/sign/preuves/'+el.dataset.path,{method:'POST',body:{expiresIn:300}});
+      var bk=el.dataset.bucket||'preuves';
+      var r=await api('/storage/v1/object/sign/'+bk+'/'+el.dataset.path,{method:'POST',body:{expiresIn:300}});
       var u=r.signedURL||'';
       u=u.indexOf('/storage/v1')===0?u:'/storage/v1'+u;
-      S.modal={type:'proof',url:CFG.URL+u};render();
+      S.modal={type:'proof',url:CFG.URL+u,bucket:bk};render();
     }catch(e){toast(frErr(e),'err')}
   },
   confirm:async function(el){
@@ -944,11 +1240,20 @@ var F={
     var annEl=$('f_ann'),ann=!!(annEl&&annEl.checked),btn=$('sendbtn');
     if(btn)btn.disabled=true;
     try{
-      await api('/rest/v1/messages',{method:'POST',headers:{Prefer:'return=minimal'},body:{member_id:S.me.id,body:txt,is_announcement:ann}});
+      var payload={member_id:S.me.id,body:txt,is_announcement:ann};
+      if(S.replyTo)payload.reply_to=S.replyTo.id;
+      await api('/rest/v1/messages',{method:'POST',headers:{Prefer:'return=minimal'},body:payload});
       el.value='';el.style.height='auto';if(annEl)annEl.checked=false;
+      S.replyTo=null;updateReplyBar();
       await pollChat(true);
       window.scrollTo(0,document.body.scrollHeight);
-    }catch(e){toast(frErr(e),'err')}
+    }catch(e){
+      if(e.status===403||e.code==='42501'){
+        try{var lk=await api('/rest/v1/settings?id=eq.1&select=chat_locked');if(lk&&lk[0]&&S.settings)S.settings.chat_locked=lk[0].chat_locked}catch(x){}
+        S.replyTo=null;render();
+        toast('Les échanges sont fermés pour le moment.','err');
+      }else toast(frErr(e),'err');
+    }
     var b2=$('sendbtn');if(b2)b2.disabled=false;
   },
   auth:async function(form){
@@ -1002,6 +1307,40 @@ var F={
     }catch(e){toast(frErr(e),'err')}
     busy(btn,false);render();
   },
+  newexp:async function(){
+    var title=val('f_etitle').trim(),amt=parseInt(val('f_eamount').replace(/\D/g,''),10),just=val('f_ejust').trim(),line=val('f_eline'),hrs=parseInt(val('f_ehours'),10)||72;
+    if(title.length<3)return toast('Donnez un objet à la demande.','err');
+    if(!amt||amt<=0)return toast('Saisissez un montant valide.','err');
+    var btn=$('expbtn');busy(btn,true,'Envoi…');
+    try{
+      await api('/rest/v1/rpc/create_expense',{method:'POST',body:{p_title:title,p_amount:amt,p_justification:just||null,p_line:line?Number(line):null,p_hours:hrs}});
+      S.modal=null;await loadBudget();render();toast('Demande soumise au vote.');
+    }catch(e){busy(btn,false);toast(frErr(e),'err');return}
+    render();
+  },
+  paid:async function(){
+    var id=S.modal&&S.modal.id,note=val('f_pnote').trim();
+    if(note.length<3)return toast('Indiquez une note : à qui, comment, référence du paiement.','err');
+    var btn=$('paidbtn');busy(btn,true,'Enregistrement…');
+    try{
+      var path=null;
+      if(S.receipt)path=await uploadProof(S.receipt,'justificatifs');
+      await api('/rest/v1/rpc/mark_expense_paid',{method:'POST',body:{p_request:id,p_note:note,p_receipt:path}});
+      S.modal=null;S.receipt=null;await loadBudget();render();toast('Dépense marquée comme payée.');
+    }catch(e){busy(btn,false);toast(frErr(e),'err');return}
+    render();
+  },
+  line:async function(){
+    var name=val('f_lname').trim(),amt=parseInt(val('f_lamt').replace(/\D/g,''),10),id=S.modal&&S.modal.id;
+    if(name.length<2)return toast('Donnez un nom au poste.','err');
+    if(!amt||amt<=0||amt>100000000)return toast('Saisissez un montant valide.','err');
+    try{
+      if(id)await api('/rest/v1/budget_lines?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:{label:name,planned_amount:amt}});
+      else await api('/rest/v1/budget_lines',{method:'POST',headers:{Prefer:'return=minimal'},body:{label:name,planned_amount:amt}});
+      S.modal=null;await loadBudget();render();toast(id?'Poste modifié.':'Poste ajouté.');
+    }catch(e){toast(frErr(e),'err');return}
+    render();
+  },
   refuse:async function(){
     var reason=val('f_reason').trim(),id=S.modal&&S.modal.id;
     if(!reason)return toast('Indiquez un motif.','err');
@@ -1039,6 +1378,11 @@ function start(){
   });
   app.addEventListener('change',function(e){
     var t=e.target;
+    if(t.id==='f_receipt'){
+      S.receipt=t.files&&t.files[0]||null;
+      var rn=$('receiptName');if(rn)rn.textContent=S.receipt?S.receipt.name:'Ajouter une image';
+      return;
+    }
     if(t.id==='f_file'){
       S.proof=t.files&&t.files[0]||null;
       var n=$('proofName');if(n)n.textContent=S.proof?S.proof.name:'Ajouter une capture';
@@ -1052,7 +1396,7 @@ function start(){
     }
   });
   app.addEventListener('input',function(e){
-    if(e.target.id==='f_amount'){
+    if(e.target.id==='f_amount'||(e.target.dataset&&e.target.dataset.money)){
       e.target.value=e.target.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
     }
     if(e.target.id==='f_msg'){e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'}
