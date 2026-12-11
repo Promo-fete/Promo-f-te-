@@ -192,7 +192,10 @@ h2.sec{font-size:15px;font-weight:800}
 .mem .acts .btn{flex:1;min-width:140px}
 .ph{border-radius:50%;object-fit:cover;flex:none;background:var(--green-l);display:inline-block;vertical-align:middle}
 .ini{border-radius:50%;background:var(--green-l);color:var(--green-d);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none;vertical-align:middle}
-.msg .who{display:flex;align-items:center;gap:6px}
+.msg .who{display:block}
+.mrow{align-self:flex-start;max-width:94%;display:flex;align-items:flex-end;gap:8px}
+.mrow .mav{width:34px;flex:none;display:flex}
+.mrow .msg{max-width:none;min-width:0}
 .msg.own .who{color:#fff}
 .mem .l1 .nmx{display:flex;align-items:center;gap:10px;min-width:0}
 .avbig{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
@@ -783,7 +786,7 @@ function chatHtml(){
   if(!S.chat.length)return '<div class="empty">Aucun message pour le moment. Lancez la discussion !</div>';
   var out='',last='';
   if(S.chatMore)out+='<button type="button" class="btn line sm" data-act="older">Voir les messages plus anciens</button>';
-  S.chat.forEach(function(m){
+  S.chat.forEach(function(m,i){
     var day=new Date(m.created_at).toDateString();
     if(day!==last){out+='<div class="day">'+esc(dayLabel(m.created_at))+'</div>';last=day}
     var own=S.me&&m.member_id===S.me.id,can=own||isStaff()||isAdmin();
@@ -794,11 +797,13 @@ function chatHtml(){
     }
     var acts=(v2()&&canPost()?'<button type="button" class="mact" data-act="reply" data-id="'+esc(m.id)+'">Répondre</button>':'')
       +(can?'<button type="button" class="mact" data-act="delmsg" data-id="'+esc(m.id)+'">Supprimer</button>':'');
-    out+='<div class="msg'+(own?' own':'')+(m.is_announcement?' ann':'')+'" id="m'+esc(m.id)+'">'
+    var nx=S.chat[i+1],endRun=!nx||nx.member_id!==m.member_id||new Date(nx.created_at).toDateString()!==day;
+    var bub='<div class="msg'+(own?' own':'')+(m.is_announcement?' ann':'')+'" id="m'+esc(m.id)+'">'
       +(m.is_announcement?'<span class="annlbl">Annonce</span>':'')
-      +(own?'':'<span class="who">'+face(m.full_name,m.avatar_path,22)+'<span>'+esc(m.full_name)+'</span></span>')
+      +(own?'':'<span class="who">'+esc(m.full_name)+'</span>')
       +quote+'<p>'+esc(m.body)+'</p><span class="meta">'+esc(new Date(m.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))+'</span>'
       +(acts?'<span class="macts meta">'+acts+'</span>':'')+'</div>';
+    out+=own?bub:'<div class="mrow"><div class="mav">'+(endRun?face(m.full_name,m.avatar_path,34):'')+'</div>'+bub+'</div>';
   });
   return out;
 }
