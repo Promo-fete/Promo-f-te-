@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12705B">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Promo Fête">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex, nofollow">
 <title>Promo Fête</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2312705B'/%3E%3Ctext x='32' y='41' font-size='26' font-weight='700' text-anchor='middle' fill='%23E3A62F' font-family='sans-serif'%3EPF%3C/text%3E%3C/svg%3E">
@@ -280,7 +286,7 @@ var S={
   authMode:'login',authTab:'phone',op:null,proof:null,modal:null,
   signupCode:null,codeMissing:false,importPreview:null,fatal:null,loadedAt:0,
   chat:[],chatMore:false,chatLoaded:false,chatSeen:0,unread:0,announce:null,chatOff:false,chatScroll:false,
-  replyTo:null,budget:{lines:[],exp:[],sum:null},budgetOff:false,openVotes:0,receipt:null
+  replyTo:null,budget:{lines:[],exp:[],sum:null},budgetOff:false,openVotes:0,receipt:null,installEv:null
 };
 var POLL=window.__PF_POLL||15000,pollBusy=false;
 function isStaff(){return !!S.me&&(S.me.role==='validateur'||S.me.role==='tresoriere')}
@@ -289,6 +295,7 @@ function isOwner(){return !!S.me&&!!S.me.is_owner}
 function v2(){return !!S.settings&&('chat_locked' in S.settings)}
 function chatLocked(){return !!(S.settings&&S.settings.chat_locked)}
 function canManageBudget(){return isStaff()||isAdmin()}
+function isStandalone(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){return false}}
 function nameOf(id){return S.names[id]||'—'}
 
 /* ---------- réseau ---------- */
@@ -578,6 +585,7 @@ function viewHome(){
     +'<div class="gauge" role="img" aria-label="'+Math.floor(t.pct)+' % de l’objectif atteint"><i style="width:'+t.pct.toFixed(1)+'%"></i>'+markers+'</div>'
     +'<div class="scale"><span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span></div>'
     +'<span class="foot">'+esc(foot)+'</span>'+(foot2?'<span class="foot2">'+esc(foot2)+'</span>':'')+'</section>'
+    +(S.installEv&&!isStandalone()&&!store.get('pf_noinstall')?'<section class="card"><span class="lbl2">Application</span><p style="font-size:14px">Installez Promo Fête sur votre écran d’accueil : une icône, et l’ouverture en plein écran, comme une vraie application.</p><div style="display:flex;gap:8px"><button type="button" class="btn primary sm" style="flex:1" data-act="install">Installer</button><button type="button" class="btn line sm" data-act="noinstall">Plus tard</button></div></section>':'')
     +(S.openVotes>0&&!S.budgetOff?'<a class="card ann-card" href="#budget"><span class="lbl2">Budget · à voter</span><p>'+S.openVotes+(S.openVotes>1?' demandes de dépense attendent':' demande de dépense attend')+' votre vote.</p></a>':'')
     +(S.announce?'<a class="card ann-card" href="#echanges"><span class="lbl2">Annonce · '+esc(ago(S.announce.created_at))+'</span><p>'+esc(S.announce.body.length>160?S.announce.body.slice(0,160)+'…':S.announce.body)+'</p></a>':'')
     +'<section class="card"><span class="lbl2">Ma cotisation</span>'
@@ -678,7 +686,7 @@ function viewTreso(){
   if(tab==='attente')body=S.pending.length?S.pending.map(function(d){return depCard(d,'attente')}).join(''):'<div class="empty">Aucun dépôt en attente.</div>';
   else if(tab==='confirmes')body=S.confirmed.length?S.confirmed.map(function(d){return depCard(d,'confirmes')}).join(''):'<div class="empty">Aucun dépôt confirmé pour le moment.</div>';
   else{
-    var lab={depot_declare:'Dépôt déclaré',confirme:'Dépôt confirmé',refuse:'Dépôt refusé',membre_supprime:'Membre supprimé',admin_nomme:'Sous-administrateur nommé',admin_retire:'Droits d’administrateur retirés',chat_ferme:'Échanges fermés',chat_ouvert:'Échanges rouverts',depense_creee:'Demande de dépense',depense_payee:'Dépense payée',depense_annulee:'Demande annulée'};
+    var lab={depot_declare:'Dépôt déclaré',confirme:'Dépôt confirmé',refuse:'Dépôt refusé',membre_supprime:'Membre supprimé',admin_nomme:'Sous-administrateur nommé',admin_retire:'Droits d’administrateur retirés',chat_ferme:'Échanges fermés',chat_ouvert:'Échanges rouverts',depense_creee:'Demande de dépense',depense_payee:'Dépense payée',depense_annulee:'Demande annulée',sauvegarde:'Sauvegarde téléchargée'};
     body=S.audit.length?S.audit.map(function(a){
       var det=a.details||{};
       var who=nameOf(a.actor_id);if(who==='—'&&det.by)who=det.by;
@@ -731,9 +739,19 @@ function viewAdmin(){
     +'<p class="hint">Une ligne par personne : <b>Nom complet ; numéro (ou e-mail) ; rôle</b>. Le rôle est facultatif (membre, validateur ou tresoriere).</p>'
     +'<div class="field"><label for="f_import" class="sr">Liste des membres</label><textarea id="f_import" placeholder="MUKENDI KALALA Jean ; 0812345678&#10;NDAYA MULAMBA Miriam ; 0991234567 ; tresoriere"></textarea></div>'
     +'<button type="button" class="btn ghost sm" data-act="analyze">Vérifier la liste</button>'+pv+'</section>'
+    +backupCard()
     +'<section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec">Membres ('+S.members.length+') · '+reg+' inscrit'+(reg>1?'s':'')+'</h2>'+list
     +(v?'<p class="hint">'+(own?'Vous êtes le propriétaire : vous seul pouvez nommer ou retirer des sous-administrateurs, qui peuvent gérer les membres, les réglages et le budget. ':'')+'Supprimer un membre efface son accès et ses messages ; c’est impossible s’il a déjà déclaré des dépôts (la comptabilité est conservée). Pour lui rendre la main sur son compte, il suffit de le supprimer puis de le rajouter dans la liste.</p>':'')
     +'<p class="hint">Si un membre oublie son code, supprimez-le puis rajoutez-le avec le même numéro, ou supprimez seulement son utilisateur dans Supabase (Authentication → Users) : il pourra refaire « Première connexion » avec un nouveau code. Ses dépôts sont conservés.</p></section>';
+}
+function backupCard(){
+  var last=store.get('pf_last_backup');
+  var info=last?'Dernière sauvegarde faite depuis cet appareil : '+esc(dt(last))+'.':'Aucune sauvegarde n’a encore été faite depuis cet appareil.';
+  var old=!last||(Date.now()-new Date(last).getTime())>30*86400000;
+  return '<section class="card"><h2 class="sec">Sauvegarde</h2>'
+    +'<p class="hint">Téléchargez toutes les données de la plateforme (membres, dépôts, journal, messages, budget) dans un fichier. Conservez-le en lieu sûr : il contient les numéros de téléphone des membres.</p>'
+    +'<p class="hint"'+(old?' style="color:var(--danger);font-weight:700"':'')+'>'+info+(old?' Pensez à en faire une régulièrement.':'')+'</p>'
+    +'<button type="button" class="btn ghost sm" data-act="backup">Télécharger une sauvegarde</button></section>';
 }
 function dayLabel(iso){
   var d=new Date(iso),t=new Date(),y=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1);
@@ -1126,6 +1144,29 @@ var H={
     }catch(e){toast(frErr(e),'err')}
     render();
   },
+  install:async function(){
+    var ev=S.installEv;if(!ev)return;
+    try{ev.prompt();await ev.userChoice}catch(e){}
+    S.installEv=null;render();
+  },
+  noinstall:function(){store.set('pf_noinstall','1');render()},
+  backup:async function(el){
+    busy(el,true,'Préparation…');
+    try{
+      var data=await api('/rest/v1/rpc/export_backup',{method:'POST',body:{}});
+      var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      var d=new Date(),pad=function(n){return String(n).padStart(2,'0')};
+      var name='promo-fete-sauvegarde-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+      store.set('pf_last_backup',d.toISOString());
+      busy(el,false);render();toast('Sauvegarde téléchargée : '+name);return;
+    }catch(e){
+      busy(el,false);
+      toast((e.status===404||e.code==='PGRST202')?'La mise à jour n° 3 (script SQL) n’est pas encore installée dans Supabase.':frErr(e),'err');
+    }
+  },
   askdelmember:function(el){S.modal={type:'delmember',id:el.dataset.id,name:el.dataset.name};render()},
   confirmdel:async function(el){
     el.disabled=true;
@@ -1405,6 +1446,14 @@ function start(){
     if(e.target.id==='f_msg'&&e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();F.chat()}
   });
   window.addEventListener('hashchange',function(){route(false)});
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();S.installEv=e;
+    if(S.session&&S.me&&S.view==='accueil'&&!S.modal)render();
+  });
+  window.addEventListener('appinstalled',function(){S.installEv=null;if(S.session&&S.me)render()});
+  if('serviceWorker' in navigator&&window.isSecureContext){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible'&&S.session&&S.me&&Date.now()-S.loadedAt>60000&&!S.modal){loadView(false,true)}
   });
