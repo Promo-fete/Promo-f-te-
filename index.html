@@ -36,7 +36,7 @@ a{color:inherit}
 .top h1{font-size:25px;font-weight:800;line-height:1.15}
 .top .acts{display:flex;align-items:center;gap:8px}
 .iconbtn{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
-.avatar{width:44px;height:44px;border-radius:22px;border:0;background:var(--green-l);color:var(--green-d);font-weight:800;font-size:15px;cursor:pointer}
+.avatar{padding:0;overflow:hidden;width:44px;height:44px;border-radius:22px;border:0;background:var(--green-l);color:var(--green-d);font-weight:800;font-size:15px;cursor:pointer}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .hero-card{background:var(--green);color:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .hero-card .lbl{font-size:13px;font-weight:600;color:var(--green-l)}
@@ -190,6 +190,12 @@ h2.sec{font-size:15px;font-weight:800}
 .st-adopte{background:var(--green-l);color:var(--green-d)}.st-vote{background:var(--gold-l)}.st-paye{background:var(--green);color:#fff}.st-rejete,.st-annule{background:var(--danger-l);color:var(--danger)}
 .mem .acts{display:flex;gap:8px;flex-wrap:wrap}
 .mem .acts .btn{flex:1;min-width:140px}
+.ph{border-radius:50%;object-fit:cover;flex:none;background:var(--green-l);display:inline-block;vertical-align:middle}
+.ini{border-radius:50%;background:var(--green-l);color:var(--green-d);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none;vertical-align:middle}
+.msg .who{display:flex;align-items:center;gap:6px}
+.msg.own .who{color:#fff}
+.mem .l1 .nmx{display:flex;align-items:center;gap:10px;min-width:0}
+.avbig{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:520px){.nav{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 </style>
@@ -258,6 +264,13 @@ function initials(full){
   if(!t.length)return '?';
   var a=t[0].charAt(0),b=t.length>1?t[t.length-1].charAt(0):'';
   return (a+b).toUpperCase();
+}
+function avUrl(p){return CFG.URL+'/storage/v1/object/public/avatars/'+String(p).split('/').map(encodeURIComponent).join('/')}
+function avOn(){return !!(S.me&&('avatar_path' in S.me))}
+function face(name,path,px){
+  px=px||36;var st='width:'+px+'px;height:'+px+'px;';
+  if(path)return '<img class="ph" src="'+esc(avUrl(path))+'" alt="" loading="lazy" decoding="async" style="'+st+'" data-ini="'+esc(initials(name))+'">';
+  return '<span class="ini" aria-hidden="true" style="'+st+'font-size:'+Math.round(px*0.38)+'px">'+esc(initials(name))+'</span>';
 }
 function normPhone(raw){
   var d=String(raw||'').replace(/\D/g,'');
@@ -390,7 +403,7 @@ async function loadAll(){
     api('/rest/v1/members?auth_user_id=eq.'+uid+'&select=*'),
     api('/rest/v1/settings?id=eq.1&select=*'),
     api('/rest/v1/leaderboard?select=*'),
-    api('/rest/v1/public_deposits?select=id,full_name,amount,operator,created_at,validated_at&order=validated_at.desc&limit=6')
+    api('/rest/v1/public_deposits?select=*&order=validated_at.desc&limit=6')
   ]);
   S.me=res[0][0]||null;S.settings=res[1][0]||null;S.board=res[2]||[];S.recent=res[3]||[];
   S.names={};S.board.forEach(function(r){S.names[r.member_id]=r.full_name});
@@ -558,7 +571,7 @@ function viewAuth(){
 function topbar(eyebrow,title){
   return '<header class="top"><div><div class="eyebrow">'+esc(eyebrow)+'</div><h1>'+esc(title)+'</h1></div>'
     +'<div class="acts"><button type="button" class="iconbtn" data-act="refresh" aria-label="Actualiser">'+I.refresh+'</button>'
-    +'<button type="button" class="avatar" data-act="menu" aria-label="Mon compte">'+esc(initials(S.me&&S.me.full_name))+'</button></div></header>';
+    +'<button type="button" class="avatar" data-act="menu" aria-label="Mon compte">'+(S.me&&S.me.avatar_path?face(S.me.full_name,S.me.avatar_path,44):esc(initials(S.me&&S.me.full_name)))+'</button></div></header>';
 }
 function viewHome(){
   var t=totals(),mine=myRow(),fc=forecast(t);
@@ -577,7 +590,7 @@ function viewHome(){
   if(sr>0)chips+='<span class="chip">Série : '+sr+' mois</span>';
   if(myTotal>target)chips+='<span class="chip">Geste généreux</span>';
   var feed=S.recent.length?S.recent.map(function(r){
-    return '<div class="feed"><div class="av" aria-hidden="true">'+esc(initials(r.full_name))+'</div><span class="tx">'+esc(r.full_name)+' · '+fmt(r.amount)+' FC confirmés</span><time>'+esc(ago(r.validated_at||r.created_at))+'</time></div>';
+    return '<div class="feed">'+face(r.full_name,r.avatar_path,32)+'<span class="tx">'+esc(r.full_name)+' · '+fmt(r.amount)+' FC confirmés</span><time>'+esc(ago(r.validated_at||r.created_at))+'</time></div>';
   }).join(''):'<div class="empty">Les dépôts confirmés apparaîtront ici.</div>';
   return topbar('Promo Fête','Bonjour, '+givenName(me.full_name))
     +'<section class="hero-card"><span class="lbl">Objectif de la promotion</span>'
@@ -644,7 +657,7 @@ function rowHtml(r,tab){
   var rk=r._rank,cls=rk===1?' r1':rk===2?' r2':'';
   var sub=fmt(r.total)+' FC · '+r.months_active+' mois actif'+(Number(r.months_active)>1?'s':'');
   return '<div class="row'+(me?' me':'')+'"><div class="rk'+cls+'" aria-label="'+(rk?'Rang '+rk:'Pas encore classé')+'">'+(rk||'–')+'</div>'
-    +'<div class="mid"><span class="nm">'+esc(r.full_name)+(me?' (vous)':'')+'</span><span class="sub">'+esc(sub)+'</span></div>'+badge(r.niveau)+'</div>';
+    +face(r.full_name,r.avatar_path,38)+'<div class="mid"><span class="nm">'+esc(r.full_name)+(me?' (vous)':'')+'</span><span class="sub">'+esc(sub)+'</span></div>'+badge(r.niveau)+'</div>';
 }
 function viewBoard(){
   var tab=S.tab.board,rows=rankRows(tab);
@@ -686,7 +699,7 @@ function viewTreso(){
   if(tab==='attente')body=S.pending.length?S.pending.map(function(d){return depCard(d,'attente')}).join(''):'<div class="empty">Aucun dépôt en attente.</div>';
   else if(tab==='confirmes')body=S.confirmed.length?S.confirmed.map(function(d){return depCard(d,'confirmes')}).join(''):'<div class="empty">Aucun dépôt confirmé pour le moment.</div>';
   else{
-    var lab={depot_declare:'Dépôt déclaré',confirme:'Dépôt confirmé',refuse:'Dépôt refusé',membre_supprime:'Membre supprimé',admin_nomme:'Sous-administrateur nommé',admin_retire:'Droits d’administrateur retirés',chat_ferme:'Échanges fermés',chat_ouvert:'Échanges rouverts',depense_creee:'Demande de dépense',depense_payee:'Dépense payée',depense_annulee:'Demande annulée',sauvegarde:'Sauvegarde téléchargée'};
+    var lab={depot_declare:'Dépôt déclaré',confirme:'Dépôt confirmé',refuse:'Dépôt refusé',membre_supprime:'Membre supprimé',admin_nomme:'Sous-administrateur nommé',admin_retire:'Droits d’administrateur retirés',chat_ferme:'Échanges fermés',chat_ouvert:'Échanges rouverts',depense_creee:'Demande de dépense',depense_payee:'Dépense payée',depense_annulee:'Demande annulée',sauvegarde:'Sauvegarde téléchargée',photo_retiree:'Photo de profil retirée'};
     body=S.audit.length?S.audit.map(function(a){
       var det=a.details||{};
       var who=nameOf(a.actor_id);if(who==='—'&&det.by)who=det.by;
@@ -713,7 +726,8 @@ function viewAdmin(){
       if(own&&!m.is_owner)acts+='<button type="button" class="btn line sm" data-act="toggleadmin" data-id="'+esc(m.id)+'" data-v="'+(m.is_admin?'0':'1')+'" data-name="'+esc(m.full_name)+'">'+(m.is_admin?'Retirer l’accès admin':'Nommer sous-administrateur')+'</button>';
       if(!m.is_owner&&m.id!==S.me.id&&(!m.is_admin||own))acts+='<button type="button" class="btn danger sm" data-act="askdelmember" data-id="'+esc(m.id)+'" data-name="'+esc(m.full_name)+'">Supprimer</button>';
     }
-    return '<div class="card mem"><div class="l1"><b>'+esc(m.full_name)+tag+'</b><span class="status '+(m.auth_user_id?'st-confirme':'st-en_attente')+'">'+(m.auth_user_id?'Inscrit':'Pas encore inscrit')+'</span></div>'
+    if(v&&m.avatar_path)acts+='<button type="button" class="btn line sm" data-act="rmphoto" data-id="'+esc(m.id)+'" data-name="'+esc(m.full_name)+'">Retirer la photo</button>';
+    return '<div class="card mem"><div class="l1"><span class="nmx">'+face(m.full_name,m.avatar_path,40)+'<b>'+esc(m.full_name)+tag+'</b></span><span class="status '+(m.auth_user_id?'st-confirme':'st-en_attente')+'">'+(m.auth_user_id?'Inscrit':'Pas encore inscrit')+'</span></div>'
       +'<div class="l2" style="font-size:12px;color:var(--muted)">'+esc(contact)+'</div>'
       +'<select data-chg="role" data-id="'+esc(m.id)+'" aria-label="Rôle de '+esc(m.full_name)+'">'+roles+'</select>'
       +(acts?'<div class="acts">'+acts+'</div>':'')+'</div>';
@@ -782,7 +796,7 @@ function chatHtml(){
       +(can?'<button type="button" class="mact" data-act="delmsg" data-id="'+esc(m.id)+'">Supprimer</button>':'');
     out+='<div class="msg'+(own?' own':'')+(m.is_announcement?' ann':'')+'" id="m'+esc(m.id)+'">'
       +(m.is_announcement?'<span class="annlbl">Annonce</span>':'')
-      +(own?'':'<span class="who">'+esc(m.full_name)+'</span>')
+      +(own?'':'<span class="who">'+face(m.full_name,m.avatar_path,22)+'<span>'+esc(m.full_name)+'</span></span>')
       +quote+'<p>'+esc(m.body)+'</p><span class="meta">'+esc(new Date(m.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))+'</span>'
       +(acts?'<span class="macts meta">'+acts+'</span>':'')+'</div>';
   });
@@ -914,7 +928,8 @@ function modal(){
   var m=S.modal;if(!m)return '';
   var inner='';
   if(m.type==='menu'){
-    inner='<h3>'+esc(S.me.full_name)+'</h3><p class="hint">'+({membre:'Membre',validateur:'Validateur',tresoriere:'Trésorière'}[S.me.role])+(S.me.is_owner?' · propriétaire':(S.me.is_admin?' · administrateur':''))+'</p>'
+    inner='<div class="avbig">'+(avOn()?face(S.me.full_name,S.me.avatar_path,88):'')+'<h3>'+esc(S.me.full_name)+'</h3></div><p class="hint" style="text-align:center">'+({membre:'Membre',validateur:'Validateur',tresoriere:'Trésorière'}[S.me.role])+(S.me.is_owner?' · propriétaire':(S.me.is_admin?' · administrateur':''))+'</p>'
+      +(avOn()?'<label class="btn line" for="f_avatar" style="cursor:pointer">'+I.upload+' '+(S.me.avatar_path?'Changer ma photo':'Ajouter ma photo')+'</label><input id="f_avatar" type="file" accept="image/*" class="sr">'+(S.me.avatar_path?'<button type="button" class="btn ghost" data-act="rmavatar">Retirer ma photo</button>':''):'')
       +'<button type="button" class="btn line" data-act="pinmodal">Changer mon code</button>'
       +'<button type="button" class="btn danger" data-act="logout">Se déconnecter</button>'
       +'<button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
@@ -1051,6 +1066,30 @@ async function shrink(file){
     throw {message:'Image trop lourde ou format non pris en charge. Utilisez une capture d’écran.'};
   }
 }
+async function squareAvatar(file){
+  if(!/^image\//.test(file.type))throw {message:'Le fichier doit être une image.'};
+  try{
+    var bmp=await createImageBitmap(file),side=Math.min(bmp.width,bmp.height),size=320;
+    var c=document.createElement('canvas');c.width=size;c.height=size;
+    c.getContext('2d').drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,size,size);
+    return await new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej()},'image/jpeg',0.82)});
+  }catch(e){
+    throw {message:'Cette image ne peut pas être lue. Essayez une autre photo (JPG ou PNG).'};
+  }
+}
+async function setAvatar(file){
+  toast('Envoi de la photo…');
+  try{
+    var blob=await squareAvatar(file);
+    var path=S.me.id+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.jpg';
+    await api('/storage/v1/object/avatars/'+path,{method:'POST',headers:{'Content-Type':'image/jpeg'},body:blob});
+    var old=await api('/rest/v1/rpc/set_my_avatar',{method:'POST',body:{p_path:path}});
+    S.me.avatar_path=path;
+    if(old&&typeof old==='string'){try{await api('/storage/v1/object/avatars/'+old,{method:'DELETE'})}catch(x){}}
+  }catch(e){toast(frErr(e),'err');return}
+  try{await loadAll()}catch(x){}
+  S.modal=null;render();toast('Photo enregistrée.');
+}
 async function uploadProof(file,bucket){
   var blob=await shrink(file);
   var path=S.session.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
@@ -1166,6 +1205,25 @@ var H={
       busy(el,false);
       toast((e.status===404||e.code==='PGRST202')?'La mise à jour n° 3 (script SQL) n’est pas encore installée dans Supabase.':frErr(e),'err');
     }
+  },
+  rmavatar:async function(el){
+    el.disabled=true;
+    try{
+      var old=await api('/rest/v1/rpc/set_my_avatar',{method:'POST',body:{p_path:null}});
+      S.me.avatar_path=null;
+      if(old&&typeof old==='string'){try{await api('/storage/v1/object/avatars/'+old,{method:'DELETE'})}catch(x){}}
+    }catch(e){toast(frErr(e),'err');render();return}
+    try{await loadAll()}catch(x){}
+    S.modal=null;render();toast('Photo retirée.');
+  },
+  rmphoto:async function(el){
+    el.disabled=true;
+    try{
+      var old=await api('/rest/v1/rpc/admin_remove_avatar',{method:'POST',body:{p_member:el.dataset.id}});
+      if(old&&typeof old==='string'){try{await api('/storage/v1/object/avatars/'+old,{method:'DELETE'})}catch(x){}}
+    }catch(e){toast(frErr(e),'err');render();return}
+    try{await loadAll();await loadAdmin()}catch(x){}
+    render();toast('Photo de '+el.dataset.name+' retirée.');
   },
   askdelmember:function(el){S.modal={type:'delmember',id:el.dataset.id,name:el.dataset.name};render()},
   confirmdel:async function(el){
@@ -1424,6 +1482,11 @@ function start(){
       var rn=$('receiptName');if(rn)rn.textContent=S.receipt?S.receipt.name:'Ajouter une image';
       return;
     }
+    if(t.id==='f_avatar'){
+      var af=t.files&&t.files[0];t.value='';
+      if(af)setAvatar(af);
+      return;
+    }
     if(t.id==='f_file'){
       S.proof=t.files&&t.files[0]||null;
       var n=$('proofName');if(n)n.textContent=S.proof?S.proof.name:'Ajouter une capture';
@@ -1446,6 +1509,15 @@ function start(){
     if(e.target.id==='f_msg'&&e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();F.chat()}
   });
   window.addEventListener('hashchange',function(){route(false)});
+  document.addEventListener('error',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='IMG'&&t.classList.contains('ph')){
+      var sp=document.createElement('span');sp.className='ini';sp.setAttribute('aria-hidden','true');
+      sp.style.cssText=t.style.cssText+'font-size:'+Math.round(parseInt(t.style.width,10)*0.38)+'px';
+      sp.textContent=t.getAttribute('data-ini')||'?';
+      if(t.parentNode)t.parentNode.replaceChild(sp,t);
+    }
+  },true);
   window.addEventListener('beforeinstallprompt',function(e){
     e.preventDefault();S.installEv=e;
     if(S.session&&S.me&&S.view==='accueil'&&!S.modal)render();
