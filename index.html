@@ -214,6 +214,17 @@ h2.sec{font-size:15px;font-weight:800}
 .rx.mine{border-color:var(--green);background:var(--green-l)}
 .rxpick{display:flex;gap:2px;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:2px;align-self:flex-start}
 .rxpick button{width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;border-radius:10px}
+.bdgs{font-size:13px;letter-spacing:1px;line-height:1.2;margin-top:2px}
+.bgrid{display:flex;flex-direction:column;gap:8px}
+.bg{display:flex;gap:12px;align-items:center;min-height:44px}
+.bg .ic{width:42px;height:42px;border-radius:50%;background:var(--gold-l);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.bg.off{opacity:.5}
+.bg.off .ic{filter:grayscale(1);background:var(--green-l)}
+.bg b{display:block;font-size:14px}
+.bg span.d{font-size:12px;color:var(--muted)}
+.defi .row{padding:8px 0}
+.srp{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.srp b{white-space:nowrap;min-width:46px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:520px){.nav{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 </style>
@@ -318,7 +329,8 @@ var S={
   signupCode:null,codeMissing:false,importPreview:null,fatal:null,loadedAt:0,
   chat:[],chatMore:false,chatLoaded:false,chatSeen:0,unread:0,announce:null,chatOff:false,chatScroll:false,
   replyTo:null,budget:{lines:[],exp:[],sum:null},budgetOff:false,openVotes:0,receipt:null,installEv:null,
-  rx:{},rxOn:false,rxOpen:null,unreadMention:0,draftMentions:{}
+  rx:{},rxOn:false,rxOpen:null,unreadMention:0,draftMentions:{},
+  v6:false,badges:{},mr:[],ms:[]
 };
 var POLL=window.__PF_POLL||15000,pollBusy=false;
 function isStaff(){return !!S.me&&(S.me.role==='validateur'||S.me.role==='tresoriere')}
@@ -348,6 +360,7 @@ function clearLocal(){
   S.chat=[];S.chatMore=false;S.chatLoaded=false;S.unread=0;S.announce=null;S.chatOff=false;
   S.replyTo=null;S.budget={lines:[],exp:[],sum:null};S.budgetOff=false;S.openVotes=0;S.receipt=null;
   S.rx={};S.rxOn=false;S.rxOpen=null;S.unreadMention=0;S.draftMentions={};
+  S.v6=false;S.badges={};S.mr=[];S.ms=[];
   S.tab={board:'general',treso:'attente',budget:'votes'};S.showAll=false;S.signupCode=null;
   store.del('pf_session');
 }
@@ -444,7 +457,33 @@ async function loadAll(){
     if(more[4]===false){S.budgetOff=true;S.openVotes=0}
     else{S.budgetOff=false;S.openVotes=more[4].filter(function(x){return x.my_vote==null}).length}
   }
+  await loadV6();
   S.loadedAt=Date.now();
+}
+var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function lubuNow(){return new Date(Date.now()+7200000)}
+function monthKey(back){
+  var d=lubuNow(),y=d.getUTCFullYear(),m=d.getUTCMonth()-(back||0);
+  while(m<0){m+=12;y--}
+  return y+'-'+String(m+1).padStart(2,'0');
+}
+function monthName(key){return MOIS[Number(key.slice(5,7))-1]}
+function daysLeft(){
+  var d=lubuNow(),end=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1);
+  return Math.max(1,Math.ceil((end-d.getTime())/86400000));
+}
+async function loadV6(){
+  try{
+    var b=await api('/rest/v1/member_badges?select=*');
+    var bm={};(b||[]).forEach(function(x){(bm[x.member_id]=bm[x.member_id]||[]).push(x.badge)});
+    S.badges=bm;S.v6=true;
+    S.mr=await api('/rest/v1/monthly_ranking?select=*&mois=in.('+monthKey(0)+','+monthKey(1)+')&order=rang');
+    try{await api('/rest/v1/rpc/refresh_milestones',{method:'POST',body:{}})}catch(x){if(x&&(x.code==='session'||x.code==='network'))throw x}
+    S.ms=await api('/rest/v1/milestones?select=*&order=pct');
+  }catch(e){
+    if(e&&(e.code==='session'||e.code==='network'))throw e;
+    if(!S.v6){S.badges={};S.mr=[];S.ms=[]}
+  }
 }
 function chatProbe(e){
   if(e&&(e.code==='session'||e.code==='network'))throw e;
@@ -542,6 +581,93 @@ async function loadView(fromBoot,force){
 }
 
 /* ---------- calculs ---------- */
+var BADGES=[
+  ['premier_pas','\uD83C\uDF31','Premier pas','Un premier dépôt confirmé'],
+  ['pionnier','\uD83D\uDE80','Pionnier','Parmi les 10 premiers à avoir cotisé'],
+  ['regulier','\uD83D\uDD01','Régulier','Des dépôts confirmés sur 3 mois différents'],
+  ['objectif','\u2705','Objectif atteint','Cotisation complète (objectif par membre)'],
+  ['genereux','\uD83D\uDC8E','Généreux','Au moins 1,5 fois l’objectif'],
+  ['podium','\uD83C\uDFC6','Sur le podium','Dans le top 3 du classement général'],
+  ['champion','\uD83D\uDC51','Champion du mois','Premier du défi d’un mois terminé (3 participants minimum)']
+];
+function badgeStrip(id){
+  var mine=(S.v6&&S.badges[id])||[];if(!mine.length)return '';
+  var ic=BADGES.filter(function(b){return mine.indexOf(b[0])>=0});
+  return '<span class="bdgs" role="img" aria-label="Badges : '+esc(ic.map(function(b){return b[2]}).join(', '))+'">'+ic.map(function(b){return b[1]}).join(' ')+'</span>';
+}
+function badgesCard(){
+  if(!S.v6||!S.me)return '';
+  var mine=S.badges[S.me.id]||[];
+  return '<section class="card"><span class="lbl2">Mes badges · '+mine.length+' sur '+BADGES.length+'</span><div class="bgrid">'
+    +BADGES.map(function(b){
+      var on=mine.indexOf(b[0])>=0;
+      return '<div class="bg'+(on?'':' off')+'"><span class="ic" aria-hidden="true">'+b[1]+'</span><div><b>'+esc(b[2])+(on?'':' · à gagner')+'</b><span class="d">'+esc(b[3])+'</span></div></div>';
+    }).join('')+'</div></section>';
+}
+function defiRows(key){
+  return S.mr.filter(function(r){return r.mois===key}).sort(function(a,b){return a.rang-b.rang||String(a.full_name).localeCompare(String(b.full_name),'fr')});
+}
+function defiRow(r){
+  var me=S.me&&r.member_id===S.me.id;
+  return '<div class="row'+(me?' me':'')+'"><div class="rk'+(r.rang===1?' r1':r.rang===2?' r2':'')+'">'+r.rang+'</div>'+face(r.full_name,r.avatar_path,38)
+    +'<div class="mid"><span class="nm">'+esc(r.full_name)+(me?' (vous)':'')+'</span><span class="sub">'+r.nb+' dépôt'+(r.nb>1?'s':'')+'</span></div><b style="font-size:14px">'+fmt(r.total)+' FC</b></div>';
+}
+function defiCard(){
+  if(!S.v6)return '';
+  var cur=defiRows(monthKey(0)),prev=defiRows(monthKey(1));
+  var dl=daysLeft(),mine=cur.filter(function(r){return S.me&&r.member_id===S.me.id})[0];
+  var h='<section class="card defi"><span class="lbl2">Défi de '+esc(monthName(monthKey(0)))+' · encore '+dl+' jour'+(dl>1?'s':'')+'</span>';
+  if(cur.length){
+    h+=cur.slice(0,3).map(defiRow).join('');
+    h+='<p class="hint">'+(mine?'Vous êtes '+(mine.rang===1?'1er':mine.rang+'e')+' ce mois-ci avec '+fmt(mine.total)+' FC.':'Vous n’avez pas encore cotisé ce mois-ci : lancez-vous !')+'</p>';
+  }else h+='<p class="hint">Personne n’a encore cotisé ce mois-ci. Soyez le premier du défi !</p>';
+  if(prev.length>=3&&prev[0].rang===1)h+='<p class="hint">\uD83D\uDC51 Champion de '+esc(monthName(monthKey(1)))+' : '+esc(prev[0].full_name)+'</p>';
+  return h+'<button type="button" class="btn line sm" data-act="godefi">Voir tout le défi</button></section>';
+}
+function surprisesCard(){
+  if(!S.v6||!S.ms.length)return '';
+  return '<section class="card"><span class="lbl2">\uD83C\uDF81 Surprises des paliers</span>'+S.ms.map(function(x){
+    return '<div class="srp"><b>'+x.pct+' %</b><span>'+(x.unlocked&&x.texte?esc(x.texte):'\uD83D\uDD12 surprise cachée, à débloquer ensemble')+'</span></div>';
+  }).join('')+'</section>';
+}
+function surpriseAdminCard(){
+  if(!S.v6)return '';
+  var by={};S.ms.forEach(function(x){by[x.pct]=x});
+  return '<section class="card"><h2 class="sec">Surprises des paliers</h2><p class="hint">Un message caché derrière chaque palier. Il s’affiche à toute la promotion, avec des confettis, quand le palier est atteint. Laissez vide pour ne rien prévoir.</p>'
+    +'<form data-form="surprise" novalidate style="display:flex;flex-direction:column;gap:12px">'
+    +[25,50,75,100].map(function(p){var x=by[p];
+      return '<div class="field"><label for="f_sp'+p+'">Palier '+p+' %'+(x?(x.unlocked?' · débloqué':' · caché'):'')+'</label><input id="f_sp'+p+'" type="text" maxlength="300" value="'+esc(x?x.texte:'')+'" placeholder="Ex. Le comité offre les boissons !" autocomplete="off"></div>';
+    }).join('')
+    +'<button class="btn primary sm" type="submit" id="spbtn">Enregistrer les surprises</button></form></section>';
+}
+function confetti(){
+  try{
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var c=document.createElement('canvas');c.id='confetti';c.setAttribute('aria-hidden','true');
+    c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:99';
+    document.body.appendChild(c);
+    var w=c.width=window.innerWidth,h=c.height=window.innerHeight,x=c.getContext('2d');
+    var cols=['#12705B','#E3A62F','#F2C14E','#2FA37F','#ffffff','#D9534F'],ps=[],i;
+    for(i=0;i<140;i++)ps.push({x:w/2+(Math.random()-.5)*w*.4,y:h*.35,vx:(Math.random()-.5)*10,vy:-Math.random()*11-3,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length]});
+    var t0=Date.now();
+    (function tick(){
+      var el=Date.now()-t0;x.clearRect(0,0,w,h);
+      ps.forEach(function(p){p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-el/3200);x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});
+      if(el<3200)requestAnimationFrame(tick);else if(c.parentNode)c.parentNode.removeChild(c);
+    })();
+  }catch(e){}
+}
+function checkMilestone(){
+  if(!S.me||S.modal||S.view!=='accueil'||!S.board.length)return;
+  var t=totals(),reached=0;
+  [25,50,75,100].forEach(function(p){if(t.pct>=p)reached=p});
+  var key='pf_ms_'+S.me.id,seen=Number(store.get(key)||0)||0;
+  if(reached<=seen)return;
+  store.set(key,String(reached));
+  var texts=(S.ms||[]).filter(function(x){return x.pct>seen&&x.pct<=reached&&x.unlocked&&x.texte});
+  S.modal={type:'milestone',pct:reached,texts:texts};
+  render();confetti();
+}
 function totals(){
   var total=0;S.board.forEach(function(r){total+=Number(r.total)||0});
   var n=S.board.length;
@@ -640,6 +766,7 @@ function viewHome(){
     +'<div class="chips">'+chips+'</div>'
     +(pend?'<p class="hint">'+pend+' dépôt'+(pend>1?'s':'')+' en attente de validation.</p>':'')
     +'<a class="btn primary" href="#deposer">'+I.plus+' Déposer</a></section>'
+    +defiCard()+badgesCard()+surprisesCard()
     +'<section><h2 class="sec">Activité récente</h2>'+feed+'</section>';
 }
 function viewDeposer(){
@@ -690,9 +817,27 @@ function rowHtml(r,tab){
   var rk=r._rank,cls=rk===1?' r1':rk===2?' r2':'';
   var sub=fmt(r.total)+' FC · '+r.months_active+' mois actif'+(Number(r.months_active)>1?'s':'');
   return '<div class="row'+(me?' me':'')+'"><div class="rk'+cls+'" aria-label="'+(rk?'Rang '+rk:'Pas encore classé')+'">'+(rk||'–')+'</div>'
-    +face(r.full_name,r.avatar_path,38)+'<div class="mid"><span class="nm">'+esc(r.full_name)+(me?' (vous)':'')+'</span><span class="sub">'+esc(sub)+'</span></div>'+badge(r.niveau)+'</div>';
+    +face(r.full_name,r.avatar_path,38)+'<div class="mid"><span class="nm">'+esc(r.full_name)+(me?' (vous)':'')+'</span><span class="sub">'+esc(sub)+'</span>'+badgeStrip(r.member_id)+'</div>'+badge(r.niveau)+'</div>';
+}
+function boardTabs(tab){
+  var l=[['general','Général'],['regularite','Régularité'],['montant','Montant']];
+  if(S.v6)l.push(['defi','Défi du mois']);
+  return l.map(function(x){
+    return '<button type="button" data-act="boardtab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>';
+  }).join('');
+}
+function viewDefi(){
+  var cur=defiRows(monthKey(0)),prev=defiRows(monthKey(1)),dl=daysLeft();
+  return topbar('Promo Fête','Classement')
+    +'<div class="seg">'+boardTabs('defi')+'</div>'
+    +'<section class="card defi"><span class="lbl2">Défi de '+esc(monthName(monthKey(0)))+' · encore '+dl+' jour'+(dl>1?'s':'')+'</span>'
+    +'<p class="hint">Qui cotisera le plus ce mois-ci ? Le défi repart à zéro le 1er de chaque mois. Le premier d’un mois terminé (au moins 3 participants) gagne le badge \uD83D\uDC51 Champion du mois.</p>'
+    +(cur.length?'<div class="list">'+cur.slice(0,20).map(defiRow).join('')+'</div>':'<div class="empty">Personne n’a encore cotisé ce mois-ci.</div>')+'</section>'
+    +(prev.length?'<section class="card defi"><span class="lbl2">Mois dernier · '+esc(monthName(monthKey(1)))+'</span><div class="list">'+prev.slice(0,5).map(defiRow).join('')+'</div></section>':'');
 }
 function viewBoard(){
+  if(S.tab.board==='defi'&&!S.v6)S.tab.board='general';
+  if(S.tab.board==='defi')return viewDefi();
   var tab=S.tab.board,rows=rankRows(tab);
   var scored=rows.filter(function(r){return r._rank});
   var shown=S.showAll?rows:scored.slice(0,10);
@@ -700,9 +845,7 @@ function viewBoard(){
   var html=shown.map(function(r){return rowHtml(r,tab)}).join('');
   if(!S.showAll&&meRow&&shown.indexOf(meRow)<0)html+='<div style="text-align:center;color:var(--muted)" aria-hidden="true">···</div>'+rowHtml(meRow,tab);
   if(!shown.length&&!html)html='<div class="empty">Le classement se remplira dès les premiers dépôts confirmés.</div>';
-  var tabs=[['general','Général'],['regularite','Régularité'],['montant','Montant']].map(function(x){
-    return '<button type="button" data-act="boardtab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>';
-  }).join('');
+  var tabs=boardTabs(tab);
   return topbar('Promo Fête','Classement')
     +'<p class="hint">Score = 60 % progression + 40 % régularité. Niveaux : Faible, Moyenne, Grande, Exceptionnelle.</p>'
     +'<div class="seg">'+tabs+'</div><div class="list">'+html+'</div>'
@@ -786,7 +929,7 @@ function viewAdmin(){
     +'<p class="hint">Une ligne par personne : <b>Nom complet ; numéro (ou e-mail) ; rôle</b>. Le rôle est facultatif (membre, validateur ou tresoriere).</p>'
     +'<div class="field"><label for="f_import" class="sr">Liste des membres</label><textarea id="f_import" placeholder="MUKENDI KALALA Jean ; 0812345678&#10;NDAYA MULAMBA Miriam ; 0991234567 ; tresoriere"></textarea></div>'
     +'<button type="button" class="btn ghost sm" data-act="analyze">Vérifier la liste</button>'+pv+'</section>'
-    +backupCard()
+    +surpriseAdminCard()+backupCard()
     +'<section style="display:flex;flex-direction:column;gap:8px"><h2 class="sec">Membres ('+S.members.length+') · '+reg+' inscrit'+(reg>1?'s':'')+'</h2>'+list
     +(v?'<p class="hint">'+(own?'Vous êtes le propriétaire : vous seul pouvez nommer ou retirer des sous-administrateurs, qui peuvent gérer les membres, les réglages et le budget. ':'')+'Supprimer un membre efface son accès et ses messages ; c’est impossible s’il a déjà déclaré des dépôts (la comptabilité est conservée). Pour lui rendre la main sur son compte, il suffit de le supprimer puis de le rajouter dans la liste.</p>':'')
     +'<p class="hint">Si un membre oublie son code, supprimez-le puis rajoutez-le avec le même numéro, ou supprimez seulement son utilisateur dans Supabase (Authentication → Users) : il pourra refaire « Première connexion » avec un nouveau code. Ses dépôts sont conservés.</p></section>';
@@ -1030,6 +1173,11 @@ function modal(){
       +'<button class="btn primary" type="submit">Refuser le dépôt</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
   }else if(m.type==='proof'){
     inner='<h3>'+(m.bucket==='justificatifs'?'Justificatif de paiement':'Capture du SMS')+'</h3><img src="'+esc(m.url)+'" alt="Image jointe"><button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
+  }else if(m.type==='milestone'){
+    inner='<div class="avbig"><div style="font-size:56px" aria-hidden="true">\uD83C\uDF89</div><h3>'+m.pct+' % atteints !</h3></div>'
+      +'<p style="text-align:center">'+(m.pct>=100?'L’objectif de la promotion est atteint. Merci à chacun !':'La promotion vient de franchir le cap des '+m.pct+' % de l’objectif. Bravo à tous ceux qui ont cotisé !')+'</p>'
+      +m.texts.map(function(t){return '<div class="card ann-card"><span class="lbl2">\uD83C\uDF81 Surprise débloquée · '+t.pct+' %</span><p>'+esc(t.texte)+'</p></div>'}).join('')
+      +'<button type="button" class="btn primary" data-act="closemodal">Super !</button>';
   }else if(m.type==='more'){
     inner='<h3>Plus</h3>'+navItems().slice(5).map(function(x){
       return '<a class="btn line" href="#'+x[0]+'" style="position:relative">'+x[2]+' '+esc(x[1])+dotHtml(dotCount(x[0]),x[0])+'</a>';
@@ -1112,6 +1260,7 @@ function render(){
   }
   app.innerHTML=html;
   restore(snap);
+  if(S.view==='accueil'&&S.session&&S.me&&!S.modal)setTimeout(checkMilestone,350);
 }
 
 /* ---------- navigation ---------- */
@@ -1397,6 +1546,7 @@ var H={
   op:function(el){S.op=el.dataset.v;render()},
   copy:async function(el){toast((await copyText(el.dataset.v))?'Numéro copié.':'Copie impossible : sélectionnez le numéro à la main.')},
   boardtab:function(el){S.tab.board=el.dataset.v;render()},
+  godefi:function(){S.tab.board='defi';location.hash='#classement';render()},
   showall:function(){S.showAll=!S.showAll;render()},
   trestab:async function(el){S.tab.treso=el.dataset.v;render();try{await loadTreso()}catch(e){toast(frErr(e),'err')}render()},
   proof:async function(el){
@@ -1566,6 +1716,18 @@ var F={
       S.modal=null;await loadBudget();render();toast(id?'Poste modifié.':'Poste ajouté.');
     }catch(e){toast(frErr(e),'err');return}
     render();
+  },
+  surprise:async function(){
+    var btn=$('spbtn');if(btn)btn.disabled=true;
+    var by={};S.ms.forEach(function(x){by[x.pct]=x.texte});
+    try{
+      for(var i=0;i<4;i++){
+        var pc=[25,50,75,100][i],v=val('f_sp'+pc).trim();
+        if((by[pc]||'')!==v)await api('/rest/v1/rpc/set_milestone_surprise',{method:'POST',body:{p_pct:pc,p_text:v}});
+      }
+    }catch(e){toast(frErr(e),'err');if(btn)btn.disabled=false;return}
+    try{await loadV6()}catch(x){}
+    render();toast('Surprises enregistrées.');
   },
   refuse:async function(){
     var reason=val('f_reason').trim(),id=S.modal&&S.modal.id;
