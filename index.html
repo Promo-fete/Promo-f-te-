@@ -225,6 +225,26 @@ h2.sec{font-size:15px;font-weight:800}
 .defi .row{padding:8px 0}
 .srp{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .srp b{white-space:nowrap;min-width:46px}
+.rpt h2.sec{margin-top:6px}
+.rpt .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rpt .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rpt .kpi b{display:block;font-size:17px}
+.rpt .kpi span{font-size:12px;color:var(--muted)}
+.rpt .tw{overflow-x:auto}
+.rpt table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card)}
+.rpt th,.rpt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rpt th{font-size:12px;color:var(--muted)}
+.rpt td.n,.rpt th.n{text-align:right;white-space:nowrap}
+.rcimg{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.hdr-print{display:none}
+@media print{
+  body{background:#fff!important}
+  .nav,.noprint,.composer,#toast,.top .acts,.install,.overlay{display:none!important}
+  .hdr-print{display:block;margin-bottom:8px}
+  .screen{padding:0!important;max-width:none!important}
+  .rpt tr{page-break-inside:avoid}
+  .rpt .card,.rpt .kpi{box-shadow:none}
+}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:520px){.nav{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 </style>
@@ -330,7 +350,7 @@ var S={
   chat:[],chatMore:false,chatLoaded:false,chatSeen:0,unread:0,announce:null,chatOff:false,chatScroll:false,
   replyTo:null,budget:{lines:[],exp:[],sum:null},budgetOff:false,openVotes:0,receipt:null,installEv:null,
   rx:{},rxOn:false,rxOpen:null,unreadMention:0,draftMentions:{},
-  v6:false,badges:{},mr:[],ms:[]
+  v6:false,badges:{},mr:[],ms:[],rptDeps:[],rptCheck:null
 };
 var POLL=window.__PF_POLL||15000,pollBusy=false;
 function isStaff(){return !!S.me&&(S.me.role==='validateur'||S.me.role==='tresoriere')}
@@ -360,7 +380,7 @@ function clearLocal(){
   S.chat=[];S.chatMore=false;S.chatLoaded=false;S.unread=0;S.announce=null;S.chatOff=false;
   S.replyTo=null;S.budget={lines:[],exp:[],sum:null};S.budgetOff=false;S.openVotes=0;S.receipt=null;
   S.rx={};S.rxOn=false;S.rxOpen=null;S.unreadMention=0;S.draftMentions={};
-  S.v6=false;S.badges={};S.mr=[];S.ms=[];
+  S.v6=false;S.badges={};S.mr=[];S.ms=[];S.rptDeps=[];S.rptCheck=null;
   S.tab={board:'general',treso:'attente',budget:'votes'};S.showAll=false;S.signupCode=null;
   store.del('pf_session');
 }
@@ -550,6 +570,17 @@ async function loadAdmin(){
   try{S.signupCode=await api('/rest/v1/rpc/get_signup_code',{method:'POST',body:{}});S.codeMissing=false}
   catch(e){S.codeMissing=true}
 }
+async function loadReport(){
+  var all=[],off=0,r;
+  for(;;){
+    r=await api('/rest/v1/public_deposits?select=*&order=validated_at.asc&limit=1000&offset='+off);
+    all=all.concat(r||[]);
+    if(!r||r.length<1000||off>=20000)break;
+    off+=1000;
+  }
+  S.rptDeps=all;
+  if(!S.budgetOff){try{await loadBudget()}catch(e){if(e&&(e.code==='session'||e.code==='network'))throw e}}
+}
 async function loadBudget(){
   var r=await Promise.all([
     api('/rest/v1/budget_lines?select=*&order=id.asc'),
@@ -566,6 +597,7 @@ async function loadView(fromBoot,force){
     if(S.view==='tresorerie'&&isStaff())await loadTreso();
     if(S.view==='admin'&&isAdmin())await loadAdmin();
     if(S.view==='budget'&&!S.budgetOff)await loadBudget();
+    if(S.view==='rapport')await loadReport();
     if(S.view==='echanges'&&!S.chatOff){
       if(S.chatLoaded&&!force)await pollChat(true);else await loadChat();
       if(S.chatScroll){S.chatScroll=false;render();window.scrollTo(0,document.body.scrollHeight);return true}
@@ -668,6 +700,110 @@ function checkMilestone(){
   S.modal={type:'milestone',pct:reached,texts:texts};
   render();confetti();
 }
+function rcptNo(n){return String(n).padStart(6,'0')}
+function fullDate(iso){return new Date(iso).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function longDT(iso){return new Date(iso).toLocaleString('fr-FR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function canReceipt(d){return d&&d.status==='confirme'&&d.receipt_no!=null}
+function receiptBtn(d){
+  return canReceipt(d)?'<button type="button" class="btn ghost sm" data-act="receipt" data-id="'+esc(d.id)+'">Reçu n° '+esc(rcptNo(d.receipt_no))+'</button>':'';
+}
+function fitFont(x,txt,maxW,size,weight,fam){
+  var sz=size;
+  do{x.font=weight+' '+sz+'px '+fam;sz-=2}while(x.measureText(txt).width>maxW&&sz>14);
+}
+function drawReceipt(d){
+  var c=document.createElement('canvas');c.width=720;c.height=1000;
+  var x=c.getContext('2d'),F='Poppins, "Segoe UI", Roboto, Arial, sans-serif',W=720;
+  x.fillStyle='#FBF7F1';x.fillRect(0,0,W,1000);
+  x.fillStyle='#12705B';x.fillRect(0,0,W,190);
+  x.beginPath();x.arc(104,95,52,0,Math.PI*2);x.fillStyle='#E3A62F';x.fill();
+  x.fillStyle='#12292B';x.font='700 40px '+F;x.textAlign='center';x.textBaseline='middle';x.fillText('PF',104,98);
+  x.textAlign='left';x.fillStyle='#fff';x.font='700 40px '+F;x.fillText('PROMO FÊTE',182,78);
+  x.fillStyle='#F2C14E';x.font='600 22px '+F;x.fillText('REÇU DE COTISATION',182,122);
+  x.textAlign='center';x.fillStyle='#12705B';x.font='700 34px '+F;x.fillText('Reçu n° '+rcptNo(d.receipt_no),W/2,250);
+  x.fillStyle='#12292B';x.font='700 88px '+F;x.fillText(fmt(d.amount)+' FC',W/2,335);
+  x.fillStyle='#6B6A63';x.font='500 22px '+F;x.fillText('cotisation confirmée',W/2-70,392);
+  x.save();x.translate(590,392);x.rotate(-0.12);x.strokeStyle='#E3A62F';x.lineWidth=5;
+  x.strokeRect(-92,-27,184,54);x.fillStyle='#B97D0E';x.font='800 26px '+F;x.fillText('CONFIRMÉ',0,2);x.restore();
+  x.strokeStyle='#E7DFD0';x.lineWidth=2;x.beginPath();x.moveTo(60,440);x.lineTo(W-60,440);x.stroke();
+  var rows=[['Membre',nameOf(d.member_id)],['Opérateur',d.operator],['Identifiant de transaction',d.reference],
+    ['Déclaré le',longDT(d.created_at)],['Confirmé le',longDT(d.validated_at)+(d.validated_by?' par '+nameOf(d.validated_by):'')]];
+  x.textAlign='left';
+  rows.forEach(function(r,i){
+    var y=486+i*84;
+    x.fillStyle='#6B6A63';x.font='500 20px '+F;x.fillText(r[0],60,y);
+    x.fillStyle='#12292B';fitFont(x,String(r[1]),W-120,28,'700',F);x.fillText(String(r[1]),60,y+36);
+  });
+  x.textAlign='center';x.fillStyle='#6B6A63';x.font='500 17px '+F;
+  x.fillText('Reçu généré par la plateforme Promo Fête.',W/2,930);
+  x.fillText('Vérifiable avec son numéro : Rapport > Vérifier un reçu.',W/2,958);
+  return c;
+}
+function downloadFile(name,blob){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);if(a.parentNode)a.parentNode.removeChild(a)},1500);
+}
+function csvCell(v){
+  var t=String(v==null?'':v);
+  if(/^[=+\-@\t\r]/.test(t))t="'"+t;
+  return /[;"\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;
+}
+function downloadCSV(name,head,rows){
+  var lines=[head].concat(rows).map(function(r){return r.map(csvCell).join(';')});
+  downloadFile(name,new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+}
+function reportMonth(){return new Date().toISOString().slice(0,10)}
+function viewReport(){
+  var t=totals(),dep=S.rptDeps||[],sum=S.budget&&S.budget.sum?S.budget.sum:null;
+  var spent=S.budgetOff||!sum?0:Number(sum.spent)||0,committed=S.budgetOff||!sum?0:Number(sum.committed)||0;
+  var paid=S.budgetOff?[]:(S.budget.exp||[]).filter(function(e){return e.etat==='paye'});
+  var contributors=S.board.filter(function(r){return Number(r.total)>0}).length;
+  var avg=contributors?Math.round(t.total/contributors):0;
+  var rows=S.board.slice().sort(function(a,b){return Number(a.rang)-Number(b.rang)||String(a.full_name).localeCompare(String(b.full_name),'fr')});
+  var hasNo=dep.some(function(d){return d.receipt_no!=null});
+  var kp=function(v,l){return '<div class="kpi"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>'};
+  var html='<div class="rpt">'
+    +'<header class="top noprint"><div><div class="eyebrow">Promo Fête</div><h1>Rapport</h1></div><div class="acts"><a class="btn ghost sm" href="#accueil">Retour</a></div></header>'
+    +'<div class="hdr-print"><h1 style="margin:0">Promo Fête · Rapport de la promotion</h1></div>'
+    +'<p class="hint">Établi le '+esc(longDT(new Date().toISOString()))+'. Données confirmées par la trésorière et les validateurs.</p>'
+    +'<div class="noprint" style="display:flex;flex-direction:column;gap:8px">'
+    +'<button type="button" class="btn primary" data-act="printrpt">Imprimer ou enregistrer en PDF</button>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn line sm" data-act="exportcsv" data-v="deps">Dépôts (Excel)</button>'
+    +'<button type="button" class="btn line sm" data-act="exportcsv" data-v="members">Membres (Excel)</button>'
+    +(paid.length||!S.budgetOff?'<button type="button" class="btn line sm" data-act="exportcsv" data-v="exp">Dépenses (Excel)</button>':'')+'</div>'
+    +'<p class="hint">Les fichiers « Excel » s’ouvrent dans Excel, Google Sheets ou WPS. Ils ne contiennent ni numéro de téléphone ni e-mail.</p></div>'
+    +'<h2 class="sec">Chiffres clés</h2><div class="kpis">'
+    +kp(fmt(t.total)+' FC','Total confirmé')+kp(fmt(t.goal)+' FC','Objectif ('+t.n+' membres)')
+    +kp(Math.floor(t.pct)+' %','de l’objectif atteint')+kp(contributors+' sur '+t.n,'membres ayant cotisé')
+    +kp(fmt(avg)+' FC','moyenne par contributeur')+kp(fmt(Math.max(0,t.total-spent))+' FC','solde en caisse')
+    +(S.budgetOff?'':kp(fmt(spent)+' FC','déjà dépensé')+kp(fmt(committed)+' FC','engagé (en vote ou adopté)'))
+    +'</div>'
+    +'<h2 class="sec">Contributions par membre</h2><div class="tw"><table><thead><tr><th>#</th><th>Membre</th><th class="n">Total (FC)</th><th class="n">Mois</th><th>Niveau</th></tr></thead><tbody>'
+    +rows.map(function(r){return '<tr><td>'+(Number(r.total)>0?esc(r.rang):'–')+'</td><td>'+esc(r.full_name)+'</td><td class="n">'+fmt(r.total)+'</td><td class="n">'+esc(r.months_active)+'</td><td>'+esc(r.niveau)+'</td></tr>'}).join('')
+    +'</tbody></table></div>'
+    +'<h2 class="sec">Dépôts confirmés ('+dep.length+')</h2>'
+    +(dep.length?'<div class="tw"><table><thead><tr>'+(hasNo?'<th>Reçu</th>':'')+'<th>Date</th><th>Membre</th><th class="n">Montant</th><th>Opérateur</th></tr></thead><tbody>'
+      +dep.map(function(d){return '<tr>'+(hasNo?'<td>'+(d.receipt_no!=null?esc(rcptNo(d.receipt_no)):'')+'</td>':'')+'<td>'+esc(fullDate(d.validated_at||d.created_at))+'</td><td>'+esc(d.full_name)+'</td><td class="n">'+fmt(d.amount)+'</td><td>'+esc(d.operator)+'</td></tr>'}).join('')
+      +'</tbody></table></div>':'<div class="empty">Aucun dépôt confirmé pour le moment.</div>');
+  if(!S.budgetOff){
+    html+='<h2 class="sec">Dépenses payées ('+paid.length+')</h2>'
+      +(paid.length?'<div class="tw"><table><thead><tr><th>Date</th><th>Objet</th><th>Poste</th><th class="n">Montant</th></tr></thead><tbody>'
+        +paid.map(function(e){return '<tr><td>'+esc(fullDate(e.paid_at))+'</td><td>'+esc(e.title)+(e.paid_note?'<br><span class="hint">'+esc(e.paid_note)+'</span>':'')+'</td><td>'+esc(e.line_label||'–')+'</td><td class="n">'+fmt(e.amount)+'</td></tr>'}).join('')
+        +'</tbody></table></div>':'<div class="empty">Aucune dépense payée pour le moment.</div>');
+  }
+  if(hasNo){
+    var ck=S.rptCheck,res='';
+    if(ck){
+      res=ck.row?'<p class="hint" style="color:var(--green-d);font-weight:700">Reçu n° '+esc(rcptNo(ck.no))+' authentique : '+esc(ck.row.full_name)+', '+fmt(ck.row.amount)+' FC ('+esc(ck.row.operator)+'), confirmé le '+esc(fullDate(ck.row.validated_at||ck.row.created_at))+'.</p>'
+        :'<p class="err">Aucun reçu ne porte le n° '+esc(rcptNo(ck.no))+'.</p>';
+    }
+    html+='<section class="card noprint"><h2 class="sec">Vérifier un reçu</h2><p class="hint">Saisissez le numéro inscrit sur le reçu reçu d’un membre.</p>'
+      +'<form data-form="verify" novalidate style="display:flex;gap:8px"><input id="f_vno" type="text" inputmode="numeric" placeholder="Ex. 12" autocomplete="off" aria-label="Numéro du reçu" style="flex:1;min-height:44px;border:1px solid var(--field);border-radius:12px;padding:0 12px;font-size:16px">'
+      +'<button class="btn primary sm" type="submit">Vérifier</button></form>'+res+'</section>';
+  }
+  return html+'</div>';
+}
 function totals(){
   var total=0;S.board.forEach(function(r){total+=Number(r.total)||0});
   var n=S.board.length;
@@ -767,7 +903,8 @@ function viewHome(){
     +(pend?'<p class="hint">'+pend+' dépôt'+(pend>1?'s':'')+' en attente de validation.</p>':'')
     +'<a class="btn primary" href="#deposer">'+I.plus+' Déposer</a></section>'
     +defiCard()+badgesCard()+surprisesCard()
-    +'<section><h2 class="sec">Activité récente</h2>'+feed+'</section>';
+    +'<section><h2 class="sec">Activité récente</h2>'+feed+'</section>'
+    +'<a class="btn line" href="#rapport">Rapport de la promotion et exports</a>';
 }
 function viewDeposer(){
   var num=S.settings&&S.settings.treasurer_number;
@@ -778,7 +915,7 @@ function viewDeposer(){
     var lbl={en_attente:'En attente',confirme:'Confirmé',refuse:'Refusé'}[d.status]||d.status;
     return '<article class="card dep"><div class="l1"><b>'+fmt(d.amount)+' FC</b><span class="status st-'+esc(d.status)+'">'+lbl+'</span></div>'
       +'<div class="l2">'+esc(d.operator)+' · '+esc(d.reference)+' · '+esc(dt(d.created_at))+'</div>'
-      +(d.status==='refuse'&&d.refusal_reason?'<div class="l2" style="color:var(--danger)">Motif : '+esc(d.refusal_reason)+'</div>':'')+'</article>';
+      +(d.status==='refuse'&&d.refusal_reason?'<div class="l2" style="color:var(--danger)">Motif : '+esc(d.refusal_reason)+'</div>':'')+receiptBtn(d)+'</article>';
   }).join(''):'<div class="empty">Vous n’avez pas encore déclaré de dépôt.</div>';
   return topbar('Promo Fête','Déclarer un dépôt')
     +'<section class="step"><span style="font-size:13px;font-weight:800">Étape 1 · Envoyez l’argent à la trésorière</span>'
@@ -861,7 +998,7 @@ function depCard(d,mode){
     if(own)acts='<p class="hint">C’est votre propre dépôt : un autre validateur doit le traiter.</p>';
     else acts='<div class="acts"><button type="button" class="btn primary sm" data-act="confirm" data-id="'+esc(d.id)+'">Confirmer</button><button type="button" class="btn line sm" data-act="askrefuse" data-id="'+esc(d.id)+'">Refuser</button></div>';
   }
-  var proof=d.proof_path?'<button type="button" class="btn ghost sm" data-act="proof" data-path="'+esc(d.proof_path)+'">Voir la capture</button>':'';
+  var proof=(d.proof_path?'<button type="button" class="btn ghost sm" data-act="proof" data-path="'+esc(d.proof_path)+'">Voir la capture</button>':'')+receiptBtn(d);
   var val=d.status==='confirme'&&d.validated_by?'<div class="l2">Validé par '+esc(nameOf(d.validated_by))+' · '+esc(dt(d.validated_at))+'</div>':'';
   return '<article class="card dep"><div class="l1"><b>'+esc(who)+' · '+fmt(d.amount)+' FC</b>'+(mode==='attente'?'':'<span class="status st-'+esc(d.status)+'">'+lbl+'</span>')+'</div>'
     +'<div class="l2">'+esc(d.operator)+' · identifiant '+esc(d.reference)+' · '+esc(dt(d.created_at))+'</div>'+val+proof+acts+'</article>';
@@ -1173,6 +1310,11 @@ function modal(){
       +'<button class="btn primary" type="submit">Refuser le dépôt</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
   }else if(m.type==='proof'){
     inner='<h3>'+(m.bucket==='justificatifs'?'Justificatif de paiement':'Capture du SMS')+'</h3><img src="'+esc(m.url)+'" alt="Image jointe"><button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
+  }else if(m.type==='receipt'){
+    inner='<h3>Reçu n° '+esc(rcptNo(m.dep.receipt_no))+'</h3><img class="rcimg" src="'+esc(m.url)+'" alt="Reçu de cotisation n° '+esc(rcptNo(m.dep.receipt_no))+', '+esc(fmt(m.dep.amount))+' FC">'
+      +'<button type="button" class="btn primary" data-act="sharercpt">Partager</button>'
+      +'<button type="button" class="btn line" data-act="dlrcpt">Télécharger l’image</button>'
+      +'<button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
   }else if(m.type==='milestone'){
     inner='<div class="avbig"><div style="font-size:56px" aria-hidden="true">\uD83C\uDF89</div><h3>'+m.pct+' % atteints !</h3></div>'
       +'<p style="text-align:center">'+(m.pct>=100?'L’objectif de la promotion est atteint. Merci à chacun !':'La promotion vient de franchir le cap des '+m.pct+' % de l’objectif. Bravo à tous ceux qui ont cotisé !')+'</p>'
@@ -1254,6 +1396,7 @@ function render(){
       case 'tresorerie':body=viewTreso();break;
       case 'admin':body=viewAdmin();break;
       case 'budget':body=viewBudget();break;
+      case 'rapport':body=viewReport();break;
       default:body=viewHome();
     }
     html='<div class="screen'+(S.view==='echanges'?' chat':'')+'">'+body+'</div>'+nav()+modal();
@@ -1266,7 +1409,7 @@ function render(){
 /* ---------- navigation ---------- */
 function route(fromBoot){
   var h=(location.hash||'#accueil').slice(1);
-  var ok=['accueil','deposer','classement','echanges','budget','tresorerie','admin'];
+  var ok=['accueil','deposer','classement','echanges','budget','tresorerie','admin','rapport'];
   if(ok.indexOf(h)<0)h='accueil';
   if(h==='budget'&&S.budgetOff)h='accueil';
   if(h==='tresorerie'&&!isStaff())h='accueil';
@@ -1546,6 +1689,42 @@ var H={
   op:function(el){S.op=el.dataset.v;render()},
   copy:async function(el){toast((await copyText(el.dataset.v))?'Numéro copié.':'Copie impossible : sélectionnez le numéro à la main.')},
   boardtab:function(el){S.tab.board=el.dataset.v;render()},
+  receipt:function(el){
+    var id=el.dataset.id,d=S.myDeps.concat(S.confirmed||[]).filter(function(x){return x.id===id})[0];
+    if(!canReceipt(d))return;
+    S.modal={type:'receipt',dep:d,url:drawReceipt(d).toDataURL('image/png')};
+    render();
+  },
+  dlrcpt:function(){
+    var d=S.modal&&S.modal.dep;if(!d)return;
+    drawReceipt(d).toBlob(function(b){if(b)downloadFile('recu-promo-fete-'+rcptNo(d.receipt_no)+'.png',b)},'image/png');
+  },
+  sharercpt:function(){
+    var d=S.modal&&S.modal.dep;if(!d)return;
+    drawReceipt(d).toBlob(function(b){
+      if(!b)return;
+      var name='recu-promo-fete-'+rcptNo(d.receipt_no)+'.png',f=null;
+      try{f=new File([b],name,{type:'image/png'})}catch(e){}
+      var txt='Reçu n° '+rcptNo(d.receipt_no)+' : '+fmt(d.amount)+' FC, Promo Fête.';
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){
+        navigator.share({files:[f],title:'Reçu Promo Fête',text:txt}).catch(function(){});
+      }else{downloadFile(name,b);toast('Partage indisponible ici : l’image a été téléchargée.')}
+    },'image/png');
+  },
+  printrpt:function(){window.print()},
+  exportcsv:function(el){
+    var v=el.dataset.v,day=reportMonth();
+    if(v==='deps'){
+      downloadCSV('depots-promo-fete-'+day+'.csv',['Reçu n°','Date de confirmation','Membre','Montant (FC)','Opérateur'],
+        (S.rptDeps||[]).map(function(d){return [d.receipt_no!=null?rcptNo(d.receipt_no):'',fullDate(d.validated_at||d.created_at),d.full_name,d.amount,d.operator]}));
+    }else if(v==='members'){
+      downloadCSV('membres-promo-fete-'+day+'.csv',['Rang','Membre','Total confirmé (FC)','Mois actifs','Score','Niveau'],
+        S.board.slice().sort(function(a,b){return Number(a.rang)-Number(b.rang)}).map(function(r){return [Number(r.total)>0?r.rang:'',r.full_name,r.total,r.months_active,r.score,r.niveau]}));
+    }else if(v==='exp'){
+      downloadCSV('depenses-promo-fete-'+day+'.csv',['Date de paiement','Objet','Poste','Montant (FC)','Payé par','Note'],
+        (S.budget.exp||[]).filter(function(e){return e.etat==='paye'}).map(function(e){return [fullDate(e.paid_at),e.title,e.line_label||'',e.amount,e.paid_by_name||'',e.paid_note||'']}));
+    }
+  },
   godefi:function(){S.tab.board='defi';location.hash='#classement';render()},
   showall:function(){S.showAll=!S.showAll;render()},
   trestab:async function(el){S.tab.treso=el.dataset.v;render();try{await loadTreso()}catch(e){toast(frErr(e),'err')}render()},
@@ -1714,6 +1893,15 @@ var F={
       if(id)await api('/rest/v1/budget_lines?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:{label:name,planned_amount:amt}});
       else await api('/rest/v1/budget_lines',{method:'POST',headers:{Prefer:'return=minimal'},body:{label:name,planned_amount:amt}});
       S.modal=null;await loadBudget();render();toast(id?'Poste modifié.':'Poste ajouté.');
+    }catch(e){toast(frErr(e),'err');return}
+    render();
+  },
+  verify:async function(){
+    var n=parseInt(val('f_vno').replace(/\D/g,''),10);
+    if(!n)return toast('Saisissez le numéro du reçu.','err');
+    try{
+      var r=await api('/rest/v1/public_deposits?select=*&receipt_no=eq.'+n);
+      S.rptCheck={no:n,row:(r&&r[0])||null};
     }catch(e){toast(frErr(e),'err');return}
     render();
   },
