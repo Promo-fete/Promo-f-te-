@@ -245,6 +245,34 @@ h2.sec{font-size:15px;font-weight:800}
   .rpt tr{page-break-inside:avoid}
   .rpt .card,.rpt .kpi{box-shadow:none}
 }
+.fhero{align-items:center;text-align:center;background:var(--green);color:#fff;border-color:var(--green)}
+.fhero .cd{font-size:44px;font-weight:800;line-height:1.1;color:var(--gold)}
+.fhero .cl{font-size:15px;font-weight:600}
+.fhero .fs{font-size:13px;opacity:.9}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kv span{font-size:12px;color:var(--muted);font-weight:600}
+.kv b{font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.rsv{display:flex;gap:6px}
+.rsv button{flex:1;min-height:48px;border:1.5px solid var(--field);border-radius:12px;background:var(--card);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.rsv button[aria-pressed="true"]{border-color:var(--green);background:var(--green-l);color:var(--green-d)}
+.pcnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.pcnt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 2px}
+.pcnt b{display:block;font-size:18px}
+.pcnt span{font-size:11px;color:var(--muted)}
+.gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.gr:last-child{border-bottom:0}
+.gr .gn{flex:1;min-width:140px;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.gr .gn small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.gr[hidden]{display:none}
+.opt{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);text-align:left;font-family:inherit;font-size:14px;cursor:pointer;color:var(--ink);position:relative;overflow:hidden}
+.opt i{position:absolute;left:0;top:0;bottom:0;background:var(--green-l);z-index:0}
+.opt span,.opt b{position:relative;z-index:1}
+.opt.me{border-color:var(--green)}
+.opt[disabled]{cursor:default}
+.ckb{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--green);background:var(--card);color:var(--green);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.ckb.on{background:var(--green);color:#fff}
+.ckp{width:36px;min-height:36px;border-radius:10px;border:1px solid var(--field);background:var(--card);font-size:18px;font-weight:700;cursor:pointer}
+@media print{.fhero{color:#000;background:#fff}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (min-width:520px){.nav{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 </style>
@@ -279,6 +307,7 @@ function $(id){return document.getElementById(id)}
 function val(id){var e=$(id);return e?e.value:''}
 function ico(d){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
 var I={
+  fete:ico('<path d="M4 21l4-11 7 7-11 4z"/><path d="M14 4v2M19 9h2M17 6l1.5-1.5M10 4l.5 1.5M20 14l-1.5-.5"/>'),
   home:ico('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'),
   plus:ico('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),
   trophy:ico('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
@@ -350,7 +379,8 @@ var S={
   chat:[],chatMore:false,chatLoaded:false,chatSeen:0,unread:0,announce:null,chatOff:false,chatScroll:false,
   replyTo:null,budget:{lines:[],exp:[],sum:null},budgetOff:false,openVotes:0,receipt:null,installEv:null,
   rx:{},rxOn:false,rxOpen:null,unreadMention:0,draftMentions:{},
-  v6:false,badges:{},mr:[],ms:[],rptDeps:[],rptCheck:null
+  v6:false,badges:{},mr:[],ms:[],rptDeps:[],rptCheck:null,
+  partyOn:false,party:null,polls:[],guests:[],rsvp:null,psearch:''
 };
 var POLL=window.__PF_POLL||15000,pollBusy=false;
 function isStaff(){return !!S.me&&(S.me.role==='validateur'||S.me.role==='tresoriere')}
@@ -380,8 +410,8 @@ function clearLocal(){
   S.chat=[];S.chatMore=false;S.chatLoaded=false;S.unread=0;S.announce=null;S.chatOff=false;
   S.replyTo=null;S.budget={lines:[],exp:[],sum:null};S.budgetOff=false;S.openVotes=0;S.receipt=null;
   S.rx={};S.rxOn=false;S.rxOpen=null;S.unreadMention=0;S.draftMentions={};
-  S.v6=false;S.badges={};S.mr=[];S.ms=[];S.rptDeps=[];S.rptCheck=null;
-  S.tab={board:'general',treso:'attente',budget:'votes'};S.showAll=false;S.signupCode=null;
+  S.v6=false;S.badges={};S.mr=[];S.ms=[];S.rptDeps=[];S.rptCheck=null;S.partyOn=false;S.party=null;S.polls=[];S.guests=[];S.rsvp=null;
+  S.tab={board:'general',treso:'attente',budget:'votes',fete:'infos'};S.showAll=false;S.signupCode=null;
   store.del('pf_session');
 }
 async function refreshSession(){
@@ -478,6 +508,7 @@ async function loadAll(){
     else{S.budgetOff=false;S.openVotes=more[4].filter(function(x){return x.my_vote==null}).length}
   }
   await loadV6();
+  await loadV8();
   S.loadedAt=Date.now();
 }
 var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -504,6 +535,23 @@ async function loadV6(){
     if(e&&(e.code==='session'||e.code==='network'))throw e;
     if(!S.v6){S.badges={};S.mr=[];S.ms=[]}
   }
+}
+async function loadV8(){
+  try{
+    var r=await api('/rest/v1/party?select=*');
+    S.party=(r&&r[0])||{};S.partyOn=true;
+  }catch(e){
+    if(e&&(e.code==='session'||e.code==='network'))throw e;
+    if(!S.partyOn){S.party=null}
+  }
+}
+async function loadParty(){
+  var pr=await Promise.all([api('/rest/v1/poll_results?select=*&order=poll_id.desc,pos.asc'),api('/rest/v1/party_guests?select=*&order=full_name.asc')]);
+  var m={},list=[];
+  (pr[0]||[]).forEach(function(x){var q=m[x.poll_id];if(!q){q=m[x.poll_id]={id:x.poll_id,question:x.question,closed:x.closed,opts:[],total:0,mine:null};list.push(q)}q.opts.push(x);q.total+=x.n;if(x.mine)q.mine=x.option_id});
+  S.polls=list;S.guests=pr[1]||[];
+  var me=S.guests.filter(function(g){return S.me&&g.member_id===S.me.id})[0];
+  if(!S.rsvp||S.rsvp.from!=='user')S.rsvp={st:me&&me.status||null,n:me?me.companions:0,names:me&&me.companion_names||'',from:'server'};
 }
 function chatProbe(e){
   if(e&&(e.code==='session'||e.code==='network'))throw e;
@@ -598,6 +646,7 @@ async function loadView(fromBoot,force){
     if(S.view==='admin'&&isAdmin())await loadAdmin();
     if(S.view==='budget'&&!S.budgetOff)await loadBudget();
     if(S.view==='rapport')await loadReport();
+    if(S.view==='fete'&&S.partyOn)await loadParty();
     if(S.view==='echanges'&&!S.chatOff){
       if(S.chatLoaded&&!force)await pollChat(true);else await loadChat();
       if(S.chatScroll){S.chatScroll=false;render();window.scrollTo(0,document.body.scrollHeight);return true}
@@ -896,6 +945,7 @@ function viewHome(){
     +(S.openVotes>0&&!S.budgetOff?'<a class="card ann-card" href="#budget"><span class="lbl2">Budget · à voter</span><p>'+S.openVotes+(S.openVotes>1?' demandes de dépense attendent':' demande de dépense attend')+' votre vote.</p></a>':'')
     +(S.unreadMention>0&&!S.chatOff?'<a class="card ann-card" href="#echanges"><span class="lbl2">Mention</span><p>'+(S.unreadMention>1?S.unreadMention+' messages vous mentionnent':'Quelqu’un vous a mentionné')+' dans les échanges.</p></a>':'')
     +(S.announce?'<a class="card ann-card" href="#echanges"><span class="lbl2">Annonce · '+esc(ago(S.announce.created_at))+'</span><p>'+esc(S.announce.body.length>160?S.announce.body.slice(0,160)+'…':S.announce.body)+'</p></a>':'')
+    +partyHomeCard()
     +'<section class="card"><span class="lbl2">Ma cotisation</span>'
     +'<div class="mine"><b>'+fmt(myTotal)+' FC</b><span>sur '+fmt(target)+' FC</span></div>'
     +'<div class="bar" role="img" aria-label="'+Math.floor(myPct)+' % de ma cotisation"><i style="width:'+myPct.toFixed(1)+'%"></i></div>'
@@ -1262,9 +1312,111 @@ function viewBudget(){
     +'<div class="seg">'+tabs+'</div>'+body
     +'<p class="hint">Chaque dépense est proposée avec sa justification, votée par les membres, puis payée avec un justificatif visible par tous.</p>';
 }
+function partyStaff(){return isStaff()||isAdmin()}
+function pDate(iso,opt){opt=opt||{};opt.timeZone='Africa/Lubumbashi';return new Date(iso).toLocaleString('fr-FR',opt)}
+function partyCountdown(){
+  var pi=S.party;if(!pi||!pi.event_at)return {big:'Bientôt',label:'Date à confirmer',past:false};
+  var ev=new Date(pi.event_at).getTime(),now=Date.now(),off=7200000;
+  var dd=Math.floor((ev+off)/86400000)-Math.floor((now+off)/86400000);
+  if(dd>1)return {big:'J-'+dd,label:'Dans '+dd+' jours',past:false};
+  if(dd===1)return {big:'Demain',label:'C’est demain !',past:false};
+  if(dd===0)return {big:'Aujourd’hui',label:ev>now?'C’est aujourd’hui !':'La fête est en cours',past:false};
+  return {big:'Merci !',label:'La fête a eu lieu',past:true};
+}
+function guestChip(st){return st==='oui'?'Présent·e':st==='peut_etre'?'Peut-être':st==='non'?'Absent·e':'Sans réponse'}
+function viewFete(){
+  var pi=S.party||{},cd=partyCountdown(),tab=S.tab.fete,staff=partyStaff();
+  if(tab==='pointage'&&!staff)tab='infos';
+  var tabs=[['infos','Infos'],['invites','Invités'],['sondages','Sondages']];if(staff)tabs.push(['pointage','Pointage']);
+  var th=tabs.map(function(x){return '<button type="button" data-act="fetab" data-v="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+'</button>'}).join('');
+  var body='';
+  if(tab==='infos')body=feteInfos(pi);
+  else if(tab==='invites')body=feteInvites();
+  else if(tab==='sondages')body=fetePolls();
+  else body=fetePointage();
+  var when=pi.event_at?esc(pDate(pi.event_at,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+' à '+esc(pDate(pi.event_at,{hour:'2-digit',minute:'2-digit'})):'';
+  return topbar('Promo Fête','La Fête')
+    +'<section class="card fhero"><span class="cd">'+esc(cd.big)+'</span><span class="cl">'+esc(cd.label)+'</span>'
+    +(when?'<span class="fs">'+when+'</span>':'')+(pi.place?'<span class="fs">'+esc(pi.place)+'</span>':'')+'</section>'
+    +'<div class="seg noprint">'+th+'</div>'+body;
+}
+function feteInfos(pi){
+  var has=pi.event_at||pi.place||pi.address||pi.details||pi.dress_code;
+  var h='<section class="card">';
+  if(!has)h+='<div class="empty">Les informations de la fête seront annoncées bientôt.</div>';
+  else{
+    if(pi.event_at)h+='<div class="kv"><span>Date et heure</span><b>'+esc(pDate(pi.event_at,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+' à '+esc(pDate(pi.event_at,{hour:'2-digit',minute:'2-digit'}))+'</b></div>';
+    if(pi.place)h+='<div class="kv"><span>Lieu</span><b>'+esc(pi.place)+'</b></div>';
+    if(pi.address)h+='<div class="kv"><span>Adresse</span><b>'+esc(pi.address)+'</b></div><a class="btn line sm" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((pi.place?pi.place+' ':'')+pi.address)+'">Voir sur la carte</a>';
+    if(pi.dress_code)h+='<div class="kv"><span>Tenue</span><b>'+esc(pi.dress_code)+'</b></div>';
+    if(pi.details)h+='<div class="kv"><span>Programme et détails</span><b style="font-weight:500;white-space:pre-wrap">'+esc(pi.details)+'</b></div>';
+  }
+  h+='</section>';
+  if(isAdmin())h+='<button type="button" class="btn primary sm" data-act="editparty">Modifier les informations</button>';
+  return h;
+}
+function guestsDone(){return S.guests&&S.guests.length}
+function feteInvites(){
+  var g=S.guests||[],cnt={oui:0,peut_etre:0,non:0,none:0},ppl=0;
+  g.forEach(function(x){if(x.status==='oui'){cnt.oui++;ppl+=1+x.companions}else if(x.status==='peut_etre')cnt.peut_etre++;else if(x.status==='non')cnt.non++;else cnt.none++});
+  var d=S.rsvp||{st:null,n:0,names:''};
+  var btn=function(v,l){return '<button type="button" data-act="rsvpst" data-v="'+v+'" aria-pressed="'+(d.st===v)+'">'+l+'</button>'};
+  var opts='';for(var i=0;i<=5;i++)opts+='<option value="'+i+'"'+(d.n===i?' selected':'')+'>'+(i===0?'Aucun':i)+'</option>';
+  var h='<section class="card"><span class="lbl2">Ma réponse</span><div class="rsv">'+btn('oui','Je viens')+btn('peut_etre','Peut-être')+btn('non','Je ne viens pas')+'</div>'
+    +'<form data-form="rsvp" novalidate style="display:flex;flex-direction:column;gap:12px">'
+    +(d.st&&d.st!=='non'?'<div class="field"><label for="f_rn">Personnes qui m’accompagnent</label><select id="f_rn">'+opts+'</select></div>'
+      +'<div class="field"><label for="f_rnames">Leurs noms (visibles seulement par les organisateurs)</label><input id="f_rnames" type="text" maxlength="200" value="'+esc(d.names||'')+'" autocomplete="off"></div>':'')
+    +'<button class="btn primary sm" type="submit" id="rsvpbtn"'+(d.st?'':' disabled')+'>Enregistrer ma réponse</button></form>'
+    +(d.st?'<button type="button" class="btn ghost sm" data-act="rsvpclear">Effacer ma réponse</button>':'')+'</section>';
+  h+='<div class="pcnt"><div><b>'+cnt.oui+'</b><span>viennent</span></div><div><b>'+cnt.peut_etre+'</b><span>peut-être</span></div><div><b>'+cnt.non+'</b><span>non</span></div><div><b>'+cnt.none+'</b><span>sans réponse</span></div></div>';
+  h+='<p class="hint">Personnes attendues, accompagnants compris : <b>'+ppl+'</b></p>';
+  var order=['oui','peut_etre','non',null];
+  order.forEach(function(st){
+    var l=g.filter(function(x){return (x.status||null)===st});if(!l.length)return;
+    h+='<section class="card"><span class="lbl2">'+guestChip(st)+' · '+l.length+'</span><div>'+l.map(function(x){
+      return '<div class="gr">'+face(x.full_name,x.avatar_path,36)+'<div class="gn">'+esc(x.full_name)+(x.companions>0?'<small>+ '+x.companions+' accompagnant'+(x.companions>1?'s':'')+(x.companion_names?' : '+esc(x.companion_names):'')+'</small>':'')+'</div></div>';
+    }).join('')+'</div></section>';
+  });
+  return h;
+}
+function fetePolls(){
+  var h='';
+  if(isAdmin())h+='<button type="button" class="btn primary sm" data-act="newpoll">'+I.plus+' Nouveau sondage</button>';
+  if(!S.polls.length)return h+'<div class="empty">Aucun sondage pour le moment.</div>';
+  S.polls.forEach(function(q){
+    h+='<section class="card"><span class="lbl2">'+(q.closed?'Sondage terminé':'Sondage ouvert')+' · '+q.total+' vote'+(q.total>1?'s':'')+'</span><b>'+esc(q.question)+'</b>'
+      +q.opts.map(function(o){
+        var pc=q.total?Math.round(100*o.n/q.total):0;
+        return '<button type="button" class="opt'+(q.mine===o.option_id?' me':'')+'" data-act="votepoll" data-poll="'+q.id+'" data-opt="'+o.option_id+'"'+(q.closed?' disabled':'')+' aria-pressed="'+(q.mine===o.option_id)+'"><i style="width:'+pc+'%"></i><span>'+esc(o.label)+'</span><b>'+o.n+' · '+pc+' %</b></button>';
+      }).join('')
+      +(q.closed?'':'<p class="hint">Le vote est secret. Vous pouvez changer votre choix tant que le sondage est ouvert.</p>')
+      +(isAdmin()?'<div style="display:flex;gap:8px"><button type="button" class="btn ghost sm" data-act="pollstate" data-poll="'+q.id+'" data-v="'+(q.closed?'open':'close')+'">'+(q.closed?'Rouvrir':'Clôturer')+'</button><button type="button" class="btn danger sm" data-act="pollstate" data-poll="'+q.id+'" data-v="delete">Supprimer</button></div>':'')+'</section>';
+  });
+  return h;
+}
+function fetePointage(){
+  var g=S.guests||[],here=0,ppl=0,exp=0;
+  g.forEach(function(x){if(x.present){here++;ppl+=1+x.companions_present}if(x.status==='oui')exp+=1+x.companions});
+  var h='<section class="card"><span class="lbl2">Présents</span><div class="mine"><b>'+ppl+' personne'+(ppl>1?'s':'')+'</b><span>'+here+' membre'+(here>1?'s':'')+' pointé'+(here>1?'s':'')+' · '+exp+' attendues</span></div></section>'
+    +'<div class="field"><label for="f_psearch">Chercher un membre</label><input id="f_psearch" type="search" placeholder="Nom…" autocomplete="off" value="'+esc(S.psearch||'')+'"></div>'
+    +'<section class="card" id="plist">'+g.map(function(x){
+      var nm=x.full_name.toLowerCase();
+      return '<div class="gr" data-n="'+esc(nm)+'"'+(S.psearch&&nm.indexOf(S.psearch.toLowerCase())<0?' hidden':'')+'>'+face(x.full_name,x.avatar_path,36)
+        +'<div class="gn">'+esc(x.full_name)+'<small>'+guestChip(x.status)+(x.companions>0?' · annoncé +'+x.companions:'')+'</small></div>'
+        +(x.present?'<button type="button" class="ckp" data-act="ckplus" data-id="'+esc(x.member_id)+'" data-d="-1" aria-label="Un accompagnant de moins">−</button><b>+'+x.companions_present+'</b><button type="button" class="ckp" data-act="ckplus" data-id="'+esc(x.member_id)+'" data-d="1" aria-label="Un accompagnant de plus">+</button>':'')
+        +'<button type="button" class="ckb'+(x.present?' on':'')+'" data-act="ckin" data-id="'+esc(x.member_id)+'">'+(x.present?'Présent':'Pointer')+'</button></div>';
+    }).join('')+'</section>';
+  return h;
+}
+function partyHomeCard(){
+  if(!S.partyOn||!S.party||!S.party.event_at)return '';
+  var cd=partyCountdown();
+  return '<a class="card ann-card" href="#fete"><span class="lbl2">La Fête · '+esc(cd.big)+'</span><p>'+esc(cd.label)+(S.party.place?' · '+esc(S.party.place):'')+'. Répondez à l’invitation et votez aux sondages.</p></a>';
+}
 function navItems(){
   var items=[['accueil','Accueil',I.home],['deposer','Déposer',I.plus],['classement','Classement',I.trophy]];
   if(!S.chatOff)items.push(['echanges','Échanges',I.chat]);
+  if(S.partyOn)items.push(['fete','La Fête',I.fete]);
   if(!S.budgetOff)items.push(['budget','Budget',I.wallet]);
   if(isStaff())items.push(['tresorerie','Trésorerie',I.shield]);
   if(isAdmin())items.push(['admin','Admin',I.users]);
@@ -1320,6 +1472,20 @@ function modal(){
       +'<p style="text-align:center">'+(m.pct>=100?'L’objectif de la promotion est atteint. Merci à chacun !':'La promotion vient de franchir le cap des '+m.pct+' % de l’objectif. Bravo à tous ceux qui ont cotisé !')+'</p>'
       +m.texts.map(function(t){return '<div class="card ann-card"><span class="lbl2">\uD83C\uDF81 Surprise débloquée · '+t.pct+' %</span><p>'+esc(t.texte)+'</p></div>'}).join('')
       +'<button type="button" class="btn primary" data-act="closemodal">Super !</button>';
+  }else if(m.type==='partyedit'){
+    var pi2=S.party||{};
+    inner='<h3>Informations de la fête</h3><form data-form="partyedit" novalidate style="display:flex;flex-direction:column;gap:12px">'
+      +'<div class="field"><label for="f_pdt">Date et heure (heure de Lubumbashi)</label><input id="f_pdt" type="datetime-local" value="'+(pi2.event_at?new Date(new Date(pi2.event_at).getTime()+7200000).toISOString().slice(0,16):'')+'"></div>'
+      +'<div class="field"><label for="f_pplace">Lieu</label><input id="f_pplace" type="text" maxlength="120" value="'+esc(pi2.place||'')+'" autocomplete="off"></div>'
+      +'<div class="field"><label for="f_paddr">Adresse</label><input id="f_paddr" type="text" maxlength="200" value="'+esc(pi2.address||'')+'" autocomplete="off"></div>'
+      +'<div class="field"><label for="f_pdress">Tenue</label><input id="f_pdress" type="text" maxlength="120" value="'+esc(pi2.dress_code||'')+'" placeholder="Ex. Élégant, tons blancs" autocomplete="off"></div>'
+      +'<div class="field"><label for="f_pdet">Programme et détails</label><textarea id="f_pdet" maxlength="600" style="min-height:110px">'+esc(pi2.details||'')+'</textarea></div>'
+      +'<button class="btn primary" type="submit" id="pibtn">Enregistrer</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
+  }else if(m.type==='newpoll'){
+    inner='<h3>Nouveau sondage</h3><form data-form="newpoll" novalidate style="display:flex;flex-direction:column;gap:12px">'
+      +'<div class="field"><label for="f_pq">Question</label><input id="f_pq" type="text" maxlength="200" placeholder="Ex. Quel thème pour la soirée ?" autocomplete="off"></div>'
+      +'<div class="field"><label for="f_popts">Choix (un par ligne, de 2 à 8)</label><textarea id="f_popts" maxlength="600" style="min-height:130px" placeholder="Blanc&#10;Gala&#10;Africain"></textarea></div>'
+      +'<button class="btn primary" type="submit" id="pqbtn">Publier le sondage</button><button type="button" class="btn ghost" data-act="closemodal">Annuler</button></form>';
   }else if(m.type==='more'){
     inner='<h3>Plus</h3>'+navItems().slice(5).map(function(x){
       return '<a class="btn line" href="#'+x[0]+'" style="position:relative">'+x[2]+' '+esc(x[1])+dotHtml(dotCount(x[0]),x[0])+'</a>';
@@ -1397,6 +1563,7 @@ function render(){
       case 'admin':body=viewAdmin();break;
       case 'budget':body=viewBudget();break;
       case 'rapport':body=viewReport();break;
+      case 'fete':body=viewFete();break;
       default:body=viewHome();
     }
     html='<div class="screen'+(S.view==='echanges'?' chat':'')+'">'+body+'</div>'+nav()+modal();
@@ -1409,7 +1576,8 @@ function render(){
 /* ---------- navigation ---------- */
 function route(fromBoot){
   var h=(location.hash||'#accueil').slice(1);
-  var ok=['accueil','deposer','classement','echanges','budget','tresorerie','admin','rapport'];
+  var ok=['accueil','deposer','classement','echanges','budget','tresorerie','admin','rapport','fete'];
+  if(h==='fete'&&!S.partyOn)h='accueil';
   if(ok.indexOf(h)<0)h='accueil';
   if(h==='budget'&&S.budgetOff)h='accueil';
   if(h==='tresorerie'&&!isStaff())h='accueil';
@@ -1651,6 +1819,40 @@ var H={
     render();
   },
   more:function(){S.modal={type:'more'};render()},
+  fetab:function(el){S.tab.fete=el.dataset.v;render()},
+  editparty:function(){S.modal={type:'partyedit'};render()},
+  newpoll:function(){S.modal={type:'newpoll'};render()},
+  rsvpst:function(el){var d=S.rsvp||{n:0,names:''};d.st=el.dataset.v;d.n=parseInt(val('f_rn'),10)||d.n||0;if($('f_rnames'))d.names=val('f_rnames');d.from='user';S.rsvp=d;render()},
+  rsvpclear:async function(el){
+    el.disabled=true;
+    try{await api('/rest/v1/rpc/set_rsvp',{method:'POST',body:{p_status:null,p_companions:0,p_names:null}});S.rsvp=null;await loadParty();render();toast('Réponse effacée.')}
+    catch(e){el.disabled=false;toast(frErr(e),'err')}
+  },
+  votepoll:async function(el){
+    el.disabled=true;
+    try{await api('/rest/v1/rpc/vote_poll',{method:'POST',body:{p_poll:Number(el.dataset.poll),p_option:Number(el.dataset.opt)}});await loadParty();render();toast('Vote enregistré.')}
+    catch(e){toast(frErr(e),'err');try{await loadParty()}catch(x){}render()}
+  },
+  pollstate:async function(el){
+    var v=el.dataset.v;
+    if(v==='delete'&&!window.confirm('Supprimer ce sondage et tous ses votes ?'))return;
+    el.disabled=true;
+    try{await api('/rest/v1/rpc/set_poll_state',{method:'POST',body:{p_poll:Number(el.dataset.poll),p_action:v}});await loadParty();render()}
+    catch(e){el.disabled=false;toast(frErr(e),'err')}
+  },
+  ckin:async function(el){
+    var g=S.guests.filter(function(x){return x.member_id===el.dataset.id})[0];if(!g)return;
+    el.disabled=true;
+    try{await api('/rest/v1/rpc/party_checkin',{method:'POST',body:{p_member:g.member_id,p_present:!g.present,p_companions:g.present?0:(g.status==='oui'?g.companions:0)}});await loadParty();render()}
+    catch(e){el.disabled=false;toast(frErr(e),'err')}
+  },
+  ckplus:async function(el){
+    var g=S.guests.filter(function(x){return x.member_id===el.dataset.id})[0];if(!g)return;
+    var n=Math.max(0,Math.min(5,g.companions_present+Number(el.dataset.d)));
+    el.disabled=true;
+    try{await api('/rest/v1/rpc/party_checkin',{method:'POST',body:{p_member:g.member_id,p_present:true,p_companions:n}});await loadParty();render()}
+    catch(e){el.disabled=false;toast(frErr(e),'err')}
+  },
   budgettab:function(el){S.tab.budget=el.dataset.v;render()},
   vote:async function(el){
     el.disabled=true;
@@ -1905,6 +2107,32 @@ var F={
     }catch(e){toast(frErr(e),'err');return}
     render();
   },
+  rsvp:async function(){
+    var d=S.rsvp;if(!d||!d.st)return toast('Choisissez d’abord une réponse.','err');
+    var btn=$('rsvpbtn');busy(btn,true,'Envoi…');
+    try{
+      await api('/rest/v1/rpc/set_rsvp',{method:'POST',body:{p_status:d.st,p_companions:d.st==='non'?0:(parseInt(val('f_rn'),10)||0),p_names:$('f_rnames')?val('f_rnames').trim():null}});
+      S.rsvp=null;await loadParty();render();toast('Réponse enregistrée. Merci !');
+    }catch(e){busy(btn,false);toast(frErr(e),'err')}
+  },
+  partyedit:async function(){
+    var dt=val('f_pdt'),iso=dt?new Date(dt+':00+02:00').toISOString():null;
+    var btn=$('pibtn');busy(btn,true,'Enregistrement…');
+    try{
+      await api('/rest/v1/rpc/set_party_info',{method:'POST',body:{p_event_at:iso,p_place:val('f_pplace'),p_address:val('f_paddr'),p_details:val('f_pdet'),p_dress:val('f_pdress')}});
+      S.modal=null;await loadV8();render();toast('Informations enregistrées.');
+    }catch(e){busy(btn,false);toast(frErr(e),'err')}
+  },
+  newpoll:async function(){
+    var q=val('f_pq').trim(),opts=val('f_popts').split('\n').map(function(x){return x.trim()}).filter(Boolean);
+    if(q.length<3)return toast('Écrivez la question.','err');
+    if(opts.length<2||opts.length>8)return toast('Indiquez entre 2 et 8 choix, un par ligne.','err');
+    var btn=$('pqbtn');busy(btn,true,'Publication…');
+    try{
+      await api('/rest/v1/rpc/create_poll',{method:'POST',body:{p_question:q,p_options:opts}});
+      S.modal=null;await loadParty();render();toast('Sondage publié.');
+    }catch(e){busy(btn,false);toast(frErr(e),'err')}
+  },
   surprise:async function(){
     var btn=$('spbtn');if(btn)btn.disabled=true;
     var by={};S.ms.forEach(function(x){by[x.pct]=x.texte});
@@ -1979,6 +2207,10 @@ function start(){
   app.addEventListener('input',function(e){
     if(e.target.id==='f_amount'||(e.target.dataset&&e.target.dataset.money)){
       e.target.value=e.target.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    }
+    if(e.target.id==='f_psearch'){
+      var qv=e.target.value.trim().toLowerCase();S.psearch=e.target.value;
+      var rows=document.querySelectorAll('#plist .gr');for(var ri=0;ri<rows.length;ri++)rows[ri].hidden=!!qv&&rows[ri].getAttribute('data-n').indexOf(qv)<0;
     }
     if(e.target.id==='f_msg'){e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px';updateMentionBox()}
   });
