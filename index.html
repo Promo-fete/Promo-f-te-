@@ -370,6 +370,7 @@ function toast(msg,kind){
 }
 
 /* ---------- état ---------- */
+var VAPID_KEY='BKUyIJUdLzCFipFOL5TQlvothNg2QixNs2x5ujnCYCSRujza4HYSmYswyXiNJXiSe0jGAqf1AzE5DYonSvXFvTM';
 var S={
   session:null,me:null,settings:null,board:[],recent:[],myDeps:[],names:{},
   pending:[],pendingCount:0,confirmed:[],audit:[],members:[],
@@ -380,7 +381,7 @@ var S={
   replyTo:null,budget:{lines:[],exp:[],sum:null},budgetOff:false,openVotes:0,receipt:null,installEv:null,
   rx:{},rxOn:false,rxOpen:null,unreadMention:0,draftMentions:{},
   v6:false,badges:{},mr:[],ms:[],rptDeps:[],rptCheck:null,
-  partyOn:false,party:null,polls:[],guests:[],rsvp:null,psearch:''
+  partyOn:false,party:null,polls:[],guests:[],rsvp:null,psearch:'',pushSub:null
 };
 var POLL=window.__PF_POLL||15000,pollBusy=false;
 function isStaff(){return !!S.me&&(S.me.role==='validateur'||S.me.role==='tresoriere')}
@@ -410,7 +411,7 @@ function clearLocal(){
   S.chat=[];S.chatMore=false;S.chatLoaded=false;S.unread=0;S.announce=null;S.chatOff=false;
   S.replyTo=null;S.budget={lines:[],exp:[],sum:null};S.budgetOff=false;S.openVotes=0;S.receipt=null;
   S.rx={};S.rxOn=false;S.rxOpen=null;S.unreadMention=0;S.draftMentions={};
-  S.v6=false;S.badges={};S.mr=[];S.ms=[];S.rptDeps=[];S.rptCheck=null;S.partyOn=false;S.party=null;S.polls=[];S.guests=[];S.rsvp=null;
+  S.v6=false;S.badges={};S.mr=[];S.ms=[];S.rptDeps=[];S.rptCheck=null;S.partyOn=false;S.party=null;S.polls=[];S.guests=[];S.rsvp=null;S.pushSub=null;
   S.tab={board:'general',treso:'attente',budget:'votes',fete:'infos'};S.showAll=false;S.signupCode=null;
   store.del('pf_session');
 }
@@ -509,6 +510,7 @@ async function loadAll(){
   }
   await loadV6();
   await loadV8();
+  checkPush();
   S.loadedAt=Date.now();
 }
 var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -945,6 +947,7 @@ function viewHome(){
     +(S.openVotes>0&&!S.budgetOff?'<a class="card ann-card" href="#budget"><span class="lbl2">Budget · à voter</span><p>'+S.openVotes+(S.openVotes>1?' demandes de dépense attendent':' demande de dépense attend')+' votre vote.</p></a>':'')
     +(S.unreadMention>0&&!S.chatOff?'<a class="card ann-card" href="#echanges"><span class="lbl2">Mention</span><p>'+(S.unreadMention>1?S.unreadMention+' messages vous mentionnent':'Quelqu’un vous a mentionné')+' dans les échanges.</p></a>':'')
     +(S.announce?'<a class="card ann-card" href="#echanges"><span class="lbl2">Annonce · '+esc(ago(S.announce.created_at))+'</span><p>'+esc(S.announce.body.length>160?S.announce.body.slice(0,160)+'…':S.announce.body)+'</p></a>':'')
+    +pushHomeCard()
     +partyHomeCard()
     +'<section class="card"><span class="lbl2">Ma cotisation</span>'
     +'<div class="mine"><b>'+fmt(myTotal)+' FC</b><span>sur '+fmt(target)+' FC</span></div>'
@@ -1312,6 +1315,26 @@ function viewBudget(){
     +'<div class="seg">'+tabs+'</div>'+body
     +'<p class="hint">Chaque dépense est proposée avec sa justification, votée par les membres, puis payée avec un justificatif visible par tous.</p>';
 }
+function pushSupported(){return !!VAPID_KEY&&window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function b64uToBytes(b){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var r=atob(b),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+async function checkPush(){
+  if(!pushSupported())return;
+  var v=false;
+  try{var reg=await navigator.serviceWorker.ready;v=!!(await reg.pushManager.getSubscription())&&Notification.permission==='granted'}catch(e){}
+  if(S.pushSub!==v){S.pushSub=v;if(S.me)render()}
+}
+async function pushCleanup(){
+  if(!pushSupported())return;
+  try{
+    var reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+    if(sub){try{await api('/rest/v1/rpc/delete_push_sub',{method:'POST',body:{p_endpoint:sub.endpoint}})}catch(e){}await sub.unsubscribe()}
+  }catch(e){}
+}
+function pushHomeCard(){
+  if(!pushSupported()||S.pushSub!==false||Notification.permission==='denied')return '';
+  try{if(localStorage.getItem('pf_nopush'))return ''}catch(e){}
+  return '<section class="card"><span class="lbl2">Notifications</span><p>Recevez une alerte sur votre téléphone pour les annonces, les mentions et la confirmation de vos dépôts.</p><div style="display:flex;gap:8px"><button type="button" class="btn primary sm" data-act="pushon">Activer</button><button type="button" class="btn ghost sm" data-act="nopush">Plus tard</button></div></section>';
+}
 function partyStaff(){return isStaff()||isAdmin()}
 function pDate(iso,opt){opt=opt||{};opt.timeZone='Africa/Lubumbashi';return new Date(iso).toLocaleString('fr-FR',opt)}
 function partyCountdown(){
@@ -1447,6 +1470,7 @@ function modal(){
   if(m.type==='menu'){
     inner='<div class="avbig">'+(avOn()?face(S.me.full_name,S.me.avatar_path,88):'')+'<h3>'+esc(S.me.full_name)+'</h3></div><p class="hint" style="text-align:center">'+({membre:'Membre',validateur:'Validateur',tresoriere:'Trésorière'}[S.me.role])+(S.me.is_owner?' · propriétaire':(S.me.is_admin?' · administrateur':''))+'</p>'
       +(avOn()?'<label class="btn line" for="f_avatar" style="cursor:pointer">'+I.upload+' '+(S.me.avatar_path?'Changer ma photo':'Ajouter ma photo')+'</label><input id="f_avatar" type="file" accept="image/*" class="sr">'+(S.me.avatar_path?'<button type="button" class="btn ghost" data-act="rmavatar">Retirer ma photo</button>':''):'')
+      +(pushSupported()&&S.pushSub!==null?(S.pushSub?'<button type="button" class="btn line" data-act="pushoff">Désactiver les notifications</button>':'<button type="button" class="btn line" data-act="pushon">Activer les notifications</button>'):'')
       +'<button type="button" class="btn line" data-act="pinmodal">Changer mon code</button>'
       +'<button type="button" class="btn danger" data-act="logout">Se déconnecter</button>'
       +'<button type="button" class="btn ghost" data-act="closemodal">Fermer</button>';
@@ -1887,7 +1911,29 @@ var H={
   menu:function(){S.modal={type:'menu'};render()},
   closemodal:function(el,e){if(e.target!==el&&el.classList.contains('overlay'))return;S.modal=null;render()},
   pinmodal:function(){S.modal={type:'pin'};render()},
-  logout:async function(){try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}clearLocal();S.authMode='login';S.op=null;S.proof=null;S.importPreview=null;location.hash='';render()},
+  pushon:async function(el){
+    if(el)el.disabled=true;
+    try{
+      if(!pushSupported())throw new Error('nosupport');
+      var perm=await Notification.requestPermission();
+      if(perm!=='granted'){toast(perm==='denied'?'Notifications bloquées. Autorisez-les dans les réglages du navigateur pour ce site.':'Activation annulée.','err');if(el)el.disabled=false;return}
+      var reg=await navigator.serviceWorker.ready;
+      var sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(VAPID_KEY)});
+      var j=sub.toJSON();
+      await api('/rest/v1/rpc/save_push_sub',{method:'POST',body:{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth}});
+      S.pushSub=true;render();toast('Notifications activées.');
+    }catch(e){
+      if(el)el.disabled=false;
+      var m=String(e&&e.message||'');
+      toast(m==='nosupport'?'Ce téléphone ou ce navigateur ne permet pas les notifications.':(e&&(e.code==='PGRST202'||e.status===404)?'La mise à jour n° 9 n’est pas encore installée.':'Activation impossible pour le moment. Réessayez plus tard.'),'err');
+    }
+  },
+  pushoff:async function(el){
+    if(el)el.disabled=true;
+    await pushCleanup();S.pushSub=false;render();toast('Notifications désactivées.');
+  },
+  nopush:function(){try{localStorage.setItem('pf_nopush','1')}catch(e){}S.pushSub=null;render();setTimeout(checkPush,50)},
+  logout:async function(){try{await Promise.race([pushCleanup(),new Promise(function(r){setTimeout(r,2500)})])}catch(e){}try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}clearLocal();S.authMode='login';S.op=null;S.proof=null;S.importPreview=null;location.hash='';render()},
   op:function(el){S.op=el.dataset.v;render()},
   copy:async function(el){toast((await copyText(el.dataset.v))?'Numéro copié.':'Copie impossible : sélectionnez le numéro à la main.')},
   boardtab:function(el){S.tab.board=el.dataset.v;render()},
@@ -2235,6 +2281,7 @@ function start(){
   window.addEventListener('appinstalled',function(){S.installEv=null;if(S.session&&S.me)render()});
   if('serviceWorker' in navigator&&window.isSecureContext){
     window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+    navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&typeof e.data.goto==='string'&&/^#[a-z]+$/.test(e.data.goto))location.hash=e.data.goto});
   }
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible'&&S.session&&S.me&&Date.now()-S.loadedAt>60000&&!S.modal){loadView(false,true)}
